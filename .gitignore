@@ -1,0 +1,27 @@
+# Binaires compilés
+test_alloc
+test_alloc_asan
+test_alloc_prod
+*.o
+*.a
+*.so
+*.out
+
+# Fichiers de debug
+core
+*.dSYM/
+*.gch
+
+# IDE / éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Archives
+*.tar.gz
+*.zip
+
+#Docs
+*.pdf

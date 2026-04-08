@@ -1,0 +1,334 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>libpsr-alloc: Ressources visuelles</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">libpsr-alloc<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">Allocateur mémoire personnalisé déterministe basé sur mmap (PSR2102)</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('visuals.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',false,false,'search.php','Recherche',true);
+});
+</script>
+<div id="main-nav"></div>
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Ressources visuelles </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
+1. Sorties console</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
+1.1 Suite de tests — tout vert</h2>
+<div class="fragment"><div class="line">============================================================</div>
+<div class="line">  PSR2102 — Exercice 1 : Tests du gestionnaire mémoire</div>
+<div class="line">  Plan de tests §15 — 12 batteries T-01..T-12</div>
+<div class="line">============================================================</div>
+<div class="line">[T-01] init_alloc() -&gt; 1 bloc libre 4096 o, retour 0          [ OK ]</div>
+<div class="line">[T-02] alloc(7) non-multiple de 8 -&gt; NULL                     [ OK ]</div>
+<div class="line">[T-03] alloc(0) taille nulle -&gt; NULL                          [ OK ]</div>
+<div class="line">[T-04] alloc(8192) dépasse page -&gt; NULL                       [ OK ]</div>
+<div class="line">[T-05] alloc(64)+alloc(128)+alloc(256) -&gt; 3 ptr distincts     [ OK ]</div>
+<div class="line">[T-06] memset(a,0xAA,64) : intégrité après dealloc(b)         [ OK ]</div>
+<div class="line">[T-07] dealloc(b)+dealloc(a) : blocs adjacents fusionnés      [ OK ]</div>
+<div class="line">[T-08] dealloc all -&gt; alloc(4096) != NULL                     [ OK ]</div>
+<div class="line">[T-09] alloc(8) dans bloc de 16 libéré -&gt; résidu 8 o          [ OK ]</div>
+<div class="line">[T-10] 512 alloc(8) puis alloc(8) sur page pleine -&gt; NULL     [ OK ]</div>
+<div class="line">[T-11] dealloc(p) x2 : message stderr, pas de crash           [ OK ]</div>
+<div class="line">[T-12] cleanup() : retour 0, g_page=NULL, noeuds libérés      [ OK ]</div>
+<div class="line">------------------------------------------------------------</div>
+<div class="line">  Résultat : 12 réussis ·  0 échoués · 12 total</div>
+<div class="line">============================================================</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
+1.2 <span class="tt">print_alloc_state()</span> — scénario à trois blocs</h2>
+<div class="fragment"><div class="line">+------------------------------------------------------------+</div>
+<div class="line">|     ÉTAT DU GESTIONNAIRE DE MÉMOIRE — PSR2102              |</div>
+<div class="line">+------------------------------------------------------------+</div>
+<div class="line">|  Page : 0x7f3a2b1c0000  Taille : 4096 octets               |</div>
+<div class="line">+----+------------------+---------+---------------------------+</div>
+<div class="line">| ID |   Adresse début  |  Taille | État                      |</div>
+<div class="line">+----+------------------+---------+---------------------------+</div>
+<div class="line">|  0 | 0x7f3a2b1c0000   |     64  | [ALLOUÉ]                  |</div>
+<div class="line">|  1 | 0x7f3a2b1c0040   |    128  | [ALLOUÉ]                  |</div>
+<div class="line">|  2 | 0x7f3a2b1c00c0   |   3904  | [LIBRE ]                  |</div>
+<div class="line">+----+------------------+---------+---------------------------+</div>
+<div class="line">|  Libre  :  3904 o ( 95.3%)   Alloué :   192 o (  4.7%)     |</div>
+<div class="line">|  Blocs  : 3 (1 libres + 2 alloués)      INV-5 : OK          |</div>
+<div class="line">+------------------------------------------------------------+</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
+1.3 Diagnostic de double-libération</h2>
+<div class="fragment"><div class="line">[dealloc] ERREUR : double-free détecté sur 0x7f3a2b1c0000</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
+1.4 Trace des appels système (<span class="tt">strace</span>)</h2>
+<div class="fragment"><div class="line">$ strace -e mmap,munmap ./test_alloc 2&gt;&amp;1 | grep -E &#39;mmap|munmap&#39; | tail -5</div>
+<div class="line">mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f3a2b1c0000</div>
+<div class="line">munmap(0x7f3a2b1c0000, 4096)            = 0</div>
+<div class="line">mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f3a2b1c0000</div>
+<div class="line">munmap(0x7f3a2b1c0000, 4096)            = 0</div>
+<div class="line">+++ exited with 0 +++</div>
+</div><!-- fragment --><p>Un <span class="tt">mmap</span> et un <span class="tt">munmap</span> par cycle init/cleanup. Aucun appel système pendant <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a></span> / <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
+1.5 AddressSanitizer — sortie propre</h2>
+<div class="fragment"><div class="line">$ make asan</div>
+<div class="line">...</div>
+<div class="line">  Résultat : 12 réussis ·  0 échoués · 12 total</div>
+<div class="line">============================================================</div>
+<div class="line">$ echo $?</div>
+<div class="line">0</div>
+</div><!-- fragment --><p>Aucune ligne <span class="tt">==ERROR==</span>, code de sortie <span class="tt">0</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
+2. Vues de tableau de bord simulées</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
+2.1 État du pipeline CI</h2>
+<div class="fragment"><div class="line">╔══════════════════════════════════════════════════════════════════════════╗</div>
+<div class="line">║                        libpsr-alloc — Pipeline CI                        ║</div>
+<div class="line">║                        Build #124 · branche main                         ║</div>
+<div class="line">╠══════════════════════════════════════════════════════════════════════════╣</div>
+<div class="line">║                                                                          ║</div>
+<div class="line">║   [✓] Checkout                                           0.8 s           ║</div>
+<div class="line">║   [✓] Installation chaîne d&#39;outils                       4.2 s           ║</div>
+<div class="line">║   [✓] Build développement                                1.1 s           ║</div>
+<div class="line">║   [✓] Exécution suite de tests         (12/12 réussis)   0.3 s           ║</div>
+<div class="line">║   [✓] AddressSanitizer                 (0 erreur)        0.9 s           ║</div>
+<div class="line">║   [✓] UBSan                            (0 erreur)        0.0 s           ║</div>
+<div class="line">║   [✓] Analyse statique -fanalyzer      (0 warning)       2.4 s           ║</div>
+<div class="line">║   [✓] Génération doc Doxygen                             6.7 s           ║</div>
+<div class="line">║   [✓] Upload artefact                                    1.5 s           ║</div>
+<div class="line">║                                                                          ║</div>
+<div class="line">║   Total : 17.9 s                                         STATUT : OK     ║</div>
+<div class="line">╚══════════════════════════════════════════════════════════════════════════╝</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
+2.2 Tableau de bord métriques (style Prometheus simulé)</h2>
+<div class="fragment"><div class="line">┌──────────────────────── métriques libpsr-alloc ──────────────────────────┐</div>
+<div class="line">│                                                                          │</div>
+<div class="line">│  Activité allocateur (dernière minute)                                   │</div>
+<div class="line">│  ─────────────────────────────────────                                   │</div>
+<div class="line">│  psr_alloc_appels_total           .........................:  1 527     │</div>
+<div class="line">│  psr_alloc_echecs_total           .........................:      3     │</div>
+<div class="line">│  psr_dealloc_appels_total         .........................:  1 524     │</div>
+<div class="line">│  psr_coalesce_fusions_total       .........................:    612     │</div>
+<div class="line">│  psr_double_free_total            .........................:      0     │</div>
+<div class="line">│  psr_pointeur_inconnu_total       .........................:      0     │</div>
+<div class="line">│                                                                          │</div>
+<div class="line">│  État courant                                                            │</div>
+<div class="line">│  ────────────                                                            │</div>
+<div class="line">│  psr_octets_alloues (jauge)       .........................:    192 o   │</div>
+<div class="line">│  psr_octets_libres  (jauge)       .........................:  3 904 o   │</div>
+<div class="line">│  psr_blocs_libres   (jauge)       .........................:      1     │</div>
+<div class="line">│  psr_blocs_alloues  (jauge)       .........................:      2     │</div>
+<div class="line">│                                                                          │</div>
+<div class="line">│  Santé                                                                   │</div>
+<div class="line">│  ─────                                                                   │</div>
+<div class="line">│  Violations INV-5 (dernière minute) .......................:      0     │</div>
+<div class="line">│  Dernière erreur                    .......................:  aucune    │</div>
+<div class="line">│                                                                          │</div>
+<div class="line">└──────────────────────────────────────────────────────────────────────────┘</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+2.3 Carte de chaleur de couverture (simulée)</h2>
+<div class="fragment"><div class="line">Fichier          | Lignes couvertes | Branches | Fonctions | Statut</div>
+<div class="line">-----------------|------------------|----------|-----------|--------</div>
+<div class="line">alloc.h          |       100 %      |    —     |    —      |  ✓</div>
+<div class="line">alloc.c          |        98 %      |   96 %   |   7 / 7   |  ✓</div>
+<div class="line">test_alloc.c     |       100 %      |  100 %   |  13 / 13  |  ✓</div>
+<div class="line">-----------------|------------------|----------|-----------|--------</div>
+<div class="line">TOTAL            |        99 %      |   98 %   |  20 / 20  |  ✓</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+2.4 Visualisation de la disposition mémoire</h2>
+<div class="fragment"><div class="line">      Page mmap — 4096 octets au total</div>
+<div class="line">      ════════════════════════════════</div>
+<div class="line"> </div>
+<div class="line">0      64     192                      4096</div>
+<div class="line">│      │      │                         │</div>
+<div class="line">├──────┼──────┼─────────────────────────┤</div>
+<div class="line">│ A:64 │A:128 │    LIBRE : 3904 octets  │</div>
+<div class="line">├──────┼──────┼─────────────────────────┤</div>
+<div class="line">│      │      │                         │</div>
+<div class="line">│  ▓   │  ▓   │  ░░░░░░░░░░░░░░░░░░░░░  │</div>
+<div class="line">│      │      │                         │</div>
+<div class="line">└──────┴──────┴─────────────────────────┘</div>
+<div class="line"> </div>
+<div class="line">Block[0]  Block[1]            Block[2]</div>
+<div class="line"> </div>
+<div class="line">Légende :</div>
+<div class="line">  ▓  alloué</div>
+<div class="line">  ░  libre</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
+2.5 Visualisation de la fragmentation</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
+Avant coalescing (INV-5 violé)</h3>
+<div class="fragment"><div class="line">0      64    128    256          4096</div>
+<div class="line">├──────┼──────┼──────┼─────────────┤</div>
+<div class="line">│ A:64 │ L:64 │ L:128│  L:3840     │</div>
+<div class="line">├──────┼──────┼──────┼─────────────┤</div>
+<div class="line">│  ▓   │  ░   │  ░   │     ░       │</div>
+<div class="line">└──────┴──────┴──────┴─────────────┘</div>
+<div class="line">             ▲      ▲</div>
+<div class="line">             └──────┘</div>
+<div class="line">        deux blocs libres adjacents</div>
+<div class="line">        INV-5 VIOLÉ temporairement</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
+Après coalescing immédiat (INV-5 restauré)</h3>
+<div class="fragment"><div class="line">0      64                         4096</div>
+<div class="line">├──────┼─────────────────────────────┤</div>
+<div class="line">│ A:64 │        L:4032               │</div>
+<div class="line">├──────┼─────────────────────────────┤</div>
+<div class="line">│  ▓   │          ░                  │</div>
+<div class="line">└──────┴─────────────────────────────┘</div>
+<div class="line"> </div>
+<div class="line">            INV-5 OK</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
+3. Palette de couleurs (identité UVCI)</h1>
+<p>Le projet suit l'identité visuelle UVCI pour toute documentation rendue.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Nom  </th><th class="markdownTableHeadNone">Hex  </th><th class="markdownTableHeadNone">Usage  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UVCI Vert primaire  </td><td class="markdownTableBodyNone"><span class="tt">#1B5E20</span>  </td><td class="markdownTableBodyNone">Blocs libres, indicateurs positifs  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UVCI Vert secondaire  </td><td class="markdownTableBodyNone"><span class="tt">#2E7D32</span>  </td><td class="markdownTableBodyNone">Titres de sections, succès, tests OK  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UVCI Vert clair  </td><td class="markdownTableBodyNone"><span class="tt">#E8F5E9</span>  </td><td class="markdownTableBodyNone">Fonds zones libres, lignes alternées  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UVCI Teal  </td><td class="markdownTableBodyNone"><span class="tt">#00695C</span>  </td><td class="markdownTableBodyNone">Informations système, invariants, notes  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UVCI Navy  </td><td class="markdownTableBodyNone"><span class="tt">#0D2137</span>  </td><td class="markdownTableBodyNone">En-têtes tableaux, titres principaux  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UVCI Or  </td><td class="markdownTableBodyNone"><span class="tt">#F9A825</span>  </td><td class="markdownTableBodyNone">Avertissements, priorité élevée, accents  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UVCI Rouge  </td><td class="markdownTableBodyNone"><span class="tt">#B71C1C</span>  </td><td class="markdownTableBodyNone">Erreurs, double-free, chemins d'échec  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
+3.1 Accessibilité</h2>
+<p>Toutes les paires de couleurs respectent les ratios de contraste <b>WCAG AA</b> sur fond blanc ; les variantes primaire, secondaire et navy atteignent <b>AAA</b>. La couleur n'est jamais utilisée comme seul indicateur d'état — des étiquettes textuelles (<span class="tt">LIBRE</span>, <span class="tt">ALLOUÉ</span>, <span class="tt">OK</span>, <span class="tt">VIOLÉ</span>) accompagnent chaque marqueur coloré.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
+4. Captures de référence (descriptives)</h1>
+<p><span class="tt">libpsr-alloc</span> n'ayant aucune interface graphique, les références visuelles sont textuelles. Pour l'intégration à des tableaux de bord graphiques, la correspondance suggérée est :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Élément visuel  </th><th class="markdownTableHeadNone">Source de données  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Barre de carte mémoire  </td><td class="markdownTableBodyNone">Parcours liste <span class="tt"><a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a></span>, taille proportionnelle  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Tableau de blocs  </td><td class="markdownTableBodyNone">Sortie de <span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state()</a></span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Jauge de fragmentation  </td><td class="markdownTableBodyNone">Ratio <span class="tt">blocs_libres / total_blocs</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Voyant d'état INV-5  </td><td class="markdownTableBodyNone">Vérification en direct pendant le parcours  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Chronologie d'allocation  </td><td class="markdownTableBodyNone">Compteurs instrumentés <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a></span>/<span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Compteur d'appels système  </td><td class="markdownTableBodyNone">Sortie de <span class="tt">strace -c</span>  </td></tr>
+</table>
+<p>``` </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<map id="t08_coalescing_total" name="t08_coalescing_total">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,146,106"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First&#45;Fit." alt="" coords="206,5,254,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,77,193,34,190,38,105,82"/>
+<area shape="rect" id="Node000004" href="$alloc_8c.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau." alt="" coords="197,55,263,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="145,79,184,74,179,77,147,84"/>
+<area shape="rect" id="Node000005" href="$alloc_8c.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="199,153,261,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="105,104,189,145,185,147,104,109"/>
+<area shape="rect" id="Node000007" href="$alloc_8c.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau." alt="" coords="194,104,266,130"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="146,101,181,108,176,110,146,106"/>
+<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="314,55,397,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,25,310,48,304,49,254,30"/>
+<area shape="rect" id="Node000006" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="319,153,392,179"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="262,164,306,166,301,166,262,169"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="264,101,304,87,309,86,266,106"/>
+</map>

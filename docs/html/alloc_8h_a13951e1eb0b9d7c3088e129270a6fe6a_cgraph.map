@@ -1,0 +1,5 @@
+<map id="alloc" name="alloc">
+<area shape="rect" id="Node000001" title="Alloue size octets dans la page gérée selon First&#45;Fit." alt="" coords="5,5,54,31"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="102,5,185,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,16,88,17,83,19,54,21"/>
+</map>

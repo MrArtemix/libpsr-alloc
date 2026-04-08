@@ -1,0 +1,21 @@
+<map id="coalesce" name="coalesce">
+<area shape="rect" id="Node000001" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="401,104,475,130"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="291,104,353,130"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,117,354,119,353,114,388,116"/>
+<area shape="rect" id="Node000003" href="$test__alloc_8c.html#ad1f04f11cedc8c9a645b56c00bc8ca47" title=" " alt="" coords="127,5,219,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="298,92,273,68,242,44,220,34,219,28,244,40,276,64,303,92"/>
+<area shape="rect" id="Node000005" href="$test__alloc_8c.html#ac67dc61bee2991321724fbfbfdb2b46b" title=" " alt="" coords="119,55,227,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="273,102,214,84,214,78,279,101"/>
+<area shape="rect" id="Node000006" href="$test__alloc_8c.html#a923be2109bec698f971fdc2643750d33" title=" " alt="" coords="103,104,243,130"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="273,117,244,119,243,114,278,116"/>
+<area shape="rect" id="Node000007" href="$test__alloc_8c.html#a4ebb20765cf68538db60081e47a68d28" title=" " alt="" coords="138,153,208,179"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="274,133,209,157,208,152,279,131"/>
+<area shape="rect" id="Node000008" href="$test__alloc_8c.html#a2e7d7055e36608e5cb6600650ed0d4c4" title=" " alt="" coords="116,203,230,228"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="303,140,276,170,244,194,222,205,220,200,242,189,273,166,298,143"/>
+<area shape="rect" id="Node000004" href="$test__alloc_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,104,55,130"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="110,39,104,44,69,75,43,105,39,102,65,71,101,40,114,35"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="117,88,104,94,57,111,54,106,102,89,121,84"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="85,119,56,119,54,114,89,115"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="120,150,102,145,55,128,55,123,104,140,125,148"/>
+<area shape="poly" id="edge11_Node000008_Node000004" title=" " alt="" coords="107,196,101,194,65,163,40,133,42,128,69,159,104,189,113,196"/>
+</map>
