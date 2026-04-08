@@ -1,0 +1,17 @@
+flowchart LR
+    Dev([Développeur<br/>intégrant libpsr-alloc])
+    Auditor([Auditeur sécurité])
+    Student([Étudiant informatique])
+
+    subgraph Sys[Système libpsr-alloc]
+        LIB[libpsr-alloc]
+    end
+
+    Kernel[(Noyau Linux<br/>x86-64)]
+    Libc[(GNU libc)]
+
+    Dev -->|appels API C| LIB
+    Student -->|lit le code source| LIB
+    Auditor -->|audite, exécute sanitizers| LIB
+    LIB -->|mmap munmap| Kernel
+    LIB -->|malloc free| Libc

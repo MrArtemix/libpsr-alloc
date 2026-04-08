@@ -1,0 +1,15 @@
+flowchart TD
+    Start[init_alloc appelé] --> Chk1{g_page NULL?}
+    Chk1 -->|non| Ret0[retour 0]
+    Chk1 -->|oui| Call[mmap]
+    Call --> Chk2{mmap OK?}
+    Chk2 -->|non F-01| RetErr1[retour -1<br/>errno du noyau]
+    Chk2 -->|oui| Assign[g_page = p]
+    Assign --> NewBlk[new_block]
+    NewBlk --> Chk3{malloc OK?}
+    Chk3 -->|non F-02| Roll[munmap rollback<br/>g_page = NULL]
+    Roll --> RetErr2[retour -1]
+    Chk3 -->|oui| Ret1[retour 0]
+
+    classDef err fill:#ffebee,stroke:#c62828;
+    class RetErr1,RetErr2,Roll err;

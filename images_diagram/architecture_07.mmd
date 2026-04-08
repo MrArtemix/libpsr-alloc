@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Dev[Machine développeur]
+        Src[Source : alloc.c alloc.h]
+        Build[make test]
+        Bin[binaire test_alloc]
+    end
+
+    subgraph CI[Pipeline CI/CD]
+        Check1[make test]
+        Check2[make asan]
+        Check3[make fanalyzer]
+        Tag[git tag v1.0.0]
+        Tar[artefact tar.gz]
+    end
+
+    subgraph Release[Distribution de la release]
+        Archive[psr2102-exercice1-v1.0.0.tar.gz]
+        Hash[empreinte SHA256]
+    end
+
+    Src --> Build
+    Build --> Bin
+    Src --> Check1
+    Check1 --> Check2
+    Check2 --> Check3
+    Check3 --> Tag
+    Tag --> Tar
+    Tar --> Archive
+    Archive --> Hash

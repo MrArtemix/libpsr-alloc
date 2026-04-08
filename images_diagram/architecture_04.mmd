@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph App[Processus applicatif]
+        Code[Code utilisateur]
+        subgraph Lib[libpsr-alloc]
+            Hdr[alloc.h<br/>Interface]
+            Src[alloc.c<br/>Implémentation]
+        end
+
+        subgraph Runtime[Mémoire d'exécution]
+            HeapL[(Tas libc<br/>nœuds Block)]
+            MmapP[(Page mmap<br/>4096 octets)]
+        end
+    end
+
+    subgraph OS[Système d'exploitation]
+        Syscalls[mmap · munmap]
+        LibcMalloc[malloc · free]
+    end
+
+    Code -->|#include| Hdr
+    Hdr -.-> Src
+    Src -->|alloue Block| HeapL
+    Src -->|pointeurs dans| MmapP
+    Src -->|invoque| Syscalls
+    Src -->|invoque| LibcMalloc
+    Syscalls --> MmapP
+    LibcMalloc --> HeapL

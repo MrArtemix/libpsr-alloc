@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph Init[init_alloc]
+        I1[mmap 4 Kio] --> I2[new_block racine]
+        I2 --> I3[g_head = racine]
+    end
+
+    subgraph Alloc[alloc size]
+        A1[parcourt g_head] --> A2{libre && taille >= N?}
+        A2 -->|oui| A3{reste >= ALIGN?}
+        A3 -->|oui| A4[split via new_block]
+        A3 -->|non| A5[marque alloué]
+        A4 --> A5
+        A5 --> A6[retourne cur.start]
+        A2 -->|non| A1
+    end
+
+    subgraph Dealloc[dealloc ptr]
+        D1[parcourt g_head] --> D2{cur.start == ptr?}
+        D2 -->|oui| D3{cur.free == 1?}
+        D3 -->|non| D4[cur.free = 1]
+        D3 -->|oui| D5[stderr double-free]
+        D4 --> D6[coalesce en cascade]
+        D2 -->|non| D1
+    end
+
+    subgraph Cleanup[cleanup]
+        C1[libère tous les Block] --> C2[munmap g_page]
+        C2 --> C3[g_head = NULL<br/>g_page = NULL]
+    end

@@ -1,0 +1,12 @@
+flowchart TD
+    init[init_alloc] --> nb1[new_block]
+    alloc[alloc] --> nb2[new_block]
+    dealloc[dealloc] --> coal[coalesce]
+    cleanup[cleanup] --> free[free libc]
+    cleanup --> munmap[munmap noyau]
+    init --> mmap[mmap noyau]
+    init --> munmap_rb[munmap noyau rollback]
+    coal --> free
+    nb1 --> malloc[malloc libc]
+    nb2 --> malloc
+    print[print_alloc_state] --> gh[parcours g_head]

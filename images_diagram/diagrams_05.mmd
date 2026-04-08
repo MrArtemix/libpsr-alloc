@@ -1,0 +1,44 @@
+classDiagram
+    class Block {
+        +char* start
+        +size_t size
+        +int free
+        +Block* next
+    }
+
+    class GestionnaireMemoire {
+        -static char* g_page
+        -static Block* g_head
+        +PAGE_SIZE = 4096
+        +ALIGN = 8
+        +init_alloc() int
+        +alloc(size int) char*
+        +dealloc(ptr char*) void
+        +cleanup() int
+        +print_alloc_state() void
+        -new_block(start char*, size size_t, is_free int) Block*
+        -coalesce() void
+    }
+
+    class DecisionsConception {
+        <<documentation>>
+        DC-01 métadonnées hors-bande
+        DC-02 first-fit
+        DC-03 alignement 8 octets
+        DC-04 coalescing immédiat
+        DC-05 seuil de split >= ALIGN
+    }
+
+    class Invariants {
+        <<documentation>>
+        INV-1 start dans plage
+        INV-2 taille alignée
+        INV-3 somme = PAGE_SIZE
+        INV-4 contigu
+        INV-5 pas de libre adjacent
+        INV-6 globales cohérentes
+    }
+
+    GestionnaireMemoire "1" o-- "0..*" Block : possède
+    DecisionsConception ..> GestionnaireMemoire : guide
+    Invariants ..> GestionnaireMemoire : contraint

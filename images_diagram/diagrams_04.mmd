@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant App as Harnais de test
+    participant Core as alloc.c
+    participant Head as liste g_head
+
+    App->>Core: alloc(8)  -> a
+    Core-->>Head: [A:8 | L:4088]
+    App->>Core: alloc(16) -> b
+    Core-->>Head: [A:8 | A:16 | L:4072]
+    App->>Core: alloc(32) -> c
+    Core-->>Head: [A:8 | A:16 | A:32 | L:4040]
+    App->>Core: alloc(64) -> d
+    Core-->>Head: [A:8 | A:16 | A:32 | A:64 | L:3976]
+
+    App->>Core: dealloc(a)
+    Core-->>Head: [L:8 | A:16 | A:32 | A:64 | L:3976]
+    App->>Core: dealloc(b)
+    Note over Core: coalesce L:8 + L:16 -> L:24
+    Core-->>Head: [L:24 | A:32 | A:64 | L:3976]
+    App->>Core: dealloc(c)
+    Note over Core: coalesce L:24 + L:32 -> L:56
+    Core-->>Head: [L:56 | A:64 | L:3976]
+    App->>Core: dealloc(d)
+    Note over Core: cascade : L:56+L:64+L:3976 -> L:4096
+    Core-->>Head: [L:4096]
+
+    App->>Core: alloc(4096)
+    Core-->>App: non-NULL (page entière réutilisée)

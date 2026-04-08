@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant App as Application
+    participant API as API publique
+    participant Core as alloc.c
+    participant Kern as Noyau
+
+    App->>+API: init_alloc()
+    API->>+Core: init_alloc
+    Core->>+Kern: mmap(4096, ...)
+    Kern-->>-Core: MAP_FAILED (errno=ENOMEM)
+    Note over Core: errno préservé
+    Core-->>-API: -1
+    API-->>-App: -1
+
+    App->>App: perror("init_alloc")

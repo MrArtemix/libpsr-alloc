@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant App as Application
+    participant API as API publique
+    participant Core as alloc.c
+    participant Err as stderr
+
+    App->>+API: init_alloc()
+    API-->>-App: 0
+
+    App->>+API: alloc(64)
+    API-->>-App: p = 0x7f...000
+
+    App->>+API: dealloc(p)
+    API->>Core: cur.start == p, cur.free == 0
+    Note over Core: cur.free = 1, coalesce
+    API-->>-App: void
+
+    App->>+API: dealloc(p)
+    API->>Core: cur.start == p, cur.free == 1
+    Core->>Err: [dealloc] ERREUR : double-free sur 0x7f...000
+    Note over Core: pas de mutation d'état
+    API-->>-App: void
+
+    App->>+API: cleanup()
+    API-->>-App: 0

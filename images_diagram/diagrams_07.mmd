@@ -1,0 +1,49 @@
+flowchart LR
+    Caller[Appelant]
+
+    subgraph Req[Données de requête]
+        R1[size : int]
+        R2[ptr : char*]
+    end
+
+    subgraph API[Entrée API publique]
+        F1[alloc]
+        F2[dealloc]
+    end
+
+    subgraph Core[Moteur central]
+        T[Parcours liste Block]
+        S[Décision de split]
+        M[Marque libre/alloué]
+        C[Cascade coalesce]
+    end
+
+    subgraph State[État du module]
+        GH[g_head]
+        GP[g_page]
+    end
+
+    subgraph Heap[Tas métadonnées]
+        BN[nœuds Block]
+    end
+
+    subgraph Page[Page mmap]
+        Region[4096 octets]
+    end
+
+    Caller -->|size| R1
+    Caller -->|ptr| R2
+    R1 --> F1
+    R2 --> F2
+    F1 --> T
+    F2 --> T
+    T --> GH
+    T --> S
+    S --> M
+    M --> BN
+    M --> C
+    C --> BN
+    F1 -->|char*| Caller
+    Region -.->|adresses| Caller
+    GH --> BN
+    GP --> Region

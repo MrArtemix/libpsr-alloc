@@ -1,0 +1,50 @@
+sequenceDiagram
+    participant App as Application
+    participant API as API publique
+    participant Core as alloc.c
+    participant Libc as malloc libc
+    participant Kern as Noyau mmap
+
+    App->>+API: init_alloc()
+    API->>+Core: init_alloc
+    Core->>+Kern: mmap(4096, ANON|PRIVATE)
+    Kern-->>-Core: g_page = 0x7f...000
+    Core->>+Libc: malloc(sizeof(Block))
+    Libc-->>-Core: Block{start,4096,free=1,next=NULL}
+    Core-->>-API: 0
+    API-->>-App: 0
+
+    App->>+API: alloc(64)
+    API->>+Core: alloc(64)
+    Note over Core: parcourt g_head, first-fit trouvé
+    Core->>+Libc: malloc(sizeof(Block)) [split]
+    Libc-->>-Core: Block split{+64,4032,free=1}
+    Note over Core: cur.free = 0, retourne cur.start
+    Core-->>-API: 0x7f...000
+    API-->>-App: 0x7f...000
+
+    App->>+API: alloc(128)
+    API->>+Core: alloc(128)
+    Core->>+Libc: malloc(sizeof(Block)) [split]
+    Libc-->>-Core: Block split{+192,3904,free=1}
+    Core-->>-API: 0x7f...040
+    API-->>-App: 0x7f...040
+
+    App->>+API: dealloc(0x7f...040)
+    API->>+Core: dealloc
+    Note over Core: marque free=1
+    Core->>Core: coalesce()
+    Note over Core: fusion avec bloc adjacent 3904
+    Core->>+Libc: free(Block absorbé)
+    Libc-->>-Core: ok
+    Core-->>-API: void
+    API-->>-App: void
+
+    App->>+API: cleanup()
+    API->>+Core: cleanup
+    Core->>+Libc: free tous les nœuds Block
+    Libc-->>-Core: ok
+    Core->>+Kern: munmap(g_page, 4096)
+    Kern-->>-Core: 0
+    Core-->>-API: 0
+    API-->>-App: 0

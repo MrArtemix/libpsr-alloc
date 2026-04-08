@@ -1,0 +1,21 @@
+flowchart TB
+    App[Code de l'application]
+
+    subgraph LIB[libpsr-alloc]
+        API[API publique<br/>alloc.h]
+        CORE[Implémentation centrale<br/>alloc.c]
+        STATE[(État statique<br/>g_page · g_head)]
+        NEW[new_block]
+        COAL[coalesce]
+    end
+
+    LIBC[(Tas malloc libc)]
+    KERN[Noyau Linux<br/>mmap · munmap]
+
+    App -->|include| API
+    API --> CORE
+    CORE --> STATE
+    CORE --> NEW
+    CORE --> COAL
+    NEW -->|nœuds métadonnées| LIBC
+    CORE -->|appels système| KERN

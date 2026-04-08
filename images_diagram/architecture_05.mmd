@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph Public[API publique — alloc.h]
+        I[init_alloc]
+        A[alloc]
+        D[dealloc]
+        C[cleanup]
+        P[print_alloc_state]
+    end
+
+    subgraph Internal[Auxiliaires internes — alloc.c static]
+        NB[new_block]
+        CO[coalesce]
+    end
+
+    subgraph State[État du module]
+        GP[g_page : char*]
+        GH[g_head : Block*]
+    end
+
+    I --> NB
+    I --> GP
+    I --> GH
+    A --> NB
+    A --> GH
+    D --> CO
+    D --> GH
+    C --> GH
+    C --> GP
+    P --> GH
+    P --> GP
+    CO --> GH

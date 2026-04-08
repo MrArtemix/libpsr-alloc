@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph Owner[libpsr-alloc possède]
+        gp[pointeur g_page]
+        gh[liste g_head]
+        mp[région mmap]
+        bn[nœuds Block]
+    end
+
+    App[Application] -->|reçoit char*| Users[Pointeurs utilisateur<br/>dans la région mmap]
+    Users -.->|doivent revenir via| Owner
+
+    classDef owned fill:#e8f5e9,stroke:#2e7d32;
+    class gp,gh,mp,bn owned;

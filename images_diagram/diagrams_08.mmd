@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> E0 : init_alloc()
+    E0 : 1 bloc libre de 4096 o
+    E0 --> E1 : alloc(64)
+    E1 : A:64 | L:4032
+    E1 --> E2 : alloc(128)
+    E2 : A:64 | A:128 | L:3904
+    E2 --> E3 : dealloc(milieu)
+    E3 : INV-5 temporairement viole
+    E3 --> E4 : coalesce()
+    E4 : A:64 | L:4032 (INV-5 restaure)
+    E4 --> E5 : dealloc(premier) + coalesce()
+    E5 : L:4096
+    E5 --> E1 : alloc(X)
+    E5 --> [*] : cleanup()

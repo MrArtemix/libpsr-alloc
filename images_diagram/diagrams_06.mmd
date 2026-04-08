@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> NonInitialise : démarrage programme
+    NonInitialise --> Initialise : init_alloc() = 0
+    NonInitialise --> NonInitialise : init_alloc() = -1 (rollback)
+    Initialise --> Initialise : alloc / dealloc / print_alloc_state
+    Initialise --> NonInitialise : cleanup() = 0
+    Initialise --> Erreur : cleanup() = -1 (munmap échoue)
+    Erreur --> [*]
+    NonInitialise --> [*]
