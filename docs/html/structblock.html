@@ -133,7 +133,7 @@ Ordre</h4>
 <p>La liste est maintenue dans l'<b>ordre croissant de <span class="tt"><a class="el" href="#a6e89a887b7fcf73f13d8b3071a7db1f1">start</a></span></b>, et les nœuds consécutifs sont <b>physiquement contigus</b> (INV-4) : pour tout <span class="tt">i</span>, <span class="tt">b[i].<a class="el" href="#a6e89a887b7fcf73f13d8b3071a7db1f1">start</a> + b[i].<a class="el" href="#a40c8e08013eb90aa6db19e1cbc7f3186">size</a> == b[i+1].<a class="el" href="#a6e89a887b7fcf73f13d8b3071a7db1f1">start</a></span>.</p>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Durée de vie</h4>
-<p>Les descripteurs sont créés par <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC-01).">new_block()</a></span> dans <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc()</a></span>, dans <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc()</a></span> lors d'un split, et libérés par <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span> via <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce()</a></span> ou par <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup()</a></span> au démontage.</p>
+<p>Les descripteurs sont créés par <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc.">new_block()</a></span> dans <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc()</a></span>, dans <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc()</a></span> lors d'un split, et libérés par <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span> via <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce()</a></span> ou par <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup()</a></span> au démontage.</p>
 <dl class="section note"><dt>Note</dt><dd>Le champ <span class="tt"><a class="el" href="#a5b9bab3f460bc446c4e4d5c1b8fcef34">free</a></span> est un <span class="tt">int</span> et non un <span class="tt">bool</span> car le standard cible est C99 et le code évite <span class="tt">&lt;stdbool.h&gt;</span> pour minimiser les dépendances d'en-têtes. </dd></dl>
 
 <p class="definition">Définition à la ligne <a class="el" href="alloc_8h_source.html#l00118">118</a> du fichier <a class="el" href="alloc_8h_source.html">alloc.h</a>.</p>
@@ -153,7 +153,7 @@ Durée de vie</h4>
 
 <p class="definition">Définition à la ligne <a class="el" href="alloc_8h_source.html#l00121">121</a> du fichier <a class="el" href="alloc_8h_source.html">alloc.h</a>.</p>
 
-<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00122">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00338">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00162">dealloc()</a>, <a class="el" href="alloc_8c_source.html#l00311">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00233">print_alloc_state()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00108">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00324">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00148">dealloc()</a>, <a class="el" href="alloc_8c_source.html#l00297">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00219">print_alloc_state()</a>.</p>
 
 </div>
 </div>
@@ -172,7 +172,7 @@ Durée de vie</h4>
 
 <p class="definition">Définition à la ligne <a class="el" href="alloc_8h_source.html#l00122">122</a> du fichier <a class="el" href="alloc_8h_source.html">alloc.h</a>.</p>
 
-<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00122">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00200">cleanup()</a>, <a class="el" href="alloc_8c_source.html#l00338">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00162">dealloc()</a>, <a class="el" href="alloc_8c_source.html#l00311">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00233">print_alloc_state()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00108">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00186">cleanup()</a>, <a class="el" href="alloc_8c_source.html#l00324">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00148">dealloc()</a>, <a class="el" href="alloc_8c_source.html#l00297">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00219">print_alloc_state()</a>.</p>
 
 </div>
 </div>
@@ -191,7 +191,7 @@ Durée de vie</h4>
 
 <p class="definition">Définition à la ligne <a class="el" href="alloc_8h_source.html#l00120">120</a> du fichier <a class="el" href="alloc_8h_source.html">alloc.h</a>.</p>
 
-<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00122">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00338">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00311">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00233">print_alloc_state()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00108">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00324">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00297">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00219">print_alloc_state()</a>.</p>
 
 </div>
 </div>
@@ -210,7 +210,7 @@ Durée de vie</h4>
 
 <p class="definition">Définition à la ligne <a class="el" href="alloc_8h_source.html#l00119">119</a> du fichier <a class="el" href="alloc_8h_source.html">alloc.h</a>.</p>
 
-<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00122">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00338">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00162">dealloc()</a>, <a class="el" href="alloc_8c_source.html#l00311">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00233">print_alloc_state()</a>.</p>
+<p class="reference">Référencé par <a class="el" href="alloc_8c_source.html#l00108">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00324">coalesce()</a>, <a class="el" href="alloc_8c_source.html#l00148">dealloc()</a>, <a class="el" href="alloc_8c_source.html#l00297">new_block()</a>, et <a class="el" href="alloc_8c_source.html#l00219">print_alloc_state()</a>.</p>
 
 </div>
 </div>

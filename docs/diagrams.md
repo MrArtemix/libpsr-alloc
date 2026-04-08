@@ -61,6 +61,8 @@ sequenceDiagram
     Core-->>-API: 0
     API-->>-App: 0
 ```
+![diagrams diagram 1](diagrams_01.png)
+
 
 ## 1.2 Chemin d'erreur — détection de double-libération
 
@@ -91,6 +93,8 @@ sequenceDiagram
     App->>+API: cleanup()
     API-->>-App: 0
 ```
+![diagrams diagram 2](diagrams_02.png)
+
 
 ## 1.3 Chemin d'échec — mmap ENOMEM
 
@@ -111,6 +115,8 @@ sequenceDiagram
 
     App->>App: perror("init_alloc")
 ```
+![diagrams diagram 3](diagrams_03.png)
+
 
 ## 1.4 Cascade de coalescing (T-08)
 
@@ -147,6 +153,8 @@ sequenceDiagram
     App->>Core: alloc(4096)
     Core-->>App: non-NULL (page entière réutilisée)
 ```
+![diagrams diagram 4](diagrams_04.png)
+
 
 ---
 
@@ -198,6 +206,8 @@ classDiagram
     DecisionsConception ..> GestionnaireMemoire : guide
     Invariants ..> GestionnaireMemoire : contraint
 ```
+![diagrams diagram 5](diagrams_05.png)
+
 
 ## 2.1 Sémantique des champs de Block
 
@@ -221,6 +231,8 @@ stateDiagram-v2
     Erreur --> [*]
     NonInitialise --> [*]
 ```
+![diagrams diagram 6](diagrams_06.png)
+
 
 ---
 
@@ -279,6 +291,8 @@ flowchart LR
     GH --> BN
     GP --> Region
 ```
+![diagrams diagram 7](diagrams_07.png)
+
 
 ## 3.2 Disposition mémoire (vue octet)
 
@@ -322,6 +336,8 @@ stateDiagram-v2
     E5 --> E1 : alloc(X)
     E5 --> [*] : cleanup()
 ```
+![diagrams diagram 8](diagrams_08.png)
+
 
 ---
 
@@ -341,3 +357,5 @@ flowchart TD
     nb2 --> malloc
     print[print_alloc_state] --> gh[parcours g_head]
 ```
+![diagrams diagram 9](diagrams_09.png)
+

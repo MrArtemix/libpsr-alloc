@@ -148,6 +148,8 @@ flowchart LR
     V13 --> V14[v1.4<br/>Portage ARM64]
     V14 --> V20[v2.0<br/>Export métriques]
 ```
+![advanced diagram 1](advanced_01.png)
+
 
 ### 3.2.1 Extension multi-pages (v1.1)
 
@@ -238,6 +240,8 @@ flowchart TD
     classDef err fill:#ffebee,stroke:#c62828;
     class RetErr1,RetErr2,Roll err;
 ```
+![advanced diagram 2](advanced_02.png)
+
 
 ## 4.4 Surface de diagnostic
 

@@ -1,6 +1,7 @@
-@mainpage libpsr-alloc — Référence technique
+libpsr-alloc — Référence technique                         {#mainpage}
+====================================
 
-@tableofcontents
+[TOC]
 
 # 1. Présentation du projet
 

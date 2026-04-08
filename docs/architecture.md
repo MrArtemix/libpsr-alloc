@@ -41,6 +41,8 @@ flowchart TB
     NEW -->|nœuds métadonnées| LIBC
     CORE -->|appels système| KERN
 ```
+![architecture diagram 1](architecture_01.png)
+
 
 ## 1.2 Composants
 
@@ -88,6 +90,8 @@ flowchart LR
         C2 --> C3[g_head = NULL<br/>g_page = NULL]
     end
 ```
+![architecture diagram 2](architecture_02.png)
+
 
 ---
 
@@ -117,6 +121,8 @@ flowchart LR
     LIB -->|mmap munmap| Kernel
     LIB -->|malloc free| Libc
 ```
+![architecture diagram 3](architecture_03.png)
+
 
 **Acteurs**
 
@@ -159,6 +165,8 @@ flowchart TB
     Syscalls --> MmapP
     LibcMalloc --> HeapL
 ```
+![architecture diagram 4](architecture_04.png)
+
 
 **Conteneurs**
 
@@ -207,6 +215,8 @@ flowchart TB
     P --> GP
     CO --> GH
 ```
+![architecture diagram 5](architecture_05.png)
+
 
 **Composants**
 
@@ -257,6 +267,8 @@ flowchart LR
     classDef owned fill:#e8f5e9,stroke:#2e7d32;
     class gp,gh,mp,bn owned;
 ```
+![architecture diagram 6](architecture_06.png)
+
 
 **Règles de propriété**
 
@@ -317,5 +329,7 @@ flowchart TB
     Tar --> Archive
     Archive --> Hash
 ```
+![architecture diagram 7](architecture_07.png)
+
 
 Voir @ref operations.md "Exploitation" pour le pipeline de déploiement complet.

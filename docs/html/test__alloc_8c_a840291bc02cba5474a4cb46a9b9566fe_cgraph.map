@@ -32,7 +32,7 @@
 <area shape="poly" id="edge52_Node000001_Node000019" title=" " alt="" coords="32,397,39,435,51,484,72,536,86,560,105,582,111,588,106,589,101,585,82,564,67,539,46,486,34,436,32,402"/>
 <area shape="rect" id="Node000020" href="$test__alloc_8c.html#a4683038a15fd6143fc1a8ed15f779d1d" title=" " alt="" coords="134,247,225,272"/>
 <area shape="poly" id="edge57_Node000001_Node000020" title=" " alt="" coords="36,372,61,332,80,309,101,289,123,277,120,282,104,294,84,313,66,335,41,374"/>
-<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="424,324,508,350"/>
+<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc." alt="" coords="424,324,508,350"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,314,412,325,407,327,365,319"/>
 <area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="375,352,411,346,407,349,378,356"/>
 <area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="222,345,303,321,300,325,225,350"/>
@@ -55,7 +55,7 @@
 <area shape="poly" id="edge32_Node000012_Node000005" title=" " alt="" coords="225,648,241,642,254,631,274,602,283,574,286,545,284,516,282,455,288,421,305,389,308,385,293,423,287,455,289,516,291,545,289,575,279,604,258,635,244,646,227,653"/>
 <area shape="rect" id="Node000013" href="$alloc_8c.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="309,545,371,571"/>
 <area shape="poly" id="edge30_Node000012_Node000013" title=" " alt="" coords="225,644,255,631,288,607,315,584,319,581,291,611,257,635,227,648"/>
-<area shape="rect" id="Node000014" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="429,545,503,571"/>
+<area shape="rect" id="Node000014" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC)." alt="" coords="429,545,503,571"/>
 <area shape="poly" id="edge31_Node000013_Node000014" title=" " alt="" coords="371,556,416,557,411,559,373,561"/>
 <area shape="poly" id="edge34_Node000015_Node000002" title=" " alt="" coords="232,447,254,434,272,410,279,387,286,361,302,334,306,333,303,337,306,337,291,363,285,388,277,413,258,438,236,451"/>
 <area shape="poly" id="edge35_Node000015_Node000004" title=" " alt="" coords="222,444,294,423,290,426,225,448"/>

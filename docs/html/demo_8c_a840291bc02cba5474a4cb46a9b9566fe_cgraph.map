@@ -30,9 +30,9 @@
 <area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="203,277,287,302,283,305,204,282"/>
 <area shape="rect" id="Node000010" href="$demo_8c.html#a92c291f3bc32251ee155a64653971597" title=" " alt="" coords="271,205,391,231"/>
 <area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="202,254,273,234,269,238,205,258"/>
-<area shape="rect" id="Node000007" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="439,205,523,231"/>
+<area shape="rect" id="Node000007" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc." alt="" coords="439,205,523,231"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="354,257,427,235,423,238,357,262"/>
-<area shape="rect" id="Node000009" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="444,304,518,330"/>
+<area shape="rect" id="Node000009" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC)." alt="" coords="444,304,518,330"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="362,314,431,316,426,318,364,319"/>
 <area shape="poly" id="edge11_Node000011_Node000004" title=" " alt="" coords="208,153,285,131,281,135,211,158"/>
 <area shape="poly" id="edge13_Node000012_Node000008" title=" " alt="" coords="209,314,287,315,282,318,211,319"/>

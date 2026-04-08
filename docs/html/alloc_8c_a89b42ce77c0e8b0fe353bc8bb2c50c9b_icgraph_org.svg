@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04).">
+<g id="a_Node000001"><a xlink:title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">
 <polygon fill="#999999" stroke="#666666" points="352,-130.25 297,-130.25 297,-111 352,-111 352,-130.25"/>
 <text xml:space="preserve" text-anchor="middle" x="324.5" y="-116.75" font-family="Helvetica,sans-Serif" font-size="10.00">coalesce</text>
 </a>

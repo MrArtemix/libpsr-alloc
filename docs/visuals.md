@@ -240,4 +240,3 @@ correspondance suggérée est :
 | Voyant d'état INV-5        | Vérification en direct pendant le parcours    |
 | Chronologie d'allocation   | Compteurs instrumentés `alloc`/`dealloc`      |
 | Compteur d'appels système  | Sortie de `strace -c`                          |
-```

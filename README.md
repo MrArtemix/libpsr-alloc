@@ -150,31 +150,13 @@ explicites (DC-01..05) :
 
 ### Vue de haut niveau
 
-```
-                      ┌──────────────────────┐
-                      │  Code de l'application│
-                      └──────────┬────────────┘
-                                 │ #include "alloc.h"
-                                 ▼
-              ┌──────────────────────────────────────┐
-              │       API publique (alloc.h)         │
-              │  init_alloc · alloc · dealloc        │
-              │  cleanup · print_alloc_state         │
-              └──────────┬───────────────────────────┘
-                         │
-                         ▼
-         ┌───────────────────────────────────────┐
-         │     Cœur interne (alloc.c)            │
-         │  new_block()    coalesce()            │
-         │  g_page         g_head                │
-         └────┬──────────────────────────┬───────┘
-              │                          │
-              ▼                          ▼
-     ┌─────────────────┐       ┌──────────────────┐
-     │ glibc malloc()  │       │ Linux mmap()     │
-     │ (tas métadonnées)│       │ (page user 4 Kio)│
-     └─────────────────┘       └──────────────────┘
-```
+<p align="center">
+  <img src="images_diagram/architecture_01.png" alt="Schéma bloc de haut niveau" width="600"/>
+</p>
+
+*Architecture monolithique : une API publique au-dessus d'un cœur implémentant
+l'allocateur, qui s'appuie sur deux ressources système distinctes — le tas
+libc pour les métadonnées et une page mmap pour les données utilisateur.*
 
 ### Composants
 
@@ -189,21 +171,13 @@ explicites (DC-01..05) :
 
 ### Flux de données
 
-```
-  alloc(size)                    dealloc(ptr)
-       │                              │
-       ▼                              ▼
-  parcours g_head                parcours g_head
-       │                              │
-       ▼ bloc libre trouvé            ▼ bloc correspondant trouvé
-  split si reste ≥ 8             marque free=1
-       │                              │
-       ▼                              ▼
-  marque free=0                  coalesce()
-       │                              │
-       ▼                              ▼
-  retourne cur->start            [INV-5 restauré]
-```
+<p align="center">
+  <img src="images_diagram/architecture_02.png" alt="Flux de données init / alloc / dealloc / cleanup" width="700"/>
+</p>
+
+*Flux détaillé des quatre opérations principales : `init_alloc` (création de
+la page), `alloc` (parcours + split), `dealloc` (marquage + coalescing) et
+`cleanup` (libération de la page).*
 
 ---
 
@@ -248,6 +222,96 @@ Aller au-delà d'une page nécessite les extensions documentées dans la section
 - **Aucun gestionnaire de signal**, **aucun stockage thread-local**, **aucune atomicité**.
 - **Unité de traduction unique** — l'allocateur entier est autonome dans `alloc.c`,
   linkable dans tout programme nécessitant un tas isolé.
+
+---
+
+## 8.bis Diagrammes architecturaux
+
+Les 18 diagrammes complets du projet sont disponibles dans le dossier
+[`images_diagram/`](./images_diagram/). Voici une sélection des vues
+essentielles.
+
+### Modèle C4 — Vue Contexte
+
+<p align="center">
+  <img src="images_diagram/architecture_03.png" alt="C4 Contexte système" width="650"/>
+</p>
+
+*Trois acteurs externes (développeur, étudiant, auditeur) et deux dépendances
+systèmes (noyau Linux, GNU libc).*
+
+### Modèle C4 — Vue Conteneurs
+
+<p align="center">
+  <img src="images_diagram/architecture_04.png" alt="C4 Conteneurs" width="700"/>
+</p>
+
+*Décomposition en unités de déploiement : code utilisateur, interface
+`alloc.h`, implémentation `alloc.c`, tas libc et page mmap.*
+
+### Modèle C4 — Vue Composants
+
+<p align="center">
+  <img src="images_diagram/architecture_05.png" alt="C4 Composants" width="700"/>
+</p>
+
+*Les cinq fonctions publiques et deux auxiliaires internes, avec leurs
+dépendances sur l'état statique `g_page` / `g_head`.*
+
+### Diagramme de classes UML
+
+<p align="center">
+  <img src="images_diagram/diagrams_05.png" alt="Diagramme de classes" width="700"/>
+</p>
+
+*Modélisation des quatre entités : `Block` (structure de données),
+`GestionnaireMemoire` (module singleton), `DecisionsConception` (DC-01..05)
+et `Invariants` (INV-1..6).*
+
+### Séquence — Chemin nominal alloc + dealloc
+
+<p align="center">
+  <img src="images_diagram/diagrams_01.png" alt="Séquence chemin nominal" width="800"/>
+</p>
+
+*Chronologie complète d'une session typique : `init_alloc` → `alloc(64)` →
+`alloc(128)` → `dealloc` avec coalescing → `cleanup`.*
+
+### Machine à états — Cycle de vie de la page
+
+<p align="center">
+  <img src="images_diagram/diagrams_08.png" alt="Machine à états de la page" width="600"/>
+</p>
+
+*Six états (E0..E5) + état terminal, montrant la transition transitoire E3
+où INV-5 est temporairement violé avant que `coalesce()` ne le restaure.*
+
+### Graphe d'appels
+
+<p align="center">
+  <img src="images_diagram/diagrams_09.png" alt="Graphe d'appels" width="700"/>
+</p>
+
+*Relations d'appel entre les fonctions publiques, auxiliaires internes, libc
+et appels système noyau.*
+
+### Gestion des échecs — Flux de rollback `init_alloc`
+
+<p align="center">
+  <img src="images_diagram/advanced_02.png" alt="Flux d'échec init_alloc" width="500"/>
+</p>
+
+*Trois points de décision et deux chemins de rollback garantissant qu'aucune
+ressource n'est fuitée en cas d'échec.*
+
+### Inventaire complet
+
+| Source | Nombre | Liste |
+|---|---|---|
+| `docs/architecture.md` | 7 | `architecture_01..07.png` |
+| `docs/diagrams.md` | 9 | `diagrams_01..09.png` |
+| `docs/advanced.md` | 2 | `advanced_01..02.png` |
+| **Total** | **18** | voir [`images_diagram/README.md`](./images_diagram/README.md) |
 
 ---
 

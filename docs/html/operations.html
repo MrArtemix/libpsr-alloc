@@ -130,7 +130,7 @@ Intégration avec un logging structuré</h3>
 <div class="line">    <a class="code hl_function" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a>(p);    <span class="comment">/* peut écrire sur stderr en cas d&#39;erreur */</span></div>
 <div class="line">    <span class="comment">/* Ajouter ici le logging JSON applicatif */</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aalloc_8h_html_ab7b619c588ce76cff86ad020be304a41"><div class="ttname"><a href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a></div><div class="ttdeci">void dealloc(char *ptr)</div><div class="ttdoc">Libère un bloc précédemment alloué et coalesce immédiatement.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00162">alloc.c:162</a></div></div>
+<div class="ttc" id="aalloc_8h_html_ab7b619c588ce76cff86ad020be304a41"><div class="ttname"><a href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a></div><div class="ttdeci">void dealloc(char *ptr)</div><div class="ttdoc">Libère un bloc précédemment alloué et coalesce immédiatement.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00148">alloc.c:148</a></div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 1.2 Introspection</h2>
 <p><span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state()</a></span> affiche l'état interne complet sur <span class="tt">stdout</span>. En lecture seule, sans appel système autre que <span class="tt">printf</span>, sans allocation.</p>
@@ -170,7 +170,7 @@ Intégration avec un logging structuré</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">psr_blocs_libres</span>  </td><td class="markdownTableBodyNone">jauge  </td><td class="markdownTableBodyNone">Post-coalesce  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">psr_coalesce_fusions_total</span>  </td><td class="markdownTableBodyNone">compteur  </td><td class="markdownTableBodyNone">Boucle de <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce()</a></span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">psr_coalesce_fusions_total</span>  </td><td class="markdownTableBodyNone">compteur  </td><td class="markdownTableBodyNone">Boucle de <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce()</a></span>  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Exemple d'exposition au format Prometheus</h3>
@@ -531,7 +531,7 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 5.3 Pour les relecteurs</h2>
 <ul>
 <li>Vérifier que chaque nouveau chemin de code préserve les six invariants.</li>
-<li>Exécuter <span class="tt">make asan</span> localement sur toute PR touchant <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span> ou <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce</a></span>.</li>
+<li>Exécuter <span class="tt">make asan</span> localement sur toute PR touchant <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span> ou <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce</a></span>.</li>
 <li>Rejeter tout changement introduisant un comportement indéfini.</li>
 <li>Rejeter tout changement introduisant une nouvelle dépendance d'exécution. </li>
 </ul>

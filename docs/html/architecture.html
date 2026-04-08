@@ -137,7 +137,8 @@ $(function() {
 <div class="line">    CORE --&gt; COAL</div>
 <div class="line">    NEW --&gt;|nœuds métadonnées| LIBC</div>
 <div class="line">    CORE --&gt;|appels système| KERN</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+</div><!-- fragment --><p> <img src="architecture_01.png" alt="" class="inline" title="architecture diagram 1"/>    </p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 1.2 Composants</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -147,9 +148,9 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Cœur</b>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span>  </td><td class="markdownTableBodyNone">État global, corps des fonctions publiques  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b><span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC-01).">new_block()</a></span></b>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span> (statique)  </td><td class="markdownTableBodyNone">Alloue un descripteur <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> sur le tas libc (DC-01)  </td></tr>
+<td class="markdownTableBodyNone"><b><span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc.">new_block()</a></span></b>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span> (statique)  </td><td class="markdownTableBodyNone">Alloue un descripteur <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> sur le tas libc (DC-01)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b><span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce()</a></span></b>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span> (statique)  </td><td class="markdownTableBodyNone">Fusion en cascade des blocs libres adjacents (DC-04)  </td></tr>
+<td class="markdownTableBodyNone"><b><span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce()</a></span></b>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span> (statique)  </td><td class="markdownTableBodyNone">Fusion en cascade des blocs libres adjacents (DC-04)  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b><span class="tt"><a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a></span></b>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span> (statique)  </td><td class="markdownTableBodyNone">Adresse de base de la région mmap  </td></tr>
 <tr class="markdownTableRowEven">
@@ -190,7 +191,8 @@ $(function() {
 <div class="line">        C1[libère tous les Block] --&gt; C2[munmap g_page]</div>
 <div class="line">        C2 --&gt; C3[g_head = NULL&lt;br/&gt;g_page = NULL]</div>
 <div class="line">    end</div>
-</div><!-- fragment --><hr  />
+</div><!-- fragment --><p> <img src="architecture_02.png" alt="" class="inline" title="architecture diagram 2"/>    </p>
+<hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 2. Vues du modèle C4</h1>
 <p>Le projet est modélisé selon la <a href="https://c4model.com/">notation C4</a> à trois niveaux : Contexte, Conteneur et Composant.</p>
@@ -213,7 +215,8 @@ $(function() {
 <div class="line">    Auditor --&gt;|audite, exécute sanitizers| LIB</div>
 <div class="line">    LIB --&gt;|mmap munmap| Kernel</div>
 <div class="line">    LIB --&gt;|malloc free| Libc</div>
-</div><!-- fragment --><p><b>Acteurs</b></p>
+</div><!-- fragment --><p> <img src="architecture_03.png" alt="" class="inline" title="architecture diagram 3"/>    </p>
+<p><b>Acteurs</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Acteur  </th><th class="markdownTableHeadNone">Interaction  </th></tr>
@@ -257,7 +260,8 @@ $(function() {
 <div class="line">    Src --&gt;|invoque| LibcMalloc</div>
 <div class="line">    Syscalls --&gt; MmapP</div>
 <div class="line">    LibcMalloc --&gt; HeapL</div>
-</div><!-- fragment --><p><b>Conteneurs</b></p>
+</div><!-- fragment --><p> <img src="architecture_04.png" alt="" class="inline" title="architecture diagram 4"/>    </p>
+<p><b>Conteneurs</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Conteneur  </th><th class="markdownTableHeadNone">Technologie  </th><th class="markdownTableHeadNone">Rôle  </th></tr>
@@ -309,24 +313,25 @@ $(function() {
 <div class="line">    P --&gt; GH</div>
 <div class="line">    P --&gt; GP</div>
 <div class="line">    CO --&gt; GH</div>
-</div><!-- fragment --><p><b>Composants</b></p>
+</div><!-- fragment --><p> <img src="architecture_05.png" alt="" class="inline" title="architecture diagram 5"/>    </p>
+<p><b>Composants</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Composant  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Interaction  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Crée l'état, invoque <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC-01).">new_block</a></span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Crée l'état, invoque <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc.">new_block</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Parcourt <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>, invoque <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC-01).">new_block</a></span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Parcourt <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>, invoque <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc.">new_block</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Parcourt <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>, invoque <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce</a></span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Parcourt <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>, invoque <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Réinitialise l'état, dénmappe la page  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state</a></span>  </td><td class="markdownTableBodyNone">Public  </td><td class="markdownTableBodyNone">Parcours en lecture seule de <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC-01).">new_block</a></span>  </td><td class="markdownTableBodyNone">Auxiliaire  </td><td class="markdownTableBodyNone">Alloue un nœud <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> sur le tas libc  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc.">new_block</a></span>  </td><td class="markdownTableBodyNone">Auxiliaire  </td><td class="markdownTableBodyNone">Alloue un nœud <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> sur le tas libc  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce</a></span>  </td><td class="markdownTableBodyNone">Auxiliaire  </td><td class="markdownTableBodyNone">Fusion en cascade sur la liste de blocs  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce</a></span>  </td><td class="markdownTableBodyNone">Auxiliaire  </td><td class="markdownTableBodyNone">Fusion en cascade sur la liste de blocs  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a></span>  </td><td class="markdownTableBodyNone">État statique  </td><td class="markdownTableBodyNone">Adresse de base de la page gérée  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -342,7 +347,7 @@ $(function() {
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">ID  </th><th class="markdownTableHeadNone">Invariant  </th><th class="markdownTableHeadNone">Garanti par  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">INV-1  </td><td class="markdownTableBodyNone"><span class="tt">b.start ∈ [<a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a>, <a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a> + <a class="el" href="alloc_8h.html#a7d467c1d283fdfa1f2081ba1e0d01b6e" title="Taille en octets de la région mmap gérée.">PAGE_SIZE</a>[</span>  </td><td class="markdownTableBodyNone">Bornes dans <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC-01).">new_block</a></span> côté appelant  </td></tr>
+<td class="markdownTableBodyNone">INV-1  </td><td class="markdownTableBodyNone"><span class="tt">b.start ∈ [<a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a>, <a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a> + <a class="el" href="alloc_8h.html#a7d467c1d283fdfa1f2081ba1e0d01b6e" title="Taille en octets de la région mmap gérée.">PAGE_SIZE</a>[</span>  </td><td class="markdownTableBodyNone">Bornes dans <span class="tt"><a class="el" href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc.">new_block</a></span> côté appelant  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">INV-2  </td><td class="markdownTableBodyNone"><span class="tt">b.size &gt; 0 ∧ b.size mod 8 = 0</span>  </td><td class="markdownTableBodyNone">Précondition de <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a></span>, split aligné  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -350,7 +355,7 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">INV-4  </td><td class="markdownTableBodyNone"><span class="tt">b[i].start + b[i].size = b[i+1].start</span>  </td><td class="markdownTableBodyNone">Construction monotone  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">INV-5  </td><td class="markdownTableBodyNone">Aucun bloc libre adjacent  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce</a></span> après chaque <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span>  </td></tr>
+<td class="markdownTableBodyNone">INV-5  </td><td class="markdownTableBodyNone">Aucun bloc libre adjacent  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce</a></span> après chaque <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">INV-6  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a> ≠ NULL ⟺ <a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a> ≠ NULL</span>  </td><td class="markdownTableBodyNone">Rollback <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc</a></span> + <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span>  </td></tr>
 </table>
@@ -369,7 +374,8 @@ $(function() {
 <div class="line"> </div>
 <div class="line">    classDef owned fill:#e8f5e9,stroke:#2e7d32;</div>
 <div class="line">    class gp,gh,mp,bn owned;</div>
-</div><!-- fragment --><p><b>Règles de propriété</b></p>
+</div><!-- fragment --><p> <img src="architecture_06.png" alt="" class="inline" title="architecture diagram 6"/>    </p>
+<p><b>Règles de propriété</b></p>
 <ol type="1">
 <li>La bibliothèque <b>possède</b> la région mmap et tous les descripteurs <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a>.</li>
 <li>L'application <b>reçoit</b> des pointeurs <span class="tt">char*</span> dans la région mmap mais <b>n'en possède pas</b> la propriété ; celle-ci est récupérée via <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span> ou <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup()</a></span>.</li>
@@ -428,7 +434,8 @@ $(function() {
 <div class="line">    Tag --&gt; Tar</div>
 <div class="line">    Tar --&gt; Archive</div>
 <div class="line">    Archive --&gt; Hash</div>
-</div><!-- fragment --><p>Voir <a class="el" href="operations_8md.html" title="operations.md">Exploitation</a> pour le pipeline de déploiement complet. </p>
+</div><!-- fragment --><p> <img src="architecture_07.png" alt="" class="inline" title="architecture diagram 7"/>    </p>
+<p>Voir <a class="el" href="operations_8md.html" title="operations.md">Exploitation</a> pour le pipeline de déploiement complet. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

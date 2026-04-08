@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" target="_top" xlink:title="Alloue un descripteur Block sur le tas libc (DC&#45;01).">
+<g id="a_Node000003"><a xlink:href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" target="_top" xlink:title="Alloue un descripteur Block sur le tas libc.">
 <polygon fill="white" stroke="#666666" points="241.5,-19.25 179,-19.25 179,0 241.5,0 241.5,-19.25"/>
 <text xml:space="preserve" text-anchor="middle" x="210.25" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">new_block</text>
 </a>

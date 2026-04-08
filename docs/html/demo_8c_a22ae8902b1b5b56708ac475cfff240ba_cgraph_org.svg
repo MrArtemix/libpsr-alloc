@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" target="_top" xlink:title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04).">
+<g id="a_Node000003"><a xlink:href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" target="_top" xlink:title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">
 <polygon fill="white" stroke="#666666" points="244.5,-19.25 189.5,-19.25 189.5,0 244.5,0 244.5,-19.25"/>
 <text xml:space="preserve" text-anchor="middle" x="217" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">coalesce</text>
 </a>

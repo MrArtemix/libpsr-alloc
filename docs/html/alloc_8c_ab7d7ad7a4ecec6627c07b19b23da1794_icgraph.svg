@@ -58,7 +58,7 @@ var sectionId = 'dynsection-9';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Alloue un descripteur Block sur le tas libc (DC&#45;01).">
+<g id="a_Node000001"><a xlink:title="Alloue un descripteur Block sur le tas libc.">
 <polygon fill="#999999" stroke="#666666" points="376.75,-273.12 314.25,-273.12 314.25,-253.87 376.75,-253.87 376.75,-273.12"/>
 <text xml:space="preserve" text-anchor="middle" x="345.5" y="-259.62" font-family="Helvetica,sans-Serif" font-size="10.00">new_block</text>
 </a>

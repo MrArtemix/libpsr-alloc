@@ -103,7 +103,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" target="_top" xlink:title="Alloue un descripteur Block sur le tas libc (DC&#45;01).">
+<g id="a_Node000003"><a xlink:href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" target="_top" xlink:title="Alloue un descripteur Block sur le tas libc.">
 <polygon fill="white" stroke="#666666" points="294,-93.25 231.5,-93.25 231.5,-74 294,-74 294,-93.25"/>
 <text xml:space="preserve" text-anchor="middle" x="262.75" y="-79.75" font-family="Helvetica,sans-Serif" font-size="10.00">new_block</text>
 </a>
@@ -121,7 +121,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" target="_top" xlink:title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04).">
+<g id="a_Node000006"><a xlink:href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" target="_top" xlink:title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">
 <polygon fill="white" stroke="#666666" points="290.25,-19.25 235.25,-19.25 235.25,0 290.25,0 290.25,-19.25"/>
 <text xml:space="preserve" text-anchor="middle" x="262.75" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">coalesce</text>
 </a>

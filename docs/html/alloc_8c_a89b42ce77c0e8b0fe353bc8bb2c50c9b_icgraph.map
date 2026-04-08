@@ -1,5 +1,5 @@
 <map id="coalesce" name="coalesce">
-<area shape="rect" id="Node000001" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="401,153,475,179"/>
+<area shape="rect" id="Node000001" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC)." alt="" coords="401,153,475,179"/>
 <area shape="rect" id="Node000002" href="$alloc_8c.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="291,153,353,179"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,167,354,169,353,164,388,166"/>
 <area shape="rect" id="Node000003" href="$demo_8c.html#a912ee8f38ce28c140ee057bb6f1d4e28" title=" " alt="" coords="133,5,213,31"/>

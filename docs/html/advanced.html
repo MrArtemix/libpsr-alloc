@@ -150,7 +150,7 @@ $(function() {
 <p><b>Compromis.</b> Les appelants doivent arrondir leur taille de requête. Pour une demande de 3 octets, ils doivent appeler <span class="tt">alloc(8)</span>. Documenté dans <a class="el" href="mainpage_8md.html" title="mainpage.md">mainpage.md</a> §6.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 1.4 DC-04 — Coalescing immédiat</h2>
-<p><b>Décision.</b> <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span> invoque <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce()</a></span> de manière synchrone avant de retourner.</p>
+<p><b>Décision.</b> <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span> invoque <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC).">coalesce()</a></span> de manière synchrone avant de retourner.</p>
 <p><b>Alternatives</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -244,7 +244,8 @@ $(function() {
 <div class="line">    V12 --&gt; V13[v1.3&lt;br/&gt;Flag best-fit]</div>
 <div class="line">    V13 --&gt; V14[v1.4&lt;br/&gt;Portage ARM64]</div>
 <div class="line">    V14 --&gt; V20[v2.0&lt;br/&gt;Export métriques]</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+</div><!-- fragment --><p> <img src="advanced_01.png" alt="" class="inline" title="advanced diagram 1"/>    </p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 3.2.1 Extension multi-pages (v1.1)</h3>
 <p>Remplacer <span class="tt"><a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a></span> par <span class="tt">g_pages[]</span>, un tableau dynamique de pages mmap. Chaque page maintient sa propre liste de blocs. Une allocation supérieure à une page déclenche un mmap multi-pages. Impact sur les invariants : INV-3 devient per-page.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
@@ -308,9 +309,9 @@ $(function() {
 <div class="line">}</div>
 <div class="ttc" id="aalloc_8c_html_a2137babb7c8d42696116b1663d6e442a"><div class="ttname"><a href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a">g_head</a></div><div class="ttdeci">static Block * g_head</div><div class="ttdoc">Tête de la liste externe des descripteurs Block.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00052">alloc.c:52</a></div></div>
 <div class="ttc" id="aalloc_8c_html_a817f080846ffb7934e7e17ad10637de1"><div class="ttname"><a href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1">g_page</a></div><div class="ttdeci">static char * g_page</div><div class="ttdoc">Adresse de base de la page utilisateur gérée par mmap.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00041">alloc.c:41</a></div></div>
-<div class="ttc" id="aalloc_8c_html_ab7d7ad7a4ecec6627c07b19b23da1794"><div class="ttname"><a href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794">new_block</a></div><div class="ttdeci">static Block * new_block(char *start, size_t size, int is_free)</div><div class="ttdoc">Alloue un descripteur Block sur le tas libc (DC-01).</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00311">alloc.c:311</a></div></div>
+<div class="ttc" id="aalloc_8c_html_ab7d7ad7a4ecec6627c07b19b23da1794"><div class="ttname"><a href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794">new_block</a></div><div class="ttdeci">static Block * new_block(char *start, size_t size, int is_free)</div><div class="ttdoc">Alloue un descripteur Block sur le tas libc.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00297">alloc.c:297</a></div></div>
 <div class="ttc" id="aalloc_8h_html_a7d467c1d283fdfa1f2081ba1e0d01b6e"><div class="ttname"><a href="alloc_8h.html#a7d467c1d283fdfa1f2081ba1e0d01b6e">PAGE_SIZE</a></div><div class="ttdeci">#define PAGE_SIZE</div><div class="ttdoc">Taille en octets de la région mmap gérée.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8h_source.html#l00077">alloc.h:77</a></div></div>
-<div class="ttc" id="aalloc_8h_html_ab6d23546f9b1f06bc29e64eb84a38583"><div class="ttname"><a href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a></div><div class="ttdeci">int init_alloc(void)</div><div class="ttdoc">Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00087">alloc.c:87</a></div></div>
+<div class="ttc" id="aalloc_8h_html_ab6d23546f9b1f06bc29e64eb84a38583"><div class="ttname"><a href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a></div><div class="ttdeci">int init_alloc(void)</div><div class="ttdoc">Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00073">alloc.c:73</a></div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 4.3 Diagramme de flux d'échec</h2>
 <div class="fragment"><div class="line">flowchart TD</div>
@@ -328,7 +329,8 @@ $(function() {
 <div class="line"> </div>
 <div class="line">    classDef err fill:#ffebee,stroke:#c62828;</div>
 <div class="line">    class RetErr1,RetErr2,Roll err;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+</div><!-- fragment --><p> <img src="advanced_02.png" alt="" class="inline" title="advanced diagram 2"/>    </p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 4.4 Surface de diagnostic</h2>
 <p>Tous les diagnostics d'exécution utilisent <span class="tt">stderr</span> et le préfixe <span class="tt">[<a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a>]</span> pour faciliter le grep :</p>
 <div class="fragment"><div class="line">[dealloc] ERREUR : double-free détecté sur 0x7f3a2b1c0000</div>

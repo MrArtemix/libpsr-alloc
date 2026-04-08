@@ -8,9 +8,9 @@
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="89,104,165,144,160,147,88,109"/>
 <area shape="rect" id="Node000007" href="$alloc_8c.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau." alt="" coords="167,104,239,130"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="119,100,154,107,149,109,119,105"/>
-<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="287,55,370,80"/>
+<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc." alt="" coords="287,55,370,80"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="227,25,283,48,277,49,227,30"/>
-<area shape="rect" id="Node000006" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="292,153,365,179"/>
+<area shape="rect" id="Node000006" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne les blocs libres adjacents en cascade (§5.2 du CDC)." alt="" coords="292,153,365,179"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="235,164,279,166,274,166,235,169"/>
 <area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="237,101,277,87,282,86,239,106"/>
 </map>

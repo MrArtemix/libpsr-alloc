@@ -1,5 +1,5 @@
 <map id="new_block" name="new_block">
-<area shape="rect" id="Node000001" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="424,404,508,430"/>
+<area shape="rect" id="Node000001" title="Alloue un descripteur Block sur le tas libc." alt="" coords="424,404,508,430"/>
 <area shape="rect" id="Node000002" href="$alloc_8c.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First&#45;Fit." alt="" coords="316,428,364,454"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="407,429,366,439,364,434,412,426"/>
 <area shape="rect" id="Node000018" href="$alloc_8c.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau." alt="" coords="304,379,376,404"/>

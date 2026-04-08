@@ -55,22 +55,8 @@ static Block *g_head = NULL;
 /*  3. Auxiliaires internes — déclarations anticipées                       */
 /* ------------------------------------------------------------------------ */
 
-/**
- * @brief   Alloue un descripteur `Block` sur le tas libc (DC-01).
- * @param[in] start    Premier octet de la région décrite dans la page.
- * @param[in] size     Taille de la région en octets (multiple de `ALIGN`).
- * @param[in] is_free  `1` pour un bloc libre, `0` pour un bloc alloué.
- * @return  Pointeur sur le descripteur nouvellement alloué, ou `NULL` si OOM.
- */
 static Block *new_block(char *start, size_t size, int is_free);
-
-/**
- * @brief   Fusionne tous les blocs libres adjacents en cascade (DC-04).
- * @details Appelé par `dealloc()` après avoir marqué un bloc comme libre.
- *          Rétablit l'invariant INV-5 — après l'appel, aucune paire de
- *          blocs consécutifs dans la liste n'est simultanément libre.
- */
-static void coalesce(void);
+static void   coalesce(void);
 
 /* ======================================================================== */
 /*  4. Interface publique                                                   */
