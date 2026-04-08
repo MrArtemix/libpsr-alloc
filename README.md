@@ -23,13 +23,13 @@
 
 ## 1. Présentation
 
-`libpsr-alloc` est une implémentation de référence, qualifiée pour la production,
+`libpsr-alloc` est une implémentation,,
 d'un allocateur mémoire dynamique écrit en C99 standard, ciblant l'espace
 utilisateur Linux x86-64. Il remplace `malloc()`/`free()` par un allocateur
-rigoureusement spécifié reposant directement sur l'appel système `mmap()` du
+spécifié reposant directement sur l'appel système `mmap()` du
 noyau Linux.
 
-L'objectif de conception est la **correction par construction** : chaque
+L'objectif de conception est la **correction ** : chaque
 opération préserve six invariants formellement énoncés (INV-1..6), et chaque
 chemin d'échec possède une procédure de rollback documentée. L'allocateur est
 borné à une unique page de 4 Kio, ce qui rend le comportement déterministe et
@@ -43,9 +43,9 @@ exhaustivement testable.
 # Cloner, compiler et exécuter toute la batterie de tests en moins de 60 s
 git clone https://github.com/uvci-psr2102/libpsr-alloc.git
 cd libpsr-alloc
-make test            # 12/12 tests doivent passer
-make asan            # AddressSanitizer + UBSan sans erreur
-make demo            # Lance la console interactive (prise en main)
+make test # 12/12 tests doivent passer
+make asan # AddressSanitizer + UBSan sans erreur
+make demo # Lance la console interactive (prise en main)
 ```
 
 Résultat attendu : `Résultat : 12 réussis · 0 échoués · 12 total`.
@@ -57,7 +57,7 @@ Résultat attendu : `Résultat : 12 réussis · 0 échoués · 12 total`.
 ### Contexte
 
 `libpsr-alloc` a été conçu comme référence pédagogique pour le cours
-**PSR2102 — Programmation Système & Réseau** du Master 1 CIO&BC de l'Université
+**PSR2102 - Programmation Système & Réseau** du Master 1 CIO&BC de l'Université
 Virtuelle de Côte d'Ivoire. Il implémente, à partir des principes fondamentaux,
 les mécanismes centraux qui sous-tendent les allocateurs industriels tels que
 **jemalloc**, **tcmalloc** et **ptmalloc2** :
@@ -76,10 +76,10 @@ compris** (moins de 300 LOC), **assez rigoureux pour être prouvé correct**
 
 ### Valeur apportée
 
-- **Pédagogique** — une implémentation lisible et commentée des primitives d'allocation
-- **Diagnostique** — en-tête zéro octet permettant de raisonner directement sur la disposition des données
-- **Reproductible** — entièrement déterministe, aucune dépendance externe au-delà de la libc
-- **Auditable** — couverture 100 % des chemins critiques, zéro avertissement d'analyse statique
+- **Pédagogique** - une implémentation lisible et commentée des primitives d'allocation
+- **Diagnostique** - en-tête zéro octet permettant de raisonner directement sur la disposition des données
+- **Reproductible** - entièrement déterministe, aucune dépendance externe au-delà de la libc
+- **Auditable** - couverture 100 % des chemins critiques, zéro avertissement d'analyse statique
 
 ---
 
@@ -97,7 +97,7 @@ contraints, auditables ou embarqués**, cela pose trois problèmes :
 | **Arènes multi-pages** | L'empreinte mémoire est non bornée ; inadapté aux budgets mémoire serrés et au raisonnement formel |
 
 Il nous faut un allocateur **borné**, **déterministe**, **hors-bande** et
-**préservant les invariants par construction**.
+**préservant les invariants **.
 
 ---
 
@@ -109,7 +109,7 @@ explicites (DC-01..05) :
 | DC | Décision | Justification |
 |---|---|---|
 | **DC-01** | Métadonnées hors page (liste chaînée externe) | 0 octet de surcharge dans la page utilisateur |
-| **DC-02** | Heuristique First-Fit O(n) | Simple, correcte par construction, facteur constant faible |
+| **DC-02** | Heuristique First-Fit O(n) | Simple, correcte, facteur constant faible |
 | **DC-03** | Alignement 8 octets (ABI x86-64) | Élimine tout comportement indéfini sur les accès scalaires |
 | **DC-04** | Coalescing immédiat sur `dealloc()` | Garantit INV-5 entre chaque paire d'appels de l'API |
 | **DC-05** | Seuil de split ≥ ALIGN (8 octets) | Empêche les résidus inutilisables, maximise la réutilisation |
@@ -117,13 +117,13 @@ explicites (DC-01..05) :
 ### Différenciation technique
 
 - **Zéro surcharge in-page** : l'utilisateur reçoit une page dont 100 % des
-  4 096 octets sont disponibles. Les métadonnées vivent sur le tas dans une
-  liste chaînée distincte.
+ 4 096 octets sont disponibles. Les métadonnées vivent sur le tas dans une
+ liste chaînée distincte.
 - **État déterministe** : six invariants (INV-1..6) tiennent entre chaque paire
-  d'appels de l'API publique. Ils sont vérifiés en direct par
-  `print_alloc_state()`.
+ d'appels de l'API publique. Ils sont vérifiés en direct par
+ `print_alloc_state()`.
 - **Rayon de panne borné** : l'allocateur gère exactement une page de 4 Kio.
-  Les modes de défaillance sont énumérables et testés de façon exhaustive.
+ Les modes de défaillance sont énumérables et testés de façon exhaustive.
 
 ---
 
@@ -151,11 +151,11 @@ explicites (DC-01..05) :
 ### Vue de haut niveau
 
 <p align="center">
-  <img src="images_diagram/architecture_01.png" alt="Schéma bloc de haut niveau" width="600"/>
+ <img src="images_diagram/architecture_01.png" alt="Schéma bloc de haut niveau" width="600"/>
 </p>
 
 *Architecture monolithique : une API publique au-dessus d'un cœur implémentant
-l'allocateur, qui s'appuie sur deux ressources système distinctes — le tas
+l'allocateur, qui s'appuie sur deux ressources système distinctes - le tas
 libc pour les métadonnées et une page mmap pour les données utilisateur.*
 
 ### Composants
@@ -172,7 +172,7 @@ libc pour les métadonnées et une page mmap pour les données utilisateur.*
 ### Flux de données
 
 <p align="center">
-  <img src="images_diagram/architecture_02.png" alt="Flux de données init / alloc / dealloc / cleanup" width="700"/>
+ <img src="images_diagram/architecture_02.png" alt="Flux de données init / alloc / dealloc / cleanup" width="700"/>
 </p>
 
 *Flux détaillé des quatre opérations principales : `init_alloc` (création de
@@ -220,8 +220,8 @@ Aller au-delà d'une page nécessite les extensions documentées dans la section
 
 - **Aucun effet de bord global** hors de `g_page` et `g_head` (les deux `static`).
 - **Aucun gestionnaire de signal**, **aucun stockage thread-local**, **aucune atomicité**.
-- **Unité de traduction unique** — l'allocateur entier est autonome dans `alloc.c`,
-  linkable dans tout programme nécessitant un tas isolé.
+- **Unité de traduction unique** - l'allocateur entier est autonome dans `alloc.c`,
+ linkable dans tout programme nécessitant un tas isolé.
 
 ---
 
@@ -231,28 +231,28 @@ Les 18 diagrammes complets du projet sont disponibles dans le dossier
 [`images_diagram/`](./images_diagram/). Voici une sélection des vues
 essentielles.
 
-### Modèle C4 — Vue Contexte
+### Modèle C4 - Vue Contexte
 
 <p align="center">
-  <img src="images_diagram/architecture_03.png" alt="C4 Contexte système" width="650"/>
+ <img src="images_diagram/architecture_03.png" alt="C4 Contexte système" width="650"/>
 </p>
 
 *Trois acteurs externes (développeur, étudiant, auditeur) et deux dépendances
 systèmes (noyau Linux, GNU libc).*
 
-### Modèle C4 — Vue Conteneurs
+### Modèle C4 - Vue Conteneurs
 
 <p align="center">
-  <img src="images_diagram/architecture_04.png" alt="C4 Conteneurs" width="700"/>
+ <img src="images_diagram/architecture_04.png" alt="C4 Conteneurs" width="700"/>
 </p>
 
 *Décomposition en unités de déploiement : code utilisateur, interface
 `alloc.h`, implémentation `alloc.c`, tas libc et page mmap.*
 
-### Modèle C4 — Vue Composants
+### Modèle C4 - Vue Composants
 
 <p align="center">
-  <img src="images_diagram/architecture_05.png" alt="C4 Composants" width="700"/>
+ <img src="images_diagram/architecture_05.png" alt="C4 Composants" width="700"/>
 </p>
 
 *Les cinq fonctions publiques et deux auxiliaires internes, avec leurs
@@ -261,26 +261,26 @@ dépendances sur l'état statique `g_page` / `g_head`.*
 ### Diagramme de classes UML
 
 <p align="center">
-  <img src="images_diagram/diagrams_05.png" alt="Diagramme de classes" width="700"/>
+ <img src="images_diagram/diagrams_05.png" alt="Diagramme de classes" width="700"/>
 </p>
 
 *Modélisation des quatre entités : `Block` (structure de données),
 `GestionnaireMemoire` (module singleton), `DecisionsConception` (DC-01..05)
 et `Invariants` (INV-1..6).*
 
-### Séquence — Chemin nominal alloc + dealloc
+### Séquence - Chemin nominal alloc + dealloc
 
 <p align="center">
-  <img src="images_diagram/diagrams_01.png" alt="Séquence chemin nominal" width="800"/>
+ <img src="images_diagram/diagrams_01.png" alt="Séquence chemin nominal" width="800"/>
 </p>
 
-*Chronologie complète d'une session typique : `init_alloc` → `alloc(64)` →
-`alloc(128)` → `dealloc` avec coalescing → `cleanup`.*
+*Chronologie complète d'une session typique : `init_alloc` -> `alloc(64)` ->
+`alloc(128)` -> `dealloc` avec coalescing -> `cleanup`.*
 
-### Machine à états — Cycle de vie de la page
+### Machine à états - Cycle de vie de la page
 
 <p align="center">
-  <img src="images_diagram/diagrams_08.png" alt="Machine à états de la page" width="600"/>
+ <img src="images_diagram/diagrams_08.png" alt="Machine à états de la page" width="600"/>
 </p>
 
 *Six états (E0..E5) + état terminal, montrant la transition transitoire E3
@@ -289,16 +289,16 @@ où INV-5 est temporairement violé avant que `coalesce()` ne le restaure.*
 ### Graphe d'appels
 
 <p align="center">
-  <img src="images_diagram/diagrams_09.png" alt="Graphe d'appels" width="700"/>
+ <img src="images_diagram/diagrams_09.png" alt="Graphe d'appels" width="700"/>
 </p>
 
 *Relations d'appel entre les fonctions publiques, auxiliaires internes, libc
 et appels système noyau.*
 
-### Gestion des échecs — Flux de rollback `init_alloc`
+### Gestion des échecs - Flux de rollback `init_alloc`
 
 <p align="center">
-  <img src="images_diagram/advanced_02.png" alt="Flux d'échec init_alloc" width="500"/>
+ <img src="images_diagram/advanced_02.png" alt="Flux d'échec init_alloc" width="500"/>
 </p>
 
 *Trois points de décision et deux chemins de rollback garantissant qu'aucune
@@ -351,9 +351,9 @@ make test
 Sortie attendue :
 
 ```
-[T-12] cleanup() : retour 0, g_page=NULL, noeuds libérés       [ OK ]
+[T-12] cleanup() : retour 0, g_page=NULL, noeuds libérés [ OK ]
 ------------------------------------------------------------
-  Résultat : 12 réussis ·  0 échoués · 12 total
+ Résultat : 12 réussis · 0 échoués · 12 total
 ============================================================
 ```
 
@@ -369,15 +369,15 @@ Sortie attendue :
 | Noyau | ≥ 4.15 | ≥ 5.15 |
 | GCC | 9.3.0 | 11.4.0+ |
 | Make | 4.2 | 4.3+ |
-| RAM | 64 Mio | — |
-| Disque | 1 Mio | — |
+| RAM | 64 Mio | - |
+| Disque | 1 Mio | - |
 
 ### Étape 1 : chaîne d'outils
 
 ```bash
 sudo apt update
 sudo apt install -y gcc make git
-gcc --version    # vérifier >= 9.3.0
+gcc --version # vérifier >= 9.3.0
 ```
 
 ### Étape 2 : code source
@@ -397,9 +397,9 @@ cd psr2102-exercice1
 ### Étape 3 : compilation
 
 ```bash
-make all        # Compile et exécute les 12 batteries de tests
-make asan       # Recompile sous sanitizers et réexécute
-make clean      # Supprime les artefacts de compilation
+make all # Compile et exécute les 12 batteries de tests
+make asan # Recompile sous sanitizers et réexécute
+make clean # Supprime les artefacts de compilation
 ```
 
 ### Étape 4 : intégration dans un projet tiers
@@ -476,50 +476,50 @@ libpsr-alloc >
 
 Commandes interactives disponibles :
 
-| Commande              | Effet                                              |
+| Commande | Effet |
 |-----------------------|----------------------------------------------------|
-| `init`                | Appelle `init_alloc()` (mmap 4 Kio)                |
-| `alloc <taille>`      | Alloue `<taille>` octets, retourne un ID           |
-| `dealloc <id>`        | Libère le bloc correspondant à l'ID                |
-| `write <id> <texte>`  | Écrit du texte dans un bloc alloué                 |
-| `read <id>`           | Affiche le contenu d'un bloc                       |
-| `state`               | Affiche l'état interne complet (`print_alloc_state`) |
-| `list`                | Liste les pointeurs actifs avec leur ID            |
-| `cleanup`             | Restitue la page au noyau                          |
-| `help`                | Affiche l'aide complète                            |
-| `quit`                | Quitte la console (appelle `cleanup` avant)        |
+| `init` | Appelle `init_alloc()` (mmap 4 Kio) |
+| `alloc <taille>` | Alloue `<taille>` octets, retourne un ID |
+| `dealloc <id>` | Libère le bloc correspondant à l'ID |
+| `write <id> <texte>` | Écrit du texte dans un bloc alloué |
+| `read <id>` | Affiche le contenu d'un bloc |
+| `state` | Affiche l'état interne complet (`print_alloc_state`) |
+| `list` | Liste les pointeurs actifs avec leur ID |
+| `cleanup` | Restitue la page au noyau |
+| `help` | Affiche l'aide complète |
+| `quit` | Quitte la console (appelle `cleanup` avant) |
 
-**Exemple de session** — observer la fragmentation et le coalescing :
+**Exemple de session** - observer la fragmentation et le coalescing :
 
 ```
 libpsr-alloc > init
-  OK init_alloc() = 0
+ OK init_alloc() = 0
 libpsr-alloc > alloc 64
-  OK alloc(64) = 0x108c0d000  [ID 0]
+ OK alloc(64) = 0x108c0d000 [ID 0]
 libpsr-alloc > alloc 128
-  OK alloc(128) = 0x108c0d040  [ID 1]
+ OK alloc(128) = 0x108c0d040 [ID 1]
 libpsr-alloc > alloc 256
-  OK alloc(256) = 0x108c0d0c0  [ID 2]
+ OK alloc(256) = 0x108c0d0c0 [ID 2]
 libpsr-alloc > write 0 Bonjour UVCI
-  OK ecrit 12 octets dans le bloc 0
+ OK ecrit 12 octets dans le bloc 0
 libpsr-alloc > read 0
-  [ID 0, 64 o @ 0x108c0d000] = "Bonjour UVCI"
+ [ID 0, 64 o @ 0x108c0d000] = "Bonjour UVCI"
 libpsr-alloc > dealloc 1
-  OK dealloc(ID 1 -> 0x108c0d040)
+ OK dealloc(ID 1 -> 0x108c0d040)
 libpsr-alloc > state
 +------------------------------------------------------------+
-|  0 | 0x108c0d000   |   64  | [ALLOUÉ]                      |
-|  1 | 0x108c0d040   |  128  | [LIBRE ]                      |
-|  2 | 0x108c0d0c0   |  256  | [ALLOUÉ]                      |
-|  3 | 0x108c0d1c0   | 3648  | [LIBRE ]                      |
+| 0 | 0x108c0d000 | 64 | [ALLOUÉ] |
+| 1 | 0x108c0d040 | 128 | [LIBRE ] |
+| 2 | 0x108c0d0c0 | 256 | [ALLOUÉ] |
+| 3 | 0x108c0d1c0 | 3648 | [LIBRE ] |
 +------------------------------------------------------------+
 libpsr-alloc > dealloc 0
-  OK dealloc(ID 0 -> 0x108c0d000)
+ OK dealloc(ID 0 -> 0x108c0d000)
 libpsr-alloc > dealloc 2
-  OK dealloc(ID 2 -> 0x108c0d0c0)
+ OK dealloc(ID 2 -> 0x108c0d0c0)
 libpsr-alloc > state
 +------------------------------------------------------------+
-|  0 | 0x108c0d000   | 4096  | [LIBRE ]                      |
+| 0 | 0x108c0d000 | 4096 | [LIBRE ] |
 +------------------------------------------------------------+
 libpsr-alloc > quit
 ```
@@ -533,26 +533,26 @@ libpsr-alloc > quit
 
 int main(void)
 {
-    if (init_alloc() != 0) {
-        perror("init_alloc");
-        return 1;
-    }
+ if (init_alloc() != 0) {
+ perror("init_alloc");
+ return 1;
+ }
 
-    char *nom   = alloc(32);
-    char *email = alloc(64);
-    if (!nom || !email) {
-        cleanup();
-        return 1;
-    }
+ char *nom = alloc(32);
+ char *email = alloc(64);
+ if (!nom || !email) {
+ cleanup();
+ return 1;
+ }
 
-    strcpy(nom,   "UVCI PSR2102");
-    strcpy(email, "contact@uvci.edu.ci");
+ strcpy(nom, "UVCI PSR2102");
+ strcpy(email, "contact@uvci.edu.ci");
 
-    printf("%s <%s>\n", nom, email);
+ printf("%s <%s>\n", nom, email);
 
-    dealloc(email);
-    dealloc(nom);
-    return cleanup();
+ dealloc(email);
+ dealloc(nom);
+ return cleanup();
 }
 ```
 
@@ -570,11 +570,11 @@ gcc -Wall -Wextra -std=c99 -o demo demo.c alloc.c
 
 int main(void)
 {
-    init_alloc();
-    (void)alloc(64);
-    (void)alloc(128);
-    print_alloc_state();     /* Dump interne complet */
-    return cleanup();
+ init_alloc();
+ (void)alloc(64);
+ (void)alloc(128);
+ print_alloc_state(); /* Dump interne complet */
+ return cleanup();
 }
 ```
 
@@ -583,14 +583,14 @@ int main(void)
 ```c
 char *buffer = alloc(1024);
 if (buffer == NULL) {
-    /* Causes énumérées :
-     *  - size <= 0
-     *  - size non multiple de 8
-     *  - espace contigu insuffisant
-     *  - malloc() métadonnée a échoué
-     */
-    fprintf(stderr, "échec de l'allocation\n");
-    return -1;
+ /* Causes énumérées :
+ * - size <= 0
+ * - size non multiple de 8
+ * - espace contigu insuffisant
+ * - malloc() métadonnée a échoué
+ */
+ fprintf(stderr, "échec de l'allocation\n");
+ return -1;
 }
 ```
 
@@ -602,10 +602,10 @@ char *ptrs[N];
 
 init_alloc();
 for (int i = 0; i < N; i++) ptrs[i] = alloc(8);
-for (int i = 0; i < N; i += 2) dealloc(ptrs[i]);   /* libère indices pairs */
-print_alloc_state();                               /* vue fragmentée     */
-for (int i = 1; i < N; i += 2) dealloc(ptrs[i]);   /* libère impairs → coalescing complet */
-print_alloc_state();                               /* un seul bloc libre attendu */
+for (int i = 0; i < N; i += 2) dealloc(ptrs[i]); /* libère indices pairs */
+print_alloc_state(); /* vue fragmentée */
+for (int i = 1; i < N; i += 2) dealloc(ptrs[i]); /* libère impairs -> coalescing complet */
+print_alloc_state(); /* un seul bloc libre attendu */
 cleanup();
 ```
 
@@ -620,10 +620,10 @@ complète est de **5 fonctions** et **1 type**.
 
 ```c
 typedef struct block {
-    char         *start;  /* Premier octet de la région gérée            */
-    size_t        size;   /* Taille de la région en octets (multiple de ALIGN) */
-    int           free;   /* 1 = LIBRE, 0 = ALLOUÉ                       */
-    struct block *next;   /* Nœud suivant (NULL = dernier)               */
+ char *start; /* Premier octet de la région gérée */
+ size_t size; /* Taille de la région en octets (multiple de ALIGN) */
+ int free; /* 1 = LIBRE, 0 = ALLOUÉ */
+ struct block *next; /* Nœud suivant (NULL = dernier) */
 } Block;
 ```
 
@@ -642,7 +642,7 @@ Acquiert une région mmap de 4 Kio et crée le bloc libre initial.
 | **Précondition** | `g_page == NULL` |
 | **Post-condition** | `g_page != NULL`, un unique bloc libre de 4 096 octets |
 | **Retour** | `0` en cas de succès, `-1` en cas d'échec (`errno` positionné) |
-| **Idempotence** | Oui — un second appel retourne `0` sans effet |
+| **Idempotence** | Oui - un second appel retourne `0` sans effet |
 | **Thread-safe** | Non |
 
 **Modes d'échec** : `mmap` ENOMEM, échec de `malloc()` métadonnée
@@ -719,18 +719,18 @@ Exemple de sortie :
 
 ```
 +------------------------------------------------------------+
-|     ÉTAT DU GESTIONNAIRE DE MÉMOIRE — PSR2102              |
+| ÉTAT DU GESTIONNAIRE DE MÉMOIRE - PSR2102 |
 +------------------------------------------------------------+
-|  Page : 0x7f3a2b1c0000  Taille : 4096 octets               |
+| Page : 0x7f3a2b1c0000 Taille : 4096 octets |
 +----+------------------+---------+---------------------------+
-| ID |   Adresse début  |  Taille | État                      |
+| ID | Adresse début | Taille | État |
 +----+------------------+---------+---------------------------+
-|  0 | 0x7f3a2b1c0000   |     64  | [ALLOUÉ]                  |
-|  1 | 0x7f3a2b1c0040   |    128  | [ALLOUÉ]                  |
-|  2 | 0x7f3a2b1c00c0   |   3904  | [LIBRE ]                  |
+| 0 | 0x7f3a2b1c0000 | 64 | [ALLOUÉ] |
+| 1 | 0x7f3a2b1c0040 | 128 | [ALLOUÉ] |
+| 2 | 0x7f3a2b1c00c0 | 3904 | [LIBRE ] |
 +----+------------------+---------+---------------------------+
-|  Libre  :  3904 o ( 95.3%)   Alloué :   192 o (  4.7%)     |
-|  Blocs  : 3 (1 libres + 2 alloués)      INV-5 : OK          |
+| Libre : 3904 o ( 95.3%) Alloué : 192 o ( 4.7%) |
+| Blocs : 3 (1 libres + 2 alloués) INV-5 : OK |
 +------------------------------------------------------------+
 ```
 
@@ -741,32 +741,32 @@ programmatique en aval, l'état interne se projette sur le schéma JSON suivant 
 
 ```json
 {
-  "page": {
-    "base": "0x7f3a2b1c0000",
-    "size": 4096
-  },
-  "blocks": [
-    { "id": 0, "start": "0x7f3a2b1c0000", "size":   64, "state": "ALLOUE" },
-    { "id": 1, "start": "0x7f3a2b1c0040", "size":  128, "state": "ALLOUE" },
-    { "id": 2, "start": "0x7f3a2b1c00c0", "size": 3904, "state": "LIBRE"  }
-  ],
-  "stats": {
-    "octets_alloues": 192,
-    "octets_libres": 3904,
-    "pct_alloues": 4.7,
-    "pct_libres": 95.3,
-    "nombre_blocs": 3,
-    "blocs_libres": 1,
-    "blocs_alloues": 2
-  },
-  "invariants": {
-    "INV_1_dans_plage": true,
-    "INV_2_aligne":  true,
-    "INV_3_conservation": true,
-    "INV_4_contigu": true,
-    "INV_5_pas_libre_adjacent": true,
-    "INV_6_globales_coherentes": true
-  }
+ "page": {
+ "base": "0x7f3a2b1c0000",
+ "size": 4096
+ },
+ "blocks": [
+ { "id": 0, "start": "0x7f3a2b1c0000", "size": 64, "state": "ALLOUE" },
+ { "id": 1, "start": "0x7f3a2b1c0040", "size": 128, "state": "ALLOUE" },
+ { "id": 2, "start": "0x7f3a2b1c00c0", "size": 3904, "state": "LIBRE" }
+ ],
+ "stats": {
+ "octets_alloues": 192,
+ "octets_libres": 3904,
+ "pct_alloues": 4.7,
+ "pct_libres": 95.3,
+ "nombre_blocs": 3,
+ "blocs_libres": 1,
+ "blocs_alloues": 2
+ },
+ "invariants": {
+ "INV_1_dans_plage": true,
+ "INV_2_aligne": true,
+ "INV_3_conservation": true,
+ "INV_4_contigu": true,
+ "INV_5_pas_libre_adjacent": true,
+ "INV_6_globales_coherentes": true
+ }
 }
 ```
 
@@ -790,7 +790,7 @@ programmatique en aval, l'état interne se projette sur le schéma JSON suivant 
 
 - **Standard** : ISO C99, aucune extension GNU
 - **Warnings comme erreurs** : tout le code compile proprement sous
-  `-Wall -Wextra -Wpedantic -Wshadow -Wformat=2`
+ `-Wall -Wextra -Wpedantic -Wshadow -Wformat=2`
 - **Indentation** : 4 espaces, pas de tabulations
 - **Nommage** : `snake_case` pour fonctions et variables, `UPPER_SNAKE` pour macros
 - **Commentaires** : compatibles Doxygen partout où l'API est publique
@@ -808,9 +808,9 @@ programmatique en aval, l'état interne se projette sur le schéma JSON suivant 
 
 ```bash
 make clean
-make test          # 12/12 requis
-make asan          # 0 erreur requis
-make fanalyzer     # 0 warning requis
+make test # 12/12 requis
+make asan # 0 erreur requis
+make fanalyzer # 0 warning requis
 ```
 
 ---
@@ -820,9 +820,9 @@ make fanalyzer     # 0 warning requis
 ### Philosophie des tests
 
 - **Autosuffisants** : chaque batterie appelle `cleanup()` avant `init_alloc()`
-  pour l'isolation
+ pour l'isolation
 - **Échec rapide** : toute assertion ratée interrompt la batterie et incrémente
-  le compteur d'échecs
+ le compteur d'échecs
 - **Déterministes** : aucun aléatoire, aucune dépendance temporelle
 - **Traçables** : chaque test se rapporte à une exigence du CDC (BF-xx, DC-xx, BNF-xx)
 
@@ -830,14 +830,14 @@ make fanalyzer     # 0 warning requis
 
 | ID | Groupe | Scénario | Attendu | Exigence |
 |---|---|---|---|---|
-| T-01 | Initialisation | `init_alloc()` → un bloc libre 4096 o | `0` | BF-01 |
+| T-01 | Initialisation | `init_alloc()` -> un bloc libre 4096 o | `0` | BF-01 |
 | T-02 | Erreur alloc | `alloc(7)` (non aligné) | `NULL` | BNF-02 |
 | T-03 | Erreur alloc | `alloc(0)` (taille nulle) | `NULL` | BNF-02 |
 | T-04 | Erreur alloc | `alloc(8192)` (dépasse page) | `NULL` | BF-07 |
 | T-05 | Allocations | `alloc(64)+alloc(128)+alloc(256)` | 3 non-NULL distincts | BF-02 |
 | T-06 | Intégrité | `memset(a, 0xAA, 64)` puis `dealloc(b)` | `a[0..63] == 0xAA` | BF-03 |
 | T-07 | Coalescing | paire `dealloc` adjacente | Bloc unique coalescé | DC-04 |
-| T-08 | Coalescing total | Libération totale → `alloc(4096)` | non-NULL | DC-04 |
+| T-08 | Coalescing total | Libération totale -> `alloc(4096)` | non-NULL | DC-04 |
 | T-09 | Split | `alloc(8)` dans un bloc libéré de 16 o | Résidu 8 o | DC-05 |
 | T-10 | Remplissage | 512 × `alloc(8)`, puis `alloc(8)` | `NULL` | BF-07 |
 | T-11 | Double-free | `dealloc(p); dealloc(p);` | Message `stderr`, pas de crash | BF-08 |
@@ -846,9 +846,9 @@ make fanalyzer     # 0 warning requis
 ### Exécution des tests
 
 ```bash
-make test         # Build standard + exécution
-make asan         # Build sanitizé + exécution
-make fanalyzer    # Analyse statique uniquement
+make test # Build standard + exécution
+make asan # Build sanitizé + exécution
+make fanalyzer # Analyse statique uniquement
 ```
 
 ### Couverture
@@ -866,23 +866,23 @@ make fanalyzer    # Analyse statique uniquement
 
 ```
 ============================================================
-  PSR2102 — Exercice 1 : Tests du gestionnaire mémoire
-  Plan de tests §15 — 12 batteries T-01..T-12
+ PSR2102 - Exercice 1 : Tests du gestionnaire mémoire
+ Plan de tests §15 - 12 batteries T-01..T-12
 ============================================================
-[T-01] init_alloc() -> 1 bloc libre 4096 o, retour 0          [ OK ]
-[T-02] alloc(7) non-multiple de 8 -> NULL                     [ OK ]
-[T-03] alloc(0) taille nulle -> NULL                          [ OK ]
-[T-04] alloc(8192) dépasse page -> NULL                       [ OK ]
-[T-05] alloc(64)+alloc(128)+alloc(256) -> 3 ptr distincts     [ OK ]
-[T-06] memset(a,0xAA,64) : intégrité après dealloc(b)         [ OK ]
-[T-07] dealloc(b)+dealloc(a) : blocs adjacents fusionnés      [ OK ]
-[T-08] dealloc all -> alloc(4096) != NULL                     [ OK ]
-[T-09] alloc(8) dans bloc de 16 libéré -> résidu 8 o          [ OK ]
-[T-10] 512 alloc(8) puis alloc(8) sur page pleine -> NULL     [ OK ]
-[T-11] dealloc(p) x2 : message stderr, pas de crash           [ OK ]
-[T-12] cleanup() : retour 0, g_page=NULL, noeuds libérés      [ OK ]
+[T-01] init_alloc() -> 1 bloc libre 4096 o, retour 0 [ OK ]
+[T-02] alloc(7) non-multiple de 8 -> NULL [ OK ]
+[T-03] alloc(0) taille nulle -> NULL [ OK ]
+[T-04] alloc(8192) dépasse page -> NULL [ OK ]
+[T-05] alloc(64)+alloc(128)+alloc(256) -> 3 ptr distincts [ OK ]
+[T-06] memset(a,0xAA,64) : intégrité après dealloc(b) [ OK ]
+[T-07] dealloc(b)+dealloc(a) : blocs adjacents fusionnés [ OK ]
+[T-08] dealloc all -> alloc(4096) != NULL [ OK ]
+[T-09] alloc(8) dans bloc de 16 libéré -> résidu 8 o [ OK ]
+[T-10] 512 alloc(8) puis alloc(8) sur page pleine -> NULL [ OK ]
+[T-11] dealloc(p) x2 : message stderr, pas de crash [ OK ]
+[T-12] cleanup() : retour 0, g_page=NULL, noeuds libérés [ OK ]
 ------------------------------------------------------------
-  Résultat : 12 réussis ·  0 échoués · 12 total
+ Résultat : 12 réussis · 0 échoués · 12 total
 ============================================================
 ```
 
@@ -950,8 +950,8 @@ sur toute erreur signalée :
 
 ```bash
 gcc -fsanitize=address,undefined -g -std=c99 \
-    -Wall -Wextra -Wpedantic -Wshadow -Wformat=2 \
-    -o test_alloc_asan alloc.c test_alloc.c
+ -Wall -Wextra -Wpedantic -Wshadow -Wformat=2 \
+ -o test_alloc_asan alloc.c test_alloc.c
 ./test_alloc_asan
 # Doit sortir avec le code 0 et aucune ligne ==ERROR==
 ```
@@ -959,12 +959,12 @@ gcc -fsanitize=address,undefined -g -std=c99 \
 ### Limites connues
 
 - **Non thread-safe**. L'accès concurrent à `g_head` est un comportement
-  indéfini. Voir [Roadmap](#21-roadmap) item 2.
+ indéfini. Voir [Roadmap](#21-roadmap) item 2.
 - **Aucune page de garde / canary**. Les débordements à l'intérieur d'une
-  région allouée ne sont pas détectés par l'allocateur lui-même (utiliser
-  ASAN en développement).
+ région allouée ne sont pas détectés par l'allocateur lui-même (utiliser
+ ASAN en développement).
 - **Métadonnées sur le tas libc**. Si le tas libc est corrompu, l'état de
-  l'allocateur peut devenir incohérent. Atténué par `-fsanitize=address` en CI.
+ l'allocateur peut devenir incohérent. Atténué par `-fsanitize=address` en CI.
 
 ### Signalement de vulnérabilités
 
@@ -996,7 +996,7 @@ Usage recommandé :
 
 ```c
 #ifdef DEBUG
-    print_alloc_state();
+ print_alloc_state();
 #endif
 ```
 
@@ -1004,8 +1004,8 @@ Usage recommandé :
 
 | Outil | Commande | Ce qu'il attrape |
 |---|---|---|
-| `gdb` | `gdb ./test_alloc` | Crashes, points d'arrêt |
-| `valgrind --tool=memcheck` | `valgrind --leak-check=full ./test_alloc` | Fuites, lectures non initialisées |
+| `gdb` | `gdb./test_alloc` | Crashes, points d'arrêt |
+| `valgrind --tool=memcheck` | `valgrind --leak-check=full./test_alloc` | Fuites, lectures non initialisées |
 | AddressSanitizer | `make asan` | Dépassement tas, use-after-free |
 | UndefinedBehaviorSanitizer | `make asan` | Overflow signé, accès non aligné |
 | `gcc -fanalyzer` | `make fanalyzer` | Null deref, code mort, fuites (statique) |
@@ -1046,7 +1046,7 @@ psr2102-exercice1/
 ├── demo.c
 ├── Makefile
 ├── README.md
-└── .gitignore
+└──.gitignore
 ```
 
 ### Checklist de release
@@ -1061,7 +1061,7 @@ git tag -a v1.0.0 -m 'Release 1.0.0'
 # 3. Packaging
 VERSION=1.0.0
 mkdir -p dist/psr2102-exercice1
-cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md .gitignore dist/psr2102-exercice1/
+cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md.gitignore dist/psr2102-exercice1/
 tar -czf dist/psr2102-exercice1-v${VERSION}.tar.gz -C dist psr2102-exercice1/
 
 # 4. Empreinte
@@ -1076,18 +1076,18 @@ shasum -a 256 dist/psr2102-exercice1-v${VERSION}.tar.gz > dist/SHA256SUMS
 name: ci
 on: [push, pull_request]
 jobs:
-  build-and-test:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Installer la chaîne d'outils
-        run: sudo apt install -y gcc make
-      - name: Compiler et tester
-        run: make test
-      - name: AddressSanitizer
-        run: make asan
-      - name: Analyse statique
-        run: make fanalyzer
+ build-and-test:
+ runs-on: ubuntu-22.04
+ steps:
+ - uses: actions/checkout@v4
+ - name: Installer la chaîne d'outils
+ run: sudo apt install -y gcc make
+ - name: Compiler et tester
+ run: make test
+ - name: AddressSanitizer
+ run: make asan
+ - name: Analyse statique
+ run: make fanalyzer
 ```
 
 ### Environnements
@@ -1127,9 +1127,9 @@ jobs:
 
 ```bash
 make clean
-make test          # 12/12 requis
-make asan          # 0 erreur requis
-make fanalyzer     # 0 warning requis
+make test # 12/12 requis
+make asan # 0 erreur requis
+make fanalyzer # 0 warning requis
 ```
 
 6. Commit avec Conventional Commits :
@@ -1170,7 +1170,7 @@ Diffusé sous **Licence MIT**.
 MIT License
 
 Copyright (c) 2026 Université Virtuelle de Côte d'Ivoire (UVCI)
-                   Équipe projet M1 CIO&BC — PSR2102
+ Équipe projet M1 CIO&BC - PSR2102
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

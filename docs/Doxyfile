@@ -1,134 +1,134 @@
 # =============================================================================
-#  Doxyfile — libpsr-alloc
-#  Doxygen >= 1.9
-#  Build:   cd docs && doxygen Doxyfile
-#  Output:  docs/html/index.html
+# Doxyfile - libpsr-alloc
+# Doxygen >= 1.9
+# Build: cd docs && doxygen Doxyfile
+# Output: docs/html/index.html
 # =============================================================================
 
 # ---- Project ----------------------------------------------------------------
-PROJECT_NAME           = "libpsr-alloc"
-PROJECT_NUMBER         = "1.0.0"
-PROJECT_BRIEF          = "Allocateur mémoire personnalisé déterministe basé sur mmap (PSR2102)"
-PROJECT_LOGO           =
-OUTPUT_DIRECTORY       = .
-CREATE_SUBDIRS         = NO
-ALLOW_UNICODE_NAMES    = YES
-OUTPUT_LANGUAGE        = French
-BRIEF_MEMBER_DESC      = YES
-REPEAT_BRIEF           = YES
-ALWAYS_DETAILED_SEC    = YES
-INLINE_INHERITED_MEMB  = YES
-FULL_PATH_NAMES        = NO
-TAB_SIZE               = 4
-MARKDOWN_SUPPORT       = YES
-AUTOLINK_SUPPORT       = YES
-BUILTIN_STL_SUPPORT    = NO
-OPTIMIZE_OUTPUT_FOR_C  = YES
+PROJECT_NAME = "libpsr-alloc"
+PROJECT_NUMBER = "1.0.0"
+PROJECT_BRIEF = "Allocateur mémoire personnalisé déterministe basé sur mmap (PSR2102)"
+PROJECT_LOGO =
+OUTPUT_DIRECTORY = .
+CREATE_SUBDIRS = NO
+ALLOW_UNICODE_NAMES = YES
+OUTPUT_LANGUAGE = French
+BRIEF_MEMBER_DESC = YES
+REPEAT_BRIEF = YES
+ALWAYS_DETAILED_SEC = YES
+INLINE_INHERITED_MEMB = YES
+FULL_PATH_NAMES = NO
+TAB_SIZE = 4
+MARKDOWN_SUPPORT = YES
+AUTOLINK_SUPPORT = YES
+BUILTIN_STL_SUPPORT = NO
+OPTIMIZE_OUTPUT_FOR_C = YES
 USE_MDFILE_AS_MAINPAGE = mainpage.md
-TOC_INCLUDE_HEADINGS   = 4
+TOC_INCLUDE_HEADINGS = 4
 
 # ---- Build ------------------------------------------------------------------
-EXTRACT_ALL            = YES
-EXTRACT_PRIVATE        = YES
-EXTRACT_PACKAGE        = YES
-EXTRACT_STATIC         = YES
-EXTRACT_LOCAL_CLASSES  = YES
-EXTRACT_ANON_NSPACES   = YES
-HIDE_UNDOC_MEMBERS     = NO
-HIDE_UNDOC_CLASSES     = NO
-HIDE_FRIEND_COMPOUNDS  = NO
-INTERNAL_DOCS          = YES
-CASE_SENSE_NAMES       = YES
-HIDE_SCOPE_NAMES       = NO
-SHOW_INCLUDE_FILES     = YES
-SHOW_HEADERFILE        = YES
-SHOW_GROUPED_MEMB_INC  = NO
-FORCE_LOCAL_INCLUDES   = NO
-INLINE_INFO            = YES
-SORT_MEMBER_DOCS       = YES
-SORT_BRIEF_DOCS        = NO
-GENERATE_TODOLIST      = YES
-GENERATE_TESTLIST      = YES
-GENERATE_BUGLIST       = YES
+EXTRACT_ALL = YES
+EXTRACT_PRIVATE = YES
+EXTRACT_PACKAGE = YES
+EXTRACT_STATIC = YES
+EXTRACT_LOCAL_CLASSES = YES
+EXTRACT_ANON_NSPACES = YES
+HIDE_UNDOC_MEMBERS = NO
+HIDE_UNDOC_CLASSES = NO
+HIDE_FRIEND_COMPOUNDS = NO
+INTERNAL_DOCS = YES
+CASE_SENSE_NAMES = YES
+HIDE_SCOPE_NAMES = NO
+SHOW_INCLUDE_FILES = YES
+SHOW_HEADERFILE = YES
+SHOW_GROUPED_MEMB_INC = NO
+FORCE_LOCAL_INCLUDES = NO
+INLINE_INFO = YES
+SORT_MEMBER_DOCS = YES
+SORT_BRIEF_DOCS = NO
+GENERATE_TODOLIST = YES
+GENERATE_TESTLIST = YES
+GENERATE_BUGLIST = YES
 
 # ---- Input ------------------------------------------------------------------
-INPUT                  = ../alloc.h \
-                         ../alloc.c \
-                         ../test_alloc.c \
-                         ../demo.c \
-                         mainpage.md \
-                         architecture.md \
-                         diagrams.md \
-                         advanced.md \
-                         operations.md \
-                         visuals.md
-INPUT_ENCODING         = UTF-8
-FILE_PATTERNS          = *.c *.h *.md
-RECURSIVE              = NO
-EXCLUDE                =
-EXAMPLE_PATH           = ..
-EXAMPLE_PATTERNS       = *
-IMAGE_PATH             = ../images_diagram
+INPUT = ../alloc.h \
+ ../alloc.c \
+ ../test_alloc.c \
+ ../demo.c \
+ mainpage.md \
+ architecture.md \
+ diagrams.md \
+ advanced.md \
+ operations.md \
+ visuals.md
+INPUT_ENCODING = UTF-8
+FILE_PATTERNS = *.c *.h *.md
+RECURSIVE = NO
+EXCLUDE =
+EXAMPLE_PATH = ..
+EXAMPLE_PATTERNS = *
+IMAGE_PATH = ../images_diagram
 
 # ---- Source browser ---------------------------------------------------------
-SOURCE_BROWSER         = YES
-INLINE_SOURCES         = YES
-STRIP_CODE_COMMENTS    = NO
+SOURCE_BROWSER = YES
+INLINE_SOURCES = YES
+STRIP_CODE_COMMENTS = NO
 REFERENCED_BY_RELATION = YES
-REFERENCES_RELATION    = YES
+REFERENCES_RELATION = YES
 REFERENCES_LINK_SOURCE = YES
 
 # ---- Alphabetical index -----------------------------------------------------
-ALPHABETICAL_INDEX     = YES
+ALPHABETICAL_INDEX = YES
 
 # ---- HTML output ------------------------------------------------------------
-GENERATE_HTML          = YES
-HTML_OUTPUT            = html
-HTML_FILE_EXTENSION    = .html
-HTML_COLORSTYLE        = LIGHT
-HTML_DYNAMIC_MENUS     = YES
-HTML_DYNAMIC_SECTIONS  = YES
+GENERATE_HTML = YES
+HTML_OUTPUT = html
+HTML_FILE_EXTENSION = .html
+HTML_COLORSTYLE = LIGHT
+HTML_DYNAMIC_MENUS = YES
+HTML_DYNAMIC_SECTIONS = YES
 HTML_INDEX_NUM_ENTRIES = 100
-GENERATE_TREEVIEW      = YES
-FULL_SIDEBAR           = YES
-DISABLE_INDEX          = NO
-SEARCHENGINE           = YES
+GENERATE_TREEVIEW = YES
+FULL_SIDEBAR = YES
+DISABLE_INDEX = NO
+SEARCHENGINE = YES
 
 # ---- LaTeX ------------------------------------------------------------------
-GENERATE_LATEX         = NO
+GENERATE_LATEX = NO
 
 # ---- Preprocessor -----------------------------------------------------------
-ENABLE_PREPROCESSING   = YES
-MACRO_EXPANSION        = YES
-EXPAND_ONLY_PREDEF     = NO
-SEARCH_INCLUDES        = YES
-PREDEFINED             = PAGE_SIZE=4096 ALIGN=8
+ENABLE_PREPROCESSING = YES
+MACRO_EXPANSION = YES
+EXPAND_ONLY_PREDEF = NO
+SEARCH_INCLUDES = YES
+PREDEFINED = PAGE_SIZE=4096 ALIGN=8
 
 # ---- Diagrams (dot / PlantUML) ----------------------------------------------
-HAVE_DOT               = YES
-DOT_NUM_THREADS        = 0
-CLASS_GRAPH            = YES
-COLLABORATION_GRAPH    = YES
-GROUP_GRAPHS           = YES
-UML_LOOK               = YES
-UML_LIMIT_NUM_FIELDS   = 10
-TEMPLATE_RELATIONS     = YES
-INCLUDE_GRAPH          = YES
-INCLUDED_BY_GRAPH      = YES
-CALL_GRAPH             = YES
-CALLER_GRAPH           = YES
-GRAPHICAL_HIERARCHY    = YES
-DIRECTORY_GRAPH        = YES
-DOT_IMAGE_FORMAT       = svg
-INTERACTIVE_SVG        = YES
-DOT_MULTI_TARGETS      = YES
-GENERATE_LEGEND        = YES
-DOT_CLEANUP            = YES
+HAVE_DOT = YES
+DOT_NUM_THREADS = 0
+CLASS_GRAPH = YES
+COLLABORATION_GRAPH = YES
+GROUP_GRAPHS = YES
+UML_LOOK = YES
+UML_LIMIT_NUM_FIELDS = 10
+TEMPLATE_RELATIONS = YES
+INCLUDE_GRAPH = YES
+INCLUDED_BY_GRAPH = YES
+CALL_GRAPH = YES
+CALLER_GRAPH = YES
+GRAPHICAL_HIERARCHY = YES
+DIRECTORY_GRAPH = YES
+DOT_IMAGE_FORMAT = svg
+INTERACTIVE_SVG = YES
+DOT_MULTI_TARGETS = YES
+GENERATE_LEGEND = YES
+DOT_CLEANUP = YES
 
 # ---- Warnings ---------------------------------------------------------------
-QUIET                  = NO
-WARNINGS               = YES
-WARN_IF_UNDOCUMENTED   = YES
-WARN_IF_DOC_ERROR      = YES
-WARN_NO_PARAMDOC       = YES
-WARN_AS_ERROR          = NO
+QUIET = NO
+WARNINGS = YES
+WARN_IF_UNDOCUMENTED = YES
+WARN_IF_DOC_ERROR = YES
+WARN_NO_PARAMDOC = YES
+WARN_AS_ERROR = NO

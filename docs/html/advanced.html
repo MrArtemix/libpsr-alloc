@@ -238,14 +238,11 @@ $(function() {
 </table>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 3.2 Chemins d'évolution</h2>
-<div class="fragment"><div class="line">flowchart LR</div>
-<div class="line">    V1[v1.0&lt;br/&gt;1 page · 1 thread] --&gt; V11[v1.1&lt;br/&gt;Multi-pages]</div>
-<div class="line">    V11 --&gt; V12[v1.2&lt;br/&gt;Thread-safe]</div>
-<div class="line">    V12 --&gt; V13[v1.3&lt;br/&gt;Flag best-fit]</div>
-<div class="line">    V13 --&gt; V14[v1.4&lt;br/&gt;Portage ARM64]</div>
-<div class="line">    V14 --&gt; V20[v2.0&lt;br/&gt;Export métriques]</div>
-</div><!-- fragment --><p> <img src="advanced_01.png" alt="" class="inline" title="advanced diagram 1"/>    </p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<div class="image">
+<img src="advanced_01.png" alt=""/>
+<div class="caption">
+advanced diagram 1</div></div>
+    <h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 3.2.1 Extension multi-pages (v1.1)</h3>
 <p>Remplacer <span class="tt"><a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a></span> par <span class="tt">g_pages[]</span>, un tableau dynamique de pages mmap. Chaque page maintient sa propre liste de blocs. Une allocation supérieure à une page déclenche un mmap multi-pages. Impact sur les invariants : INV-3 devient per-page.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
@@ -314,23 +311,11 @@ $(function() {
 <div class="ttc" id="aalloc_8h_html_ab6d23546f9b1f06bc29e64eb84a38583"><div class="ttname"><a href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a></div><div class="ttdeci">int init_alloc(void)</div><div class="ttdoc">Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00073">alloc.c:73</a></div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 4.3 Diagramme de flux d'échec</h2>
-<div class="fragment"><div class="line">flowchart TD</div>
-<div class="line">    Start[init_alloc appelé] --&gt; Chk1{g_page NULL?}</div>
-<div class="line">    Chk1 --&gt;|non| Ret0[retour 0]</div>
-<div class="line">    Chk1 --&gt;|oui| Call[mmap]</div>
-<div class="line">    Call --&gt; Chk2{mmap OK?}</div>
-<div class="line">    Chk2 --&gt;|non F-01| RetErr1[retour -1&lt;br/&gt;errno du noyau]</div>
-<div class="line">    Chk2 --&gt;|oui| Assign[g_page = p]</div>
-<div class="line">    Assign --&gt; NewBlk[new_block]</div>
-<div class="line">    NewBlk --&gt; Chk3{malloc OK?}</div>
-<div class="line">    Chk3 --&gt;|non F-02| Roll[munmap rollback&lt;br/&gt;g_page = NULL]</div>
-<div class="line">    Roll --&gt; RetErr2[retour -1]</div>
-<div class="line">    Chk3 --&gt;|oui| Ret1[retour 0]</div>
-<div class="line"> </div>
-<div class="line">    classDef err fill:#ffebee,stroke:#c62828;</div>
-<div class="line">    class RetErr1,RetErr2,Roll err;</div>
-</div><!-- fragment --><p> <img src="advanced_02.png" alt="" class="inline" title="advanced diagram 2"/>    </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<div class="image">
+<img src="advanced_02.png" alt=""/>
+<div class="caption">
+advanced diagram 2</div></div>
+    <h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 4.4 Surface de diagnostic</h2>
 <p>Tous les diagnostics d'exécution utilisent <span class="tt">stderr</span> et le préfixe <span class="tt">[<a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a>]</span> pour faciliter le grep :</p>
 <div class="fragment"><div class="line">[dealloc] ERREUR : double-free détecté sur 0x7f3a2b1c0000</div>

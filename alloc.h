@@ -1,18 +1,18 @@
 /**
- * @file    alloc.h
- * @brief   Interface publique de libpsr-alloc — un allocateur mémoire
- *          personnalisé déterministe pour Linux x86-64.
+ * @file alloc.h
+ * @brief Interface publique de libpsr-alloc - un allocateur mémoire
+ * personnalisé déterministe pour Linux x86-64.
  *
- * @author  Équipe projet PSR2102 — Université Virtuelle de Côte d'Ivoire
+ * @author Équipe projet PSR2102 - Université Virtuelle de Côte d'Ivoire
  * @version 1.0.0
- * @date    2026-04
+ * @date 2026-04
  *
  * @copyright
- * Copyright (c) 2026 UVCI — M1 CIO&BC. Diffusé sous licence MIT.
+ * Copyright (c) 2026 UVCI - M1 CIO&BC. Diffusé sous licence MIT.
  *
  * @details
  * `libpsr-alloc` remplace `malloc()` / `free()` de la libc par un allocateur
- * rigoureusement spécifié reposant directement sur l'appel système `mmap()`
+ * spécifié reposant directement sur l'appel système `mmap()`
  * du noyau Linux. L'allocateur gère une unique page de 4 Kio, utilise une
  * heuristique First-Fit avec coalescing immédiat, et stocke toutes les
  * métadonnées **hors** de la page gérée (hors-bande, DC-01).
@@ -26,12 +26,12 @@
  *
  * ### Invariants (INV-1..6)
  * Maintenus entre chaque paire d'appels de l'API publique :
- *  1. `b.start ∈ [g_page, g_page + PAGE_SIZE[`
- *  2. `b.size > 0 ∧ b.size mod ALIGN = 0`
- *  3. `∑ b.size = PAGE_SIZE`
- *  4. `b[i].start + b[i].size = b[i+1].start`
- *  5. aucune paire de blocs libres adjacents
- *  6. `g_head ≠ NULL ⟺ g_page ≠ NULL`
+ * 1. `b.start ∈ [g_page, g_page + PAGE_SIZE[`
+ * 2. `b.size > 0 ∧ b.size mod ALIGN = 0`
+ * 3. `∑ b.size = PAGE_SIZE`
+ * 4. `b[i].start + b[i].size = b[i+1].start`
+ * 5. aucune paire de blocs libres adjacents
+ * 6. `g_head ≠ NULL ⟺ g_page ≠ NULL`
  *
  * ### Thread-safety
  * Cet allocateur n'est **pas** thread-safe. L'accès concurrent à l'état du
@@ -43,12 +43,12 @@
  * #include "alloc.h"
  *
  * int main(void) {
- *     if (init_alloc() != 0) return 1;
- *     char *p = alloc(64);
- *     if (p == NULL) { cleanup(); return 1; }
- *     // ... utilisation de p ...
- *     dealloc(p);
- *     return cleanup();
+ * if (init_alloc() != 0) return 1;
+ * char *p = alloc(64);
+ * if (p == NULL) { cleanup(); return 1; }
+ * // ... utilisation de p ...
+ * dealloc(p);
+ * return cleanup();
  * }
  * @endcode
  *
@@ -63,7 +63,7 @@
 #include <stddef.h>
 
 /* ======================================================================== */
-/*  Constantes de compilation                                               */
+/* Constantes de compilation */
 /* ======================================================================== */
 
 /**
@@ -87,12 +87,12 @@
 #define ALIGN 8
 
 /* ======================================================================== */
-/*  Types                                                                   */
+/* Types */
 /* ======================================================================== */
 
 /**
  * @struct block
- * @brief  Descripteur hors-bande d'une région contiguë de la page gérée.
+ * @brief Descripteur hors-bande d'une région contiguë de la page gérée.
  *
  * @details
  * Un descripteur `Block` est alloué sur le tas libc (via `malloc()`) et vit
@@ -112,18 +112,18 @@
  * ou par `cleanup()` au démontage.
  *
  * @note Le champ `free` est un `int` et non un `bool` car le standard cible
- *       est C99 et le code évite `<stdbool.h>` pour minimiser les dépendances
- *       d'en-têtes.
+ * est C99 et le code évite `<stdbool.h>` pour minimiser les dépendances
+ * d'en-têtes.
  */
 typedef struct block {
-    char         *start;  /**< Premier octet de la région gérée dans la page.        */
-    size_t        size;   /**< Taille de la région en octets ; toujours multiple de ALIGN. */
-    int           free;   /**< Drapeau d'état : `1` = LIBRE, `0` = ALLOUÉ.           */
-    struct block *next;   /**< Nœud suivant dans l'ordre croissant, ou NULL.          */
+    char *start; /**< Premier octet de la région gérée dans la page. */
+    size_t size; /**< Taille de la région en octets ; toujours multiple de ALIGN. */
+    int free; /**< Drapeau d'état : `1` = LIBRE, `0` = ALLOUÉ. */
+    struct block *next; /**< Nœud suivant dans l'ordre croissant, ou NULL. */
 } Block;
 
 /* ======================================================================== */
-/*  API publique                                                            */
+/* API publique */
 /* ======================================================================== */
 
 /**
@@ -150,17 +150,17 @@ typedef struct block {
  * - Les invariants INV-1..6 sont satisfaits
  *
  * @return
- *  - `0` en cas de succès
- *  - `-1` en cas d'échec ; `errno` est positionné par l'appel système ayant
- *    échoué (`mmap` ou `munmap`) ou par `malloc`
+ * - `0` en cas de succès
+ * - `-1` en cas d'échec ; `errno` est positionné par l'appel système ayant
+ * échoué (`mmap` ou `munmap`) ou par `malloc`
  *
  * @note Non thread-safe.
  *
  * @par Exemple
  * @code
  * if (init_alloc() != 0) {
- *     perror("init_alloc");
- *     exit(EXIT_FAILURE);
+ * perror("init_alloc");
+ * exit(EXIT_FAILURE);
  * }
  * @endcode
  *
@@ -183,13 +183,13 @@ int init_alloc(void);
  * @verbatim
  * cur <- g_head
  * tant que cur != NULL :
- *     si cur.free && cur.size >= size :
- *         reste = cur.size - size
- *         si reste >= ALIGN :
- *             scinder cur en [size | reste]
- *         cur.free = 0
- *         retourner cur.start
- *     cur = cur.next
+ * si cur.free && cur.size >= size :
+ * reste = cur.size - size
+ * si reste >= ALIGN :
+ * scinder cur en [size | reste]
+ * cur.free = 0
+ * retourner cur.start
+ * cur = cur.next
  * retourner NULL
  * @endverbatim
  *
@@ -205,26 +205,26 @@ int init_alloc(void);
  * Temps `O(n)`, espace `O(1)`, où `n` est le nombre courant de blocs
  * (majoré par `PAGE_SIZE / ALIGN = 512`).
  *
- * @param[in] size  Nombre d'octets demandés ; doit satisfaire `size > 0` et
- *                  `size % ALIGN == 0`.
+ * @param[in] size Nombre d'octets demandés ; doit satisfaire `size > 0` et
+ * `size % ALIGN == 0`.
  *
  * @return
- *  - Pointeur sur le premier octet de la région allouée en cas de succès
- *  - `NULL` en cas de : taille invalide, taille non alignée, allocateur
- *    non initialisé, aucun bloc libre assez grand, échec d'allocation
- *    de métadonnée
+ * - Pointeur sur le premier octet de la région allouée en cas de succès
+ * - `NULL` en cas de : taille invalide, taille non alignée, allocateur
+ * non initialisé, aucun bloc libre assez grand, échec d'allocation
+ * de métadonnée
  *
  * @note Non thread-safe.
  * @warning Le pointeur retourné doit être libéré via `dealloc()` ou
- *          récupéré en bloc par `cleanup()`. Le passer à `free()` de la
- *          libc est un comportement indéfini.
+ * récupéré en bloc par `cleanup()`. Le passer à `free()` de la
+ * libc est un comportement indéfini.
  *
  * @par Exemple
  * @code
  * char *buf = alloc(128);
  * if (buf == NULL) {
- *     fprintf(stderr, "allocation échouée\n");
- *     return -1;
+ * fprintf(stderr, "allocation échouée\n");
+ * return -1;
  * }
  * memset(buf, 0, 128);
  * dealloc(buf);
@@ -241,35 +241,35 @@ char *alloc(int size);
  * Recherche dans la liste un `Block` dont le champ `start` correspond au
  * pointeur fourni. En cas de correspondance, le bloc est marqué libre et
  * `coalesce()` est invoqué de manière synchrone (DC-04) pour fusionner
- * tout bloc libre adjacent — potentiellement en cascade.
+ * tout bloc libre adjacent - potentiellement en cascade.
  *
  * ### Gestion des erreurs
- * - **`ptr == NULL`** — no-op silencieux (conforme à la sémantique de
- *   `free(NULL)` en POSIX et ISO C).
- * - **Double-libération** (`cur->free == 1` à la correspondance) — émet un
- *   diagnostic sur `stderr` et retourne sans modifier l'état.
- * - **Pointeur inconnu** (liste épuisée sans correspondance) — émet un
- *   diagnostic sur `stderr` et retourne sans modifier l'état.
+ * - **`ptr == NULL`** - no-op silencieux (conforme à la sémantique de
+ * `free(NULL)` en POSIX et ISO C).
+ * - **Double-libération** (`cur->free == 1` à la correspondance) - émet un
+ * diagnostic sur `stderr` et retourne sans modifier l'état.
+ * - **Pointeur inconnu** (liste épuisée sans correspondance) - émet un
+ * diagnostic sur `stderr` et retourne sans modifier l'état.
  *
  * ### Post-condition (en cas de libération réussie)
  * L'invariant INV-5 est vérifié : aucune paire de blocs adjacents dans la
  * liste n'est simultanément libre.
  *
- * @param[in] ptr  Pointeur précédemment retourné par `alloc()`, ou `NULL`.
+ * @param[in] ptr Pointeur précédemment retourné par `alloc()`, ou `NULL`.
  *
  * @note Non thread-safe.
  * @warning `ptr` doit pointer sur le **premier octet** d'une allocation
- *          retournée par `alloc()`. Passer un pointeur intérieur, un
- *          pointeur issu de `malloc()` libc ou toute autre valeur est un
- *          comportement indéfini — le pointeur sera soit rejeté
- *          (diagnostic de pointeur inconnu), soit silencieusement ignoré.
+ * retournée par `alloc()`. Passer un pointeur intérieur, un
+ * pointeur issu de `malloc()` libc ou toute autre valeur est un
+ * comportement indéfini - le pointeur sera soit rejeté
+ * (diagnostic de pointeur inconnu), soit silencieusement ignoré.
  *
  * @par Exemple
  * @code
  * char *p = alloc(64);
- * dealloc(p);       // libération valide
- * dealloc(p);       // affiche un diagnostic de double-free, pas de crash
- * dealloc(NULL);    // no-op silencieux
+ * dealloc(p); // libération valide
+ * dealloc(p); // affiche un diagnostic de double-free, pas de crash
+ * dealloc(NULL); // no-op silencieux
  * @endcode
  *
  * @see alloc()
@@ -295,8 +295,8 @@ void dealloc(char *ptr);
  * - L'invariant INV-6 est vérifié
  *
  * @return
- *  - `0` en cas de succès
- *  - `-1` si `munmap()` échoue ; `errno` est positionné par le noyau
+ * - `0` en cas de succès
+ * - `-1` si `munmap()` échoue ; `errno` est positionné par le noyau
  *
  * @note Non thread-safe.
  *
@@ -328,18 +328,18 @@ int cleanup(void);
  * ### Exemple de sortie
  * @verbatim
  * +------------------------------------------------------------+
- * |     ÉTAT DU GESTIONNAIRE DE MÉMOIRE — PSR2102              |
+ * | ÉTAT DU GESTIONNAIRE DE MÉMOIRE - PSR2102 |
  * +------------------------------------------------------------+
- * |  Page : 0x7f...  Taille : 4096 octets                      |
+ * | Page : 0x7f... Taille : 4096 octets |
  * +----+------------------+---------+---------------------------+
- * | ID |   Adresse début  |  Taille | État                      |
+ * | ID | Adresse début | Taille | État |
  * +----+------------------+---------+---------------------------+
- * |  0 | 0x7f...000       |     64  | [ALLOUÉ]                  |
- * |  1 | 0x7f...040       |    128  | [ALLOUÉ]                  |
- * |  2 | 0x7f...0c0       |   3904  | [LIBRE ]                  |
+ * | 0 | 0x7f...000 | 64 | [ALLOUÉ] |
+ * | 1 | 0x7f...040 | 128 | [ALLOUÉ] |
+ * | 2 | 0x7f...0c0 | 3904 | [LIBRE ] |
  * +----+------------------+---------+---------------------------+
- * |  Libre  :  3904 o   Alloué :   192 o                        |
- * |  Blocs  : 3                       INV-5 : OK                |
+ * | Libre : 3904 o Alloué : 192 o |
+ * | Blocs : 3 INV-5 : OK |
  * +------------------------------------------------------------+
  * @endverbatim
  *
