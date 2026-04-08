@@ -15,6 +15,7 @@ HDR       = alloc.h
 BIN       = test_alloc
 BIN_ASAN  = test_alloc_asan
 BIN_PROD  = test_alloc_prod
+BIN_DEMO  = demo_cli
 
 # ----------------------------------------------------------------------------
 #  Cible par défaut : compilation développement + exécution tests
@@ -56,11 +57,21 @@ prod: $(SRC) $(HDR)
 	$(CC) -O2 -s $(STD) -o $(BIN_PROD) $(SRC)
 
 # ----------------------------------------------------------------------------
+#  Demo interactive — console REPL pour piloter l'allocateur a la main
+# ----------------------------------------------------------------------------
+$(BIN_DEMO): alloc.c demo.c $(HDR)
+	$(CC) $(WARN) $(STD) $(DBG) -o $(BIN_DEMO) alloc.c demo.c
+
+.PHONY: demo
+demo: $(BIN_DEMO)
+	./$(BIN_DEMO)
+
+# ----------------------------------------------------------------------------
 #  Nettoyage
 # ----------------------------------------------------------------------------
 .PHONY: clean
 clean:
-	rm -f $(BIN) $(BIN_ASAN) $(BIN_PROD) *.o core
+	rm -f $(BIN) $(BIN_ASAN) $(BIN_PROD) $(BIN_DEMO) *.o core
 
 # ----------------------------------------------------------------------------
 #  Aide
@@ -73,4 +84,5 @@ help:
 	@echo "  make asan       - tests sous AddressSanitizer"
 	@echo "  make fanalyzer  - analyse statique GCC"
 	@echo "  make prod       - binaire production optimisé"
+	@echo "  make demo       - compile et lance la console interactive"
 	@echo "  make clean      - supprime les binaires"

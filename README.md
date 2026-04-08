@@ -45,6 +45,7 @@ git clone https://github.com/uvci-psr2102/libpsr-alloc.git
 cd libpsr-alloc
 make test            # 12/12 tests doivent passer
 make asan            # AddressSanitizer + UBSan sans erreur
+make demo            # Lance la console interactive (prise en main)
 ```
 
 Résultat attendu : `Résultat : 12 réussis · 0 échoués · 12 total`.
@@ -393,6 +394,72 @@ make test CFLAGS='-DPAGE_SIZE=8192 -std=c99 -Wall -Wextra'
 
 ## 13. Utilisation
 
+### Console interactive (prise en main)
+
+Le projet inclut une console REPL autonome (`demo.c`) qui permet de piloter
+manuellement l'allocateur sans écrire une ligne de C supplémentaire. Idéal
+pour la prise en main et la démonstration.
+
+```bash
+make demo
+```
+
+La commande compile `demo.c` + `alloc.c` puis lance une invite :
+
+```
+libpsr-alloc >
+```
+
+Commandes interactives disponibles :
+
+| Commande              | Effet                                              |
+|-----------------------|----------------------------------------------------|
+| `init`                | Appelle `init_alloc()` (mmap 4 Kio)                |
+| `alloc <taille>`      | Alloue `<taille>` octets, retourne un ID           |
+| `dealloc <id>`        | Libère le bloc correspondant à l'ID                |
+| `write <id> <texte>`  | Écrit du texte dans un bloc alloué                 |
+| `read <id>`           | Affiche le contenu d'un bloc                       |
+| `state`               | Affiche l'état interne complet (`print_alloc_state`) |
+| `list`                | Liste les pointeurs actifs avec leur ID            |
+| `cleanup`             | Restitue la page au noyau                          |
+| `help`                | Affiche l'aide complète                            |
+| `quit`                | Quitte la console (appelle `cleanup` avant)        |
+
+**Exemple de session** — observer la fragmentation et le coalescing :
+
+```
+libpsr-alloc > init
+  OK init_alloc() = 0
+libpsr-alloc > alloc 64
+  OK alloc(64) = 0x108c0d000  [ID 0]
+libpsr-alloc > alloc 128
+  OK alloc(128) = 0x108c0d040  [ID 1]
+libpsr-alloc > alloc 256
+  OK alloc(256) = 0x108c0d0c0  [ID 2]
+libpsr-alloc > write 0 Bonjour UVCI
+  OK ecrit 12 octets dans le bloc 0
+libpsr-alloc > read 0
+  [ID 0, 64 o @ 0x108c0d000] = "Bonjour UVCI"
+libpsr-alloc > dealloc 1
+  OK dealloc(ID 1 -> 0x108c0d040)
+libpsr-alloc > state
++------------------------------------------------------------+
+|  0 | 0x108c0d000   |   64  | [ALLOUÉ]                      |
+|  1 | 0x108c0d040   |  128  | [LIBRE ]                      |
+|  2 | 0x108c0d0c0   |  256  | [ALLOUÉ]                      |
+|  3 | 0x108c0d1c0   | 3648  | [LIBRE ]                      |
++------------------------------------------------------------+
+libpsr-alloc > dealloc 0
+  OK dealloc(ID 0 -> 0x108c0d000)
+libpsr-alloc > dealloc 2
+  OK dealloc(ID 2 -> 0x108c0d0c0)
+libpsr-alloc > state
++------------------------------------------------------------+
+|  0 | 0x108c0d000   | 4096  | [LIBRE ]                      |
++------------------------------------------------------------+
+libpsr-alloc > quit
+```
+
 ### Exemple minimal
 
 ```c
@@ -651,6 +718,7 @@ programmatique en aval, l'état interne se projette sur le schéma JSON suivant 
 | `make asan` | Gate sûreté mémoire | Avant commit |
 | `make fanalyzer` | Gate analyse statique | Avant merge |
 | `make prod` | Build production optimisé | À la livraison |
+| `make demo` | Console interactive REPL | Prise en main / démo |
 | `make clean` | Supprime les artefacts | À la demande |
 | `make help` | Liste les cibles disponibles | Découverte |
 
@@ -911,6 +979,7 @@ psr2102-exercice1/
 ├── alloc.h
 ├── alloc.c
 ├── test_alloc.c
+├── demo.c
 ├── Makefile
 ├── README.md
 └── .gitignore
@@ -928,7 +997,7 @@ git tag -a v1.0.0 -m 'Release 1.0.0'
 # 3. Packaging
 VERSION=1.0.0
 mkdir -p dist/psr2102-exercice1
-cp alloc.h alloc.c test_alloc.c Makefile README.md .gitignore dist/psr2102-exercice1/
+cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md .gitignore dist/psr2102-exercice1/
 tar -czf dist/psr2102-exercice1-v${VERSION}.tar.gz -C dist psr2102-exercice1/
 
 # 4. Empreinte

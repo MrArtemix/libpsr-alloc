@@ -264,6 +264,7 @@ psr2102-exercice1/
 ├── alloc.h
 ├── alloc.c
 ├── test_alloc.c
+├── demo.c
 ├── Makefile
 ├── README.md
 ├── docs/
@@ -293,7 +294,7 @@ git tag -a v1.0.0 -m 'Release 1.0.0'
 VERSION=1.0.0
 DEST=dist/psr2102-exercice1
 mkdir -p ${DEST}
-cp alloc.h alloc.c test_alloc.c Makefile README.md .gitignore ${DEST}/
+cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md .gitignore ${DEST}/
 cp -r docs ${DEST}/
 tar -czf dist/psr2102-exercice1-v${VERSION}.tar.gz -C dist psr2102-exercice1/
 
@@ -351,7 +352,7 @@ jobs:
         run: |
           VERSION=${GITHUB_REF#refs/tags/v}
           mkdir -p dist/psr2102-exercice1
-          cp alloc.h alloc.c test_alloc.c Makefile README.md .gitignore dist/psr2102-exercice1/
+          cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md .gitignore dist/psr2102-exercice1/
           cp -r docs dist/psr2102-exercice1/
           tar -czf dist/psr2102-exercice1-v${VERSION}.tar.gz -C dist psr2102-exercice1/
           shasum -a 256 dist/psr2102-exercice1-v${VERSION}.tar.gz > dist/SHA256SUMS

@@ -106,7 +106,7 @@ $(function() {
   <div class="headertitle"><div class="title">Architecture </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 1. Architecture du système</h1>
 <p><span class="tt">libpsr-alloc</span> est une <b>bibliothèque monolithique en unité de traduction unique</b> exposant une API C de 5 fonctions au-dessus de deux auxiliaires internes. Sa thèse architecturale est que la correction d'un allocateur s'obtient au mieux par :</p>
 <ol type="1">
@@ -114,7 +114,7 @@ $(function() {
 <li><b>La séparation des métadonnées et des données utilisateur</b> — descripteurs sur le tas libc, octets utilisateur dans une région mmap dédiée.</li>
 <li><b>La préservation des invariants par construction</b> — chaque chemin de mutation rétablit INV-1..6 avant de redonner la main à l'appelant.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 1.1 Schéma bloc de haut niveau</h2>
 <div class="fragment"><div class="line">flowchart TB</div>
 <div class="line">    App[Code de l&#39;application]</div>
@@ -137,7 +137,7 @@ $(function() {
 <div class="line">    CORE --&gt; COAL</div>
 <div class="line">    NEW --&gt;|nœuds métadonnées| LIBC</div>
 <div class="line">    CORE --&gt;|appels système| KERN</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 1.2 Composants</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -159,7 +159,7 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Tas métadonnées</b>  </td><td class="markdownTableBodyNone">Tas libc (malloc)  </td><td class="markdownTableBodyNone">Stockage des nœuds descripteurs <span class="tt"><a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a></span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
 1.3 Flux de données</h2>
 <div class="fragment"><div class="line">flowchart LR</div>
 <div class="line">    subgraph Init[init_alloc]</div>
@@ -191,10 +191,10 @@ $(function() {
 <div class="line">        C2 --&gt; C3[g_head = NULL&lt;br/&gt;g_page = NULL]</div>
 <div class="line">    end</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 2. Vues du modèle C4</h1>
 <p>Le projet est modélisé selon la <a href="https://c4model.com/">notation C4</a> à trois niveaux : Contexte, Conteneur et Composant.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 2.1 C4 Niveau 1 — Contexte système</h2>
 <div class="fragment"><div class="line">flowchart LR</div>
 <div class="line">    Dev([Développeur&lt;br/&gt;intégrant libpsr-alloc])</div>
@@ -228,7 +228,7 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">GNU libc  </td><td class="markdownTableBodyNone">Fournit <span class="tt">malloc</span> / <span class="tt">free</span> pour les nœuds <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> descripteurs  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 2.2 C4 Niveau 2 — Conteneurs</h2>
 <div class="fragment"><div class="line">flowchart TB</div>
 <div class="line">    subgraph App[Processus applicatif]</div>
@@ -276,7 +276,7 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">malloc / free  </td><td class="markdownTableBodyNone">Libc  </td><td class="markdownTableBodyNone">Allocation des descripteurs <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 2.3 C4 Niveau 3 — Composants</h2>
 <div class="fragment"><div class="line">flowchart TB</div>
 <div class="line">    subgraph Public[API publique — alloc.h]</div>
@@ -333,9 +333,9 @@ $(function() {
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>  </td><td class="markdownTableBodyNone">État statique  </td><td class="markdownTableBodyNone">Tête de la liste externe de blocs  </td></tr>
 </table>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 3. Interactions des modules</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 3.1 Invariants à la frontière du module</h2>
 <p>Chaque appel de l'API publique préserve <b>six invariants</b> entre l'entrée et la sortie :</p>
 <table class="markdownTable">
@@ -354,7 +354,7 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">INV-6  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a> ≠ NULL ⟺ <a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a> ≠ NULL</span>  </td><td class="markdownTableBodyNone">Rollback <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc</a></span> + <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 3.2 Propriété des ressources</h2>
 <div class="fragment"><div class="line">flowchart LR</div>
 <div class="line">    subgraph Owner[libpsr-alloc possède]</div>
@@ -380,7 +380,7 @@ $(function() {
 </ul>
 </li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 3.3 Frontière d'isolation</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -397,7 +397,7 @@ $(function() {
 <td class="markdownTableBodyNone"><b>Frontière signal</b>  </td><td class="markdownTableBodyNone">Non async-signal-safe  </td></tr>
 </table>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 4. Vue de déploiement</h1>
 <div class="fragment"><div class="line">flowchart TB</div>
 <div class="line">    subgraph Dev[Machine développeur]</div>

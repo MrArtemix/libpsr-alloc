@@ -74,7 +74,8 @@ libpsr-alloc/
 ├── alloc.h              # Interface publique (annotée Doxygen)
 ├── alloc.c              # Implémentation centrale
 ├── test_alloc.c         # Harnais de tests autosuffisant (12 batteries)
-├── Makefile             # Système de build (6 cibles)
+├── demo.c               # Console interactive REPL (prise en main)
+├── Makefile             # Système de build (7 cibles)
 ├── README.md            # Document utilisateur de haut niveau
 ├── docs/
 │   ├── Doxyfile         # Configuration Doxygen
@@ -92,7 +93,8 @@ libpsr-alloc/
 | `alloc.h`            | Types publics, constantes, prototypes de l'API       |
 | `alloc.c`            | État, auxiliaires internes, corps des fonctions      |
 | `test_alloc.c`       | 12 batteries de tests automatisées (T-01..T-12)      |
-| `Makefile`           | `make all / test / asan / fanalyzer / prod / clean`  |
+| `demo.c`             | Console interactive REPL pour piloter l'allocateur   |
+| `Makefile`           | `make all / test / asan / fanalyzer / prod / demo / clean` |
 | `docs/`              | Fichiers d'entrée Doxygen et sortie HTML générée     |
 | `README.md`          | Document d'accueil, démarrage rapide, résumé API     |
 
@@ -127,6 +129,7 @@ cd libpsr-alloc && make test
 | `make asan`      | Compile avec AddressSanitizer + UBSan, puis exécute     |
 | `make fanalyzer` | Analyse statique avec `gcc -fanalyzer`                  |
 | `make prod`      | Binaire production optimisé et strippé (`-O2 -s`)       |
+| `make demo`      | Compile et lance la console interactive REPL            |
 | `make clean`     | Supprime tous les artefacts de compilation              |
 | `make help`      | Affiche toutes les cibles disponibles                   |
 
@@ -201,7 +204,44 @@ print_alloc_state();   /* Dump interne complet sur stdout */
 cleanup();
 ```
 
-## 5.3 Sonde de stress / fragmentation
+## 5.3 Console interactive (prise en main)
+
+Le projet fournit `demo.c`, une console REPL autonome permettant de piloter
+l'allocateur à la main, sans écrire le moindre code C supplémentaire.
+
+```bash
+make demo
+```
+
+Commandes interactives :
+
+| Commande              | Effet                                              |
+|-----------------------|----------------------------------------------------|
+| `init`                | Appelle `init_alloc()` (mmap 4 Kio)                |
+| `alloc <taille>`      | Alloue `<taille>` octets, retourne un ID           |
+| `dealloc <id>`        | Libère le bloc correspondant à l'ID                |
+| `write <id> <texte>`  | Écrit du texte dans un bloc alloué                 |
+| `read <id>`           | Affiche le contenu d'un bloc                       |
+| `state`               | Affiche l'état interne (`print_alloc_state`)       |
+| `list`                | Liste les pointeurs actifs avec leur ID            |
+| `cleanup`             | Restitue la page au noyau                          |
+| `help`                | Affiche l'aide complète                            |
+| `quit`                | Quitte la console                                  |
+
+Exemple de session observant le coalescing :
+
+```
+libpsr-alloc > init
+libpsr-alloc > alloc 64
+libpsr-alloc > alloc 128
+libpsr-alloc > dealloc 1
+libpsr-alloc > dealloc 0
+libpsr-alloc > state          # -> 1 seul bloc libre 4096 o
+libpsr-alloc > cleanup
+libpsr-alloc > quit
+```
+
+## 5.4 Sonde de stress / fragmentation
 
 ```c
 #define N 256

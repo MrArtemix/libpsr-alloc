@@ -106,7 +106,7 @@ $(function() {
   <div class="headertitle"><div class="title">libpsr-alloc — Référence technique </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 1. Présentation du projet</h1>
 <p><b>libpsr-alloc</b> est un allocateur mémoire personnalisé déterministe, basé sur <span class="tt">mmap</span>, ciblant Linux x86-64, écrit en C99 standard. Il remplace <span class="tt">malloc()</span> / <span class="tt">free()</span> par un allocateur rigoureusement spécifié reposant directement sur l'appel système <span class="tt">mmap()</span>, gérant une unique page de 4 Kio avec <b>zéro surcharge de métadonnées in-page</b>.</p>
 <table class="markdownTable">
@@ -129,7 +129,7 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Licence</b>  </td><td class="markdownTableBodyNone">MIT  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 1.1 Objectifs</h2>
 <ul>
 <li><b>Rigueur pédagogique</b> — implémenter les primitives d'allocation (split, coalesce, first-fit, métadonnées hors-bande) à partir des principes fondamentaux.</li>
@@ -137,7 +137,7 @@ $(function() {
 <li><b>Aucune complexité accidentelle</b> — une unique unité de traduction de moins de 300 LOC.</li>
 <li><b>Auditabilité</b> — couverture 100 % des chemins critiques, zéro avertissement des sanitizers.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 1.2 Cas d'usage</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -153,7 +153,7 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Base de comparaison pour revue de code  </td><td class="markdownTableBodyNone">Instructeurs C / relecteurs  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 1.3 Public cible</h2>
 <ul>
 <li><b>Développeurs</b> intégrant <span class="tt">libpsr-alloc</span> dans des projets C</li>
@@ -162,7 +162,7 @@ $(function() {
 <li><b>Auditeurs</b> vérifiant les affirmations de correction et de sûreté</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 2. Navigation</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -180,13 +180,14 @@ $(function() {
 </table>
 <p>La référence de l'API publique est générée automatiquement par Doxygen à partir de <span class="tt"><a class="el" href="alloc_8h.html" title="Interface publique de libpsr-alloc — un allocateur mémoire personnalisé déterministe pour Linux x86-6...">alloc.h</a></span> et <span class="tt"><a class="el" href="alloc_8c.html" title="Implémentation centrale de libpsr-alloc.">alloc.c</a></span> — voir les onglets <b>Fichiers</b> et <b>Globals</b>.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 3. Structure du projet</h1>
 <div class="fragment"><div class="line">libpsr-alloc/</div>
 <div class="line">├── alloc.h              # Interface publique (annotée Doxygen)</div>
 <div class="line">├── alloc.c              # Implémentation centrale</div>
 <div class="line">├── test_alloc.c         # Harnais de tests autosuffisant (12 batteries)</div>
-<div class="line">├── Makefile             # Système de build (6 cibles)</div>
+<div class="line">├── demo.c               # Console interactive REPL (prise en main)</div>
+<div class="line">├── Makefile             # Système de build (7 cibles)</div>
 <div class="line">├── README.md            # Document utilisateur de haut niveau</div>
 <div class="line">├── docs/</div>
 <div class="line">│   ├── Doxyfile         # Configuration Doxygen</div>
@@ -207,16 +208,18 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="test__alloc_8c.html">test_alloc.c</a></span>  </td><td class="markdownTableBodyNone">12 batteries de tests automatisées (T-01..T-12)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Makefile</span>  </td><td class="markdownTableBodyNone"><span class="tt">make all / test / asan / fanalyzer / prod / clean</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="demo_8c.html" title="Console interactive REPL pour piloter libpsr-alloc à la main.">demo.c</a></span>  </td><td class="markdownTableBodyNone">Console interactive REPL pour piloter l'allocateur  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">docs/</span>  </td><td class="markdownTableBodyNone">Fichiers d'entrée Doxygen et sortie HTML générée  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">Makefile</span>  </td><td class="markdownTableBodyNone"><span class="tt">make all / test / asan / fanalyzer / prod / demo / clean</span>  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">docs/</span>  </td><td class="markdownTableBodyNone">Fichiers d'entrée Doxygen et sortie HTML générée  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">README.md</span>  </td><td class="markdownTableBodyNone">Document d'accueil, démarrage rapide, résumé API  </td></tr>
 </table>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 4. Installation et build</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 4.1 Prérequis</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -232,12 +235,12 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Graphviz  </td><td class="markdownTableBodyNone">2.40  </td><td class="markdownTableBodyNone">(Optionnel) rendu des diagrammes  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 4.2 Bootstrap en une ligne</h2>
 <div class="fragment"><div class="line">sudo apt install -y gcc make git doxygen graphviz</div>
 <div class="line">git clone https://github.com/uvci-psr2102/libpsr-alloc.git</div>
 <div class="line">cd libpsr-alloc &amp;&amp; make test</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 4.3 Cibles Make</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -253,17 +256,19 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">make prod</span>  </td><td class="markdownTableBodyNone">Binaire production optimisé et strippé (<span class="tt">-O2 -s</span>)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">make clean</span>  </td><td class="markdownTableBodyNone">Supprime tous les artefacts de compilation  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">make demo</span>  </td><td class="markdownTableBodyNone">Compile et lance la console interactive REPL  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">make clean</span>  </td><td class="markdownTableBodyNone">Supprime tous les artefacts de compilation  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">make help</span>  </td><td class="markdownTableBodyNone">Affiche toutes les cibles disponibles  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 4.4 Génération de la documentation</h2>
 <div class="fragment"><div class="line">cd docs</div>
 <div class="line">doxygen Doxyfile</div>
 <div class="line"># Généré : docs/html/index.html</div>
 <div class="line">xdg-open html/index.html</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 4.5 Intégration dans un projet tiers</h2>
 <div class="fragment"><div class="line">cp alloc.h alloc.c /chemin/vers/votre/projet/src/</div>
 </div><!-- fragment --><p>Extrait Makefile minimal :</p>
@@ -273,9 +278,9 @@ $(function() {
 <div class="line">mon_app: $(OBJS)</div>
 <div class="line">    $(CC) $(CFLAGS) -o $@ $^</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 5. Utilisation</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 5.1 Exemple minimal</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="alloc_8h.html">alloc.h</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
@@ -306,7 +311,7 @@ $(function() {
 </div><!-- fragment --><p>Compiler et exécuter :</p>
 <div class="fragment"><div class="line">gcc -Wall -Wextra -std=c99 -o demo demo.c alloc.c</div>
 <div class="line">./demo</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 5.2 Exemple d'introspection</h2>
 <div class="fragment"><div class="line"><a class="code hl_function" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a>();</div>
 <div class="line">(void)<a class="code hl_function" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a">alloc</a>(64);</div>
@@ -314,8 +319,46 @@ $(function() {
 <div class="line"><a class="code hl_function" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4">print_alloc_state</a>();   <span class="comment">/* Dump interne complet sur stdout */</span></div>
 <div class="line"><a class="code hl_function" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79">cleanup</a>();</div>
 <div class="ttc" id="aalloc_8h_html_a6b0fc1d46ffc01bd8f260da1a99281e4"><div class="ttname"><a href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4">print_alloc_state</a></div><div class="ttdeci">void print_alloc_state(void)</div><div class="ttdoc">Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00233">alloc.c:233</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
-5.3 Sonde de stress / fragmentation</h2>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+5.3 Console interactive (prise en main)</h2>
+<p>Le projet fournit <span class="tt"><a class="el" href="demo_8c.html" title="Console interactive REPL pour piloter libpsr-alloc à la main.">demo.c</a></span>, une console REPL autonome permettant de piloter l'allocateur à la main, sans écrire le moindre code C supplémentaire.</p>
+<div class="fragment"><div class="line">make demo</div>
+</div><!-- fragment --><p>Commandes interactives :</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Commande  </th><th class="markdownTableHeadNone">Effet  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">init</span>  </td><td class="markdownTableBodyNone">Appelle <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc()</a></span> (mmap 4 Kio)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a> &lt;taille&gt;</span>  </td><td class="markdownTableBodyNone">Alloue <span class="tt">&lt;taille&gt;</span> octets, retourne un ID  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a> &lt;id&gt;</span>  </td><td class="markdownTableBodyNone">Libère le bloc correspondant à l'ID  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">write &lt;id&gt; &lt;texte&gt;</span>  </td><td class="markdownTableBodyNone">Écrit du texte dans un bloc alloué  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">read &lt;id&gt;</span>  </td><td class="markdownTableBodyNone">Affiche le contenu d'un bloc  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">state</span>  </td><td class="markdownTableBodyNone">Affiche l'état interne (<span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state</a></span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">list</span>  </td><td class="markdownTableBodyNone">Liste les pointeurs actifs avec leur ID  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span>  </td><td class="markdownTableBodyNone">Restitue la page au noyau  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">help</span>  </td><td class="markdownTableBodyNone">Affiche l'aide complète  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">quit</span>  </td><td class="markdownTableBodyNone">Quitte la console  </td></tr>
+</table>
+<p>Exemple de session observant le coalescing :</p>
+<div class="fragment"><div class="line">libpsr-alloc &gt; init</div>
+<div class="line">libpsr-alloc &gt; alloc 64</div>
+<div class="line">libpsr-alloc &gt; alloc 128</div>
+<div class="line">libpsr-alloc &gt; dealloc 1</div>
+<div class="line">libpsr-alloc &gt; dealloc 0</div>
+<div class="line">libpsr-alloc &gt; state          # -&gt; 1 seul bloc libre 4096 o</div>
+<div class="line">libpsr-alloc &gt; cleanup</div>
+<div class="line">libpsr-alloc &gt; quit</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+5.4 Sonde de stress / fragmentation</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define N 256</span></div>
 <div class="line"><span class="keywordtype">char</span> *ptrs[N];</div>
 <div class="line"> </div>
@@ -327,7 +370,7 @@ $(function() {
 <div class="line"><a class="code hl_function" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4">print_alloc_state</a>();                                  <span class="comment">/* bloc libre unique */</span></div>
 <div class="line"><a class="code hl_function" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79">cleanup</a>();</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
 6. Résumé de l'API publique C</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -345,7 +388,7 @@ $(function() {
 </table>
 <p>Les signatures complètes, préconditions, post-conditions et modes d'erreur sont documentés en ligne dans <span class="tt"><a class="el" href="alloc_8h.html" title="Interface publique de libpsr-alloc — un allocateur mémoire personnalisé déterministe pour Linux x86-6...">alloc.h</a></span> et accessibles via l'onglet <b>Fichiers</b> de Doxygen.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 7. Conventions de codage</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -371,14 +414,14 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Globales</b>  </td><td class="markdownTableBodyNone">Seules <span class="tt"><a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a></span> et <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>, toutes deux <span class="tt">static</span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 7.1 Conventions de commit</h2>
 <div class="fragment"><div class="line">feat: ajoute l&#39;heuristique best-fit derrière le flag DC-02-BF</div>
 <div class="line">fix:  protège contre cur-&gt;next NULL dans la cascade coalesce</div>
 <div class="line">test: ajoute T-13 pour dealloc avec pointeur inconnu</div>
 <div class="line">docs: documente les exigences d&#39;alignement ARM64</div>
 <div class="line">refactor: extrait la logique de split dans un auxiliaire</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
 7.2 Gate pré-commit</h2>
 <div class="fragment"><div class="line">make clean &amp;&amp; make test &amp;&amp; make asan &amp;&amp; make fanalyzer</div>
 </div><!-- fragment --><p>Les quatre commandes doivent réussir pour qu'un commit soit acceptable. </p>

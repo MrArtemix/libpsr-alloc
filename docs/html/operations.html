@@ -106,9 +106,9 @@ $(function() {
   <div class="headertitle"><div class="title">Guide d'exploitation </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 1. Observabilité</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 1.1 Logs</h2>
 <p>La bibliothèque émet des diagnostics orientés ligne sur <span class="tt">stderr</span> pour deux classes d'erreurs d'exécution. Toutes les lignes sont greppables via le préfixe <span class="tt">[<a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a>]</span>.</p>
 <table class="markdownTable">
@@ -119,11 +119,11 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Pointeur inconnu  </td><td class="markdownTableBodyNone"><span class="tt">[<a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a>] ERREUR : pointeur inconnu 0x7f...</span>  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 Rediriger les diagnostics</h3>
 <div class="fragment"><div class="line">./mon_app 2&gt; erreurs_allocateur.log</div>
 <div class="line">./mon_app 2&gt;&amp;1 | grep &#39;^\&zwj;[dealloc\&zwj;]&#39;</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Intégration avec un logging structuré</h3>
 <p>La bibliothèque n'émet pas de JSON directement. Les applications en aval peuvent envelopper l'API publique et émettre des événements structurés :</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> mon_dealloc(<span class="keywordtype">char</span> *p) {</div>
@@ -131,7 +131,7 @@ Intégration avec un logging structuré</h3>
 <div class="line">    <span class="comment">/* Ajouter ici le logging JSON applicatif */</span></div>
 <div class="line">}</div>
 <div class="ttc" id="aalloc_8h_html_ab7b619c588ce76cff86ad020be304a41"><div class="ttname"><a href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a></div><div class="ttdeci">void dealloc(char *ptr)</div><div class="ttdoc">Libère un bloc précédemment alloué et coalesce immédiatement.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00162">alloc.c:162</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 1.2 Introspection</h2>
 <p><span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state()</a></span> affiche l'état interne complet sur <span class="tt">stdout</span>. En lecture seule, sans appel système autre que <span class="tt">printf</span>, sans allocation.</p>
 <div class="fragment"><div class="line">+------------------------------------------------------------+</div>
@@ -149,7 +149,7 @@ Intégration avec un logging structuré</h3>
 <div class="line">|  Blocs  : 3 (1 libres + 2 alloués)      INV-5 : OK          |</div>
 <div class="line">+------------------------------------------------------------+</div>
 </div><!-- fragment --><p>La ligne <b>INV-5</b> fournit une vérification en direct qu'aucune paire de blocs libres adjacents n'existe — c'est le principal indicateur de santé à l'exécution.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 1.3 Métriques de monitoring</h2>
 <p>Les applications intégrant <span class="tt">libpsr-alloc</span> devraient instrumenter l'API publique au point d'appel. Compteurs suggérés :</p>
 <table class="markdownTable">
@@ -172,7 +172,7 @@ Intégration avec un logging structuré</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">psr_coalesce_fusions_total</span>  </td><td class="markdownTableBodyNone">compteur  </td><td class="markdownTableBodyNone">Boucle de <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce()</a></span>  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Exemple d'exposition au format Prometheus</h3>
 <div class="fragment"><div class="line"># HELP psr_alloc_appels_total Nombre d&#39;appels a alloc()</div>
 <div class="line"># TYPE psr_alloc_appels_total counter</div>
@@ -185,7 +185,7 @@ Exemple d'exposition au format Prometheus</h3>
 <div class="line"># HELP psr_double_free_total Evenements double-free detectes</div>
 <div class="line"># TYPE psr_double_free_total counter</div>
 <div class="line">psr_double_free_total 0</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
 1.4 Traçage / débogage</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -205,16 +205,16 @@ Exemple d'exposition au format Prometheus</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">ltrace</span>  </td><td class="markdownTableBodyNone"><span class="tt">ltrace -e 'alloc*+dealloc*' ./test_alloc</span>  </td><td class="markdownTableBodyNone">Traçage d'appels de bibliothèque  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Session strace de référence</h3>
 <div class="fragment"><div class="line">$ strace -e mmap,munmap ./test_alloc 2&gt;&amp;1 | grep -E &#39;mmap|munmap&#39;</div>
 <div class="line">mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f3a2b1c0000</div>
 <div class="line">munmap(0x7f3a2b1c0000, 4096)            = 0</div>
 </div><!-- fragment --><p>Un <span class="tt">mmap</span> et un <span class="tt">munmap</span> par session — conformité BNF-03 visible au niveau des appels système.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 2. Sécurité</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 2.1 Propriétés défensives</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -240,7 +240,7 @@ Session strace de référence</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Aucun stockage thread-local  </td><td class="markdownTableBodyNone">Élimine les vecteurs de corruption TLS  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 2.2 Contrôle d'accès</h2>
 <p>La bibliothèque n'a aucune notion d'authentification ni d'autorisation — il s'agit d'une primitive mono-processus, mono-utilisateur. Le contrôle d'accès est délégué à l'application hôte.</p>
 <p>Si la bibliothèque est utilisée dans un contexte privilégié :</p>
@@ -249,7 +249,7 @@ Session strace de référence</h3>
 <li>Ne pas exposer les pointeurs retournés par <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc()</a></span> à du code non fiable.</li>
 <li>Envisager une compilation avec <span class="tt">-D_FORTIFY_SOURCE=2 -fstack-protector-strong</span> pour la défense en profondeur.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 2.3 Attestation sanitizer</h2>
 <p>Chaque commit est validé contre AddressSanitizer + UBSan. La gate CI échoue sur toute erreur signalée :</p>
 <div class="fragment"><div class="line">gcc -fsanitize=address,undefined -g -std=c99 \</div>
@@ -257,7 +257,7 @@ Session strace de référence</h3>
 <div class="line">    -o test_alloc_asan alloc.c test_alloc.c</div>
 <div class="line">./test_alloc_asan</div>
 <div class="line"># Doit sortir avec code 0 et aucune ligne ==ERROR==</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 2.4 Limites connues</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -271,7 +271,7 @@ Session strace de référence</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Aucun octet canary  </td><td class="markdownTableBodyNone">Utiliser mprotect OS autour des régions critiques  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 2.5 Modèle de menace</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -291,13 +291,13 @@ Session strace de référence</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Spectre / exécution spéculative  </td><td class="markdownTableBodyCenter">Non  </td><td class="markdownTableBodyNone">Hors périmètre pour un allocateur user  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 2.6 Divulgation responsable</h2>
 <p>Signaler les problèmes de sécurité en privé à <span class="tt">amanvon.atta@uvci.edu.ci</span>. Ne pas ouvrir d'issues publiques.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 3. Tests</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 3.1 Philosophie des tests</h2>
 <ul>
 <li><b>Autosuffisants</b> — chaque batterie appelle <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup()</a></span> avant <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc()</a></span></li>
@@ -305,7 +305,7 @@ Session strace de référence</h3>
 <li><b>Déterministes</b> — aucun aléatoire, aucune dépendance temporelle</li>
 <li><b>Traçables</b> — chaque test renvoie à une exigence CDC (BF / DC / BNF)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 3.2 Matrice des tests</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -335,13 +335,13 @@ Session strace de référence</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">T-12  </td><td class="markdownTableBodyNone">Nettoyage  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup()</a></span> → 0  </td><td class="markdownTableBodyNone">BF-04  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 3.3 Exécution</h2>
 <div class="fragment"><div class="line">make test         # Compilation standard + exécution</div>
 <div class="line">make asan         # Build AddressSanitizer + UBSan + exécution</div>
 <div class="line">make fanalyzer    # Analyse statique uniquement</div>
 <div class="line">make clean        # Supprime les artefacts</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
 3.4 Couverture</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -359,7 +359,7 @@ Session strace de référence</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Analyse statique  </td><td class="markdownTableBodyNone"><span class="tt">gcc -fanalyzer</span> propre  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 3.5 Ajout d'un nouveau test</h2>
 <ol type="1">
 <li>Ajouter une fonction <span class="tt">tXX_nom()</span> statique dans <span class="tt"><a class="el" href="test__alloc_8c.html">test_alloc.c</a></span>.</li>
@@ -371,9 +371,9 @@ Session strace de référence</h3>
 <li>Mettre à jour la matrice des tests ci-dessus.</li>
 </ol>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 4. Déploiement</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 4.1 Artefact de release</h2>
 <p>Une release produit une unique archive :</p>
 <div class="fragment"><div class="line">psr2102-exercice1-v&lt;MAJEUR&gt;.&lt;MINEUR&gt;.&lt;PATCH&gt;.tar.gz</div>
@@ -382,6 +382,7 @@ Session strace de référence</h3>
 <div class="line">├── alloc.h</div>
 <div class="line">├── alloc.c</div>
 <div class="line">├── test_alloc.c</div>
+<div class="line">├── demo.c</div>
 <div class="line">├── Makefile</div>
 <div class="line">├── README.md</div>
 <div class="line">├── docs/</div>
@@ -393,7 +394,7 @@ Session strace de référence</h3>
 <div class="line">│   ├── operations.md</div>
 <div class="line">│   └── visuals.md</div>
 <div class="line">└── .gitignore</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 4.2 Checklist de release</h2>
 <div class="fragment"><div class="line"># 1. Validation complète</div>
 <div class="line">make clean &amp;&amp; make test &amp;&amp; make asan &amp;&amp; make fanalyzer</div>
@@ -408,15 +409,15 @@ Session strace de référence</h3>
 <div class="line">VERSION=1.0.0</div>
 <div class="line">DEST=dist/psr2102-exercice1</div>
 <div class="line">mkdir -p ${DEST}</div>
-<div class="line">cp alloc.h alloc.c test_alloc.c Makefile README.md .gitignore ${DEST}/</div>
+<div class="line">cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md .gitignore ${DEST}/</div>
 <div class="line">cp -r docs ${DEST}/</div>
 <div class="line">tar -czf dist/psr2102-exercice1-v${VERSION}.tar.gz -C dist psr2102-exercice1/</div>
 <div class="line"> </div>
 <div class="line"># 5. Empreinte</div>
 <div class="line">shasum -a 256 dist/psr2102-exercice1-v${VERSION}.tar.gz &gt; dist/SHA256SUMS</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 4.3 Pipeline CI/CD</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h3>
 <div class="fragment"><div class="line">name: ci</div>
 <div class="line">on:</div>
@@ -463,7 +464,7 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 <div class="line">        run: |</div>
 <div class="line">          VERSION=${GITHUB_REF#refs/tags/v}</div>
 <div class="line">          mkdir -p dist/psr2102-exercice1</div>
-<div class="line">          cp alloc.h alloc.c test_alloc.c Makefile README.md .gitignore dist/psr2102-exercice1/</div>
+<div class="line">          cp alloc.h alloc.c test_alloc.c demo.c Makefile README.md .gitignore dist/psr2102-exercice1/</div>
 <div class="line">          cp -r docs dist/psr2102-exercice1/</div>
 <div class="line">          tar -czf dist/psr2102-exercice1-v${VERSION}.tar.gz -C dist psr2102-exercice1/</div>
 <div class="line">          shasum -a 256 dist/psr2102-exercice1-v${VERSION}.tar.gz &gt; dist/SHA256SUMS</div>
@@ -473,7 +474,7 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 <div class="line">          files: |</div>
 <div class="line">            dist/psr2102-exercice1-*.tar.gz</div>
 <div class="line">            dist/SHA256SUMS</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
 4.4 Environnements</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -485,7 +486,7 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">release</span>  </td><td class="markdownTableBodyNone">Archives distribuées  </td><td class="markdownTableBodyNone"><span class="tt">-O2 -s</span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 4.5 Conteneurisation</h2>
 <p>Image Docker de référence pour des builds reproductibles :</p>
 <div class="fragment"><div class="line">FROM ubuntu:22.04 AS build</div>
@@ -502,9 +503,9 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 <div class="fragment"><div class="line">docker build -t libpsr-alloc:1.0.0 .</div>
 <div class="line">docker run --rm libpsr-alloc:1.0.0 make test</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 5. Bonnes pratiques</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
 5.1 Pour les utilisateurs de la bibliothèque</h2>
 <ul>
 <li><b>Toujours</b> vérifier la valeur de retour d'<span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc()</a></span> avant d'appeler <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc()</a></span>.</li>
@@ -516,7 +517,7 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 <li><b>Ne jamais</b> se fier au contenu d'un bloc après <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span>.</li>
 <li><b>Arrondir</b> les tailles au multiple de 8 supérieur avant d'appeler <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc()</a></span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
 5.2 Pour les contributeurs</h2>
 <ul>
 <li>Maintenir chaque fonction sous 40 lignes quand c'est possible.</li>
@@ -526,7 +527,7 @@ Référence GitHub Actions (<span class="tt">.github/workflows/ci.yml</span>)</h
 <li>Ne jamais introduire de nouvelle variable globale ; utiliser des paramètres.</li>
 <li>Exécuter la gate pré-commit complète avant chaque commit.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
 5.3 Pour les relecteurs</h2>
 <ul>
 <li>Vérifier que chaque nouveau chemin de code préserve les six invariants.</li>

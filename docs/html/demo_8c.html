@@ -1,0 +1,938 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>libpsr-alloc: Référence du fichier demo.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">libpsr-alloc<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">Allocateur mémoire personnalisé déterministe basé sur mmap (PSR2102)</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('demo_8c.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',false,false,'search.php','Recherche',true);
+});
+</script>
+<div id="main-nav"></div>
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier demo.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Console interactive REPL pour piloter libpsr-alloc à la main.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="alloc_8h_source.html">alloc.h</a>&quot;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;ctype.h&gt;</code><br />
+</div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Graphe des dépendances par inclusion de demo.c:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c__incl.svg" width="423" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="demo_8c_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a487ed1795a5ca9744954435f788569e2" id="r_a487ed1795a5ca9744954435f788569e2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a>&#160;&#160;&#160;64</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a066868681dc19537c9d48ed201beb919" id="r_a066868681dc19537c9d48ed201beb919"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a066868681dc19537c9d48ed201beb919">afficher_banniere</a> (void)</td></tr>
+<tr class="memitem:ad75b58b5d4b90e1d3d16a11459fa039e" id="r_ad75b58b5d4b90e1d3d16a11459fa039e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad75b58b5d4b90e1d3d16a11459fa039e">afficher_aide</a> (void)</td></tr>
+<tr class="memitem:a92c291f3bc32251ee155a64653971597" id="r_a92c291f3bc32251ee155a64653971597"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a92c291f3bc32251ee155a64653971597">trouver_slot_libre</a> (void)</td></tr>
+<tr class="memitem:a3450e5518ea85cbfd471b4cc2963a71e" id="r_a3450e5518ea85cbfd471b4cc2963a71e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a3450e5518ea85cbfd471b4cc2963a71e">cmd_init</a> (void)</td></tr>
+<tr class="memitem:a912ee8f38ce28c140ee057bb6f1d4e28" id="r_a912ee8f38ce28c140ee057bb6f1d4e28"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a912ee8f38ce28c140ee057bb6f1d4e28">cmd_alloc</a> (const char *arg)</td></tr>
+<tr class="memitem:a22ae8902b1b5b56708ac475cfff240ba" id="r_a22ae8902b1b5b56708ac475cfff240ba"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a22ae8902b1b5b56708ac475cfff240ba">cmd_dealloc</a> (const char *arg)</td></tr>
+<tr class="memitem:a9bda0e1506ac8c626502b42206f4f87c" id="r_a9bda0e1506ac8c626502b42206f4f87c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9bda0e1506ac8c626502b42206f4f87c">cmd_write</a> (int id, const char *texte)</td></tr>
+<tr class="memitem:a4746ba6bc23e12335203ce86eed7c6a5" id="r_a4746ba6bc23e12335203ce86eed7c6a5"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4746ba6bc23e12335203ce86eed7c6a5">cmd_read</a> (const char *arg)</td></tr>
+<tr class="memitem:a4ad239b5e6dbe2fdbe70691d53b97143" id="r_a4ad239b5e6dbe2fdbe70691d53b97143"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4ad239b5e6dbe2fdbe70691d53b97143">cmd_list</a> (void)</td></tr>
+<tr class="memitem:acc373e8383f8ec1ee4e760b3a58bae81" id="r_acc373e8383f8ec1ee4e760b3a58bae81"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#acc373e8383f8ec1ee4e760b3a58bae81">cmd_cleanup</a> (void)</td></tr>
+<tr class="memitem:a74e37bd194fa02b45c539205536ae538" id="r_a74e37bd194fa02b45c539205536ae538"><td class="memItemLeft">static char *&#160;</td><td class="memItemRight"><a class="el" href="#a74e37bd194fa02b45c539205536ae538">strtrim</a> (char *s)</td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a25cbdd4e193d653d500744340696f1f4" id="r_a25cbdd4e193d653d500744340696f1f4"><td class="memItemLeft">static char *&#160;</td><td class="memItemRight"><a class="el" href="#a25cbdd4e193d653d500744340696f1f4">slots</a> [64]</td></tr>
+<tr class="memitem:a90311097f289b31dbd041bd35d29a829" id="r_a90311097f289b31dbd041bd35d29a829"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a> [64]</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Console interactive REPL pour piloter libpsr-alloc à la main. </p>
+<p>Ce programme fournit une interface en ligne de commande pour tester et prendre en main le gestionnaire de mémoire sans avoir à écrire le moindre code C. Il maintient une table locale de pointeurs indexés par ID pour permettre à l'utilisateur de référencer facilement les blocs alloués.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Commandes disponibles</h3>
+<ul>
+<li><span class="tt">init</span> — appelle <span class="tt"><a class="el" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.">init_alloc()</a></span></li>
+<li><span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc</a> &lt;taille&gt;</span> — appelle <span class="tt">alloc(taille)</span> et affecte un ID</li>
+<li><span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a> &lt;id&gt;</span> — libère le bloc correspondant à l'ID</li>
+<li><span class="tt">write &lt;id&gt; &lt;texte&gt;</span> — écrit une chaîne dans le bloc d'ID donné</li>
+<li><span class="tt">read &lt;id&gt;</span> — lit et affiche le contenu du bloc d'ID donné</li>
+<li><span class="tt">state</span> — appelle <span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state()</a></span></li>
+<li><span class="tt">list</span> — liste les pointeurs actifs (ID → pointeur)</li>
+<li><span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span> — appelle <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup()</a></span></li>
+<li><span class="tt">help</span> — affiche l'aide</li>
+<li><span class="tt">quit</span> / <span class="tt">exit</span> — quitte le programme (appelle <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span> avant)</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Compilation et exécution</h3>
+<div class="fragment"><div class="line">make demo</div>
+<div class="line"># ou manuellement :</div>
+<div class="line">gcc -Wall -Wextra -std=c99 -o demo alloc.c demo.c</div>
+<div class="line">./demo</div>
+</div><!-- fragment --><dl class="section see"><dt>Voir également</dt><dd><a class="el" href="alloc_8h.html" title="Interface publique de libpsr-alloc — un allocateur mémoire personnalisé déterministe pour Linux x86-6...">alloc.h</a> </dd></dl>
+
+<p class="definition">Définition dans le fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentation des macros</h2>
+<a id="a487ed1795a5ca9744954435f788569e2" name="a487ed1795a5ca9744954435f788569e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a487ed1795a5ca9744954435f788569e2">&#9670;&#160;</a></span>MAX_SLOTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_SLOTS&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00040">40</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00098">cmd_alloc()</a>, <a class="el" href="demo_8c_source.html#l00174">cmd_cleanup()</a>, <a class="el" href="demo_8c_source.html#l00118">cmd_dealloc()</a>, <a class="el" href="demo_8c_source.html#l00160">cmd_list()</a>, <a class="el" href="demo_8c_source.html#l00148">cmd_read()</a>, <a class="el" href="demo_8c_source.html#l00132">cmd_write()</a>, et <a class="el" href="demo_8c_source.html#l00083">trouver_slot_libre()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="ad75b58b5d4b90e1d3d16a11459fa039e" name="ad75b58b5d4b90e1d3d16a11459fa039e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad75b58b5d4b90e1d3d16a11459fa039e">&#9670;&#160;</a></span>afficher_aide()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void afficher_aide </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00056">56</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   57</span>{</div>
+<div class="line"><span class="lineno">   58</span>    printf(<span class="stringliteral">&quot;\nCommandes disponibles :\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   59</span>    printf(<span class="stringliteral">&quot;  init                 initialise l&#39;allocateur (mmap 4 Kio)\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   60</span>    printf(<span class="stringliteral">&quot;  alloc &lt;taille&gt;       alloue &lt;taille&gt; octets (multiple de 8)\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   61</span>    printf(<span class="stringliteral">&quot;                       -&gt; retourne un ID reutilisable\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   62</span>    printf(<span class="stringliteral">&quot;  dealloc &lt;id&gt;         libere le bloc d&#39;ID &lt;id&gt;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   63</span>    printf(<span class="stringliteral">&quot;  write &lt;id&gt; &lt;texte&gt;   ecrit &lt;texte&gt; dans le bloc &lt;id&gt;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   64</span>    printf(<span class="stringliteral">&quot;  read &lt;id&gt;            affiche le contenu du bloc &lt;id&gt;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   65</span>    printf(<span class="stringliteral">&quot;  state                affiche l&#39;etat interne complet\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   66</span>    printf(<span class="stringliteral">&quot;  list                 liste les pointeurs actifs\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   67</span>    printf(<span class="stringliteral">&quot;  cleanup              restitue la page au noyau\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   68</span>    printf(<span class="stringliteral">&quot;  help                 affiche cette aide\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   69</span>    printf(<span class="stringliteral">&quot;  quit                 quitte (appelle cleanup avant)\n\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   70</span>    printf(<span class="stringliteral">&quot;Exemples :\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   71</span>    printf(<span class="stringliteral">&quot;  &gt; init\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   72</span>    printf(<span class="stringliteral">&quot;  &gt; alloc 64\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   73</span>    printf(<span class="stringliteral">&quot;  &gt; alloc 128\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   74</span>    printf(<span class="stringliteral">&quot;  &gt; write 0 Bonjour UVCI\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   75</span>    printf(<span class="stringliteral">&quot;  &gt; read 0\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   76</span>    printf(<span class="stringliteral">&quot;  &gt; state\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   77</span>    printf(<span class="stringliteral">&quot;  &gt; dealloc 0\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   78</span>    printf(<span class="stringliteral">&quot;  &gt; cleanup\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   79</span>    printf(<span class="stringliteral">&quot;  &gt; quit\n\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   80</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-1-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-1-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_ad75b58b5d4b90e1d3d16a11459fa039e_icgraph.svg" width="204" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a066868681dc19537c9d48ed201beb919" name="a066868681dc19537c9d48ed201beb919"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a066868681dc19537c9d48ed201beb919">&#9670;&#160;</a></span>afficher_banniere()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void afficher_banniere </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00047">47</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   48</span>{</div>
+<div class="line"><span class="lineno">   49</span>    printf(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   50</span>    printf(<span class="stringliteral">&quot;+==========================================================+\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   51</span>    printf(<span class="stringliteral">&quot;|        libpsr-alloc — Console interactive PSR2102        |\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   52</span>    printf(<span class="stringliteral">&quot;|              Tape &#39;help&#39; pour la liste des commandes     |\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   53</span>    printf(<span class="stringliteral">&quot;+==========================================================+\n\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   54</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-2-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-2-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a066868681dc19537c9d48ed201beb919_icgraph.svg" width="228" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a912ee8f38ce28c140ee057bb6f1d4e28" name="a912ee8f38ce28c140ee057bb6f1d4e28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a912ee8f38ce28c140ee057bb6f1d4e28">&#9670;&#160;</a></span>cmd_alloc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_alloc </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00098">98</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   99</span>{</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">if</span> (!arg) { printf(<span class="stringliteral">&quot;  usage: alloc &lt;taille&gt;\n&quot;</span>); <span class="keywordflow">return</span>; }</div>
+<div class="line"><span class="lineno">  101</span>    <span class="keywordtype">int</span> taille = atoi(arg);</div>
+<div class="line"><span class="lineno">  102</span>    <span class="keywordtype">char</span> *p = <a class="code hl_function" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a">alloc</a>(taille);</div>
+<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">if</span> (p == NULL) {</div>
+<div class="line"><span class="lineno">  104</span>        printf(<span class="stringliteral">&quot;  KO alloc(%d) = NULL\n&quot;</span>, taille);</div>
+<div class="line"><span class="lineno">  105</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  106</span>    }</div>
+<div class="line"><span class="lineno">  107</span>    <span class="keywordtype">int</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="#a92c291f3bc32251ee155a64653971597">trouver_slot_libre</a>();</div>
+<div class="line"><span class="lineno">  108</span>    <span class="keywordflow">if</span> (<span class="keywordtype">id</span> &lt; 0) {</div>
+<div class="line"><span class="lineno">  109</span>        printf(<span class="stringliteral">&quot;  KO plus de slot disponible (max %d)\n&quot;</span>, <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a>);</div>
+<div class="line"><span class="lineno">  110</span>        <a class="code hl_function" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a>(p);</div>
+<div class="line"><span class="lineno">  111</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  112</span>    }</div>
+<div class="line"><span class="lineno">  113</span>    <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[id] = p;</div>
+<div class="line"><span class="lineno">  114</span>    <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[id] = taille;</div>
+<div class="line"><span class="lineno">  115</span>    printf(<span class="stringliteral">&quot;  OK alloc(%d) = %p  [ID %d]\n&quot;</span>, taille, (<span class="keywordtype">void</span>*)p, <span class="keywordtype">id</span>);</div>
+<div class="line"><span class="lineno">  116</span>}</div>
+<div class="ttc" id="aalloc_8h_html_a13951e1eb0b9d7c3088e129270a6fe6a"><div class="ttname"><a href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a">alloc</a></div><div class="ttdeci">char * alloc(int size)</div><div class="ttdoc">Alloue size octets dans la page gérée selon First-Fit.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00122">alloc.c:122</a></div></div>
+<div class="ttc" id="aalloc_8h_html_ab7b619c588ce76cff86ad020be304a41"><div class="ttname"><a href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a></div><div class="ttdeci">void dealloc(char *ptr)</div><div class="ttdoc">Libère un bloc précédemment alloué et coalesce immédiatement.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00162">alloc.c:162</a></div></div>
+<div class="ttc" id="ademo_8c_html_a25cbdd4e193d653d500744340696f1f4"><div class="ttname"><a href="#a25cbdd4e193d653d500744340696f1f4">slots</a></div><div class="ttdeci">static char * slots[64]</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00043">demo.c:43</a></div></div>
+<div class="ttc" id="ademo_8c_html_a487ed1795a5ca9744954435f788569e2"><div class="ttname"><a href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a></div><div class="ttdeci">#define MAX_SLOTS</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00040">demo.c:40</a></div></div>
+<div class="ttc" id="ademo_8c_html_a90311097f289b31dbd041bd35d29a829"><div class="ttname"><a href="#a90311097f289b31dbd041bd35d29a829">slot_size</a></div><div class="ttdeci">static int slot_size[64]</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00044">demo.c:44</a></div></div>
+<div class="ttc" id="ademo_8c_html_a92c291f3bc32251ee155a64653971597"><div class="ttname"><a href="#a92c291f3bc32251ee155a64653971597">trouver_slot_libre</a></div><div class="ttdeci">static int trouver_slot_libre(void)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00083">demo.c:83</a></div></div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="alloc_8c_source.html#l00122">alloc()</a>, <a class="el" href="alloc_8c_source.html#l00162">dealloc()</a>, <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, <a class="el" href="demo_8c_source.html#l00044">slot_size</a>, <a class="el" href="demo_8c_source.html#l00043">slots</a>, et <a class="el" href="demo_8c_source.html#l00083">trouver_slot_libre()</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe d'appel pour cette fonction :</div>
+<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-3-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a912ee8f38ce28c140ee057bb6f1d4e28_cgraph.svg" width="391" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-4-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-4-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a912ee8f38ce28c140ee057bb6f1d4e28_icgraph.svg" width="188" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="acc373e8383f8ec1ee4e760b3a58bae81" name="acc373e8383f8ec1ee4e760b3a58bae81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc373e8383f8ec1ee4e760b3a58bae81">&#9670;&#160;</a></span>cmd_cleanup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_cleanup </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00174">174</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  175</span>{</div>
+<div class="line"><span class="lineno">  176</span>    <span class="keywordtype">int</span> r = <a class="code hl_function" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79">cleanup</a>();</div>
+<div class="line"><span class="lineno">  177</span>    <span class="comment">/* On vide la table de slots (les pointeurs sont devenus invalides) */</span></div>
+<div class="line"><span class="lineno">  178</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a>; i++) {</div>
+<div class="line"><span class="lineno">  179</span>        <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[i] = NULL;</div>
+<div class="line"><span class="lineno">  180</span>        <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[i] = 0;</div>
+<div class="line"><span class="lineno">  181</span>    }</div>
+<div class="line"><span class="lineno">  182</span>    <span class="keywordflow">if</span> (r == 0) printf(<span class="stringliteral">&quot;  OK cleanup() = 0\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  183</span>    <span class="keywordflow">else</span>        printf(<span class="stringliteral">&quot;  KO cleanup() = %d\n&quot;</span>, r);</div>
+<div class="line"><span class="lineno">  184</span>}</div>
+<div class="ttc" id="aalloc_8h_html_ae98c88ab48ec77e3c31c1cf026bbab79"><div class="ttname"><a href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79">cleanup</a></div><div class="ttdeci">int cleanup(void)</div><div class="ttdoc">Libère toutes les métadonnées et restitue la page gérée au noyau.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00200">alloc.c:200</a></div></div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="alloc_8c_source.html#l00200">cleanup()</a>, <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, <a class="el" href="demo_8c_source.html#l00044">slot_size</a>, et <a class="el" href="demo_8c_source.html#l00043">slots</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe d'appel pour cette fonction :</div>
+<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-5-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_acc373e8383f8ec1ee4e760b3a58bae81_cgraph.svg" width="224" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_acc373e8383f8ec1ee4e760b3a58bae81_icgraph.svg" width="207" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a22ae8902b1b5b56708ac475cfff240ba" name="a22ae8902b1b5b56708ac475cfff240ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22ae8902b1b5b56708ac475cfff240ba">&#9670;&#160;</a></span>cmd_dealloc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_dealloc </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00118">118</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  119</span>{</div>
+<div class="line"><span class="lineno">  120</span>    <span class="keywordflow">if</span> (!arg) { printf(<span class="stringliteral">&quot;  usage: dealloc &lt;id&gt;\n&quot;</span>); <span class="keywordflow">return</span>; }</div>
+<div class="line"><span class="lineno">  121</span>    <span class="keywordtype">int</span> <span class="keywordtype">id</span> = atoi(arg);</div>
+<div class="line"><span class="lineno">  122</span>    <span class="keywordflow">if</span> (id &lt; 0 || id &gt;= <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a> || <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>] == NULL) {</div>
+<div class="line"><span class="lineno">  123</span>        printf(<span class="stringliteral">&quot;  KO aucun bloc a l&#39;ID %d\n&quot;</span>, <span class="keywordtype">id</span>);</div>
+<div class="line"><span class="lineno">  124</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  125</span>    }</div>
+<div class="line"><span class="lineno">  126</span>    <a class="code hl_function" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41">dealloc</a>(<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>]);</div>
+<div class="line"><span class="lineno">  127</span>    printf(<span class="stringliteral">&quot;  OK dealloc(ID %d -&gt; %p)\n&quot;</span>, <span class="keywordtype">id</span>, (<span class="keywordtype">void</span>*)<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>]);</div>
+<div class="line"><span class="lineno">  128</span>    <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[id] = NULL;</div>
+<div class="line"><span class="lineno">  129</span>    <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[id] = 0;</div>
+<div class="line"><span class="lineno">  130</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="alloc_8c_source.html#l00162">dealloc()</a>, <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, <a class="el" href="demo_8c_source.html#l00044">slot_size</a>, et <a class="el" href="demo_8c_source.html#l00043">slots</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe d'appel pour cette fonction :</div>
+<div id="dynsection-7-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-7-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a22ae8902b1b5b56708ac475cfff240ba_cgraph.svg" width="338" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-8-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a22ae8902b1b5b56708ac475cfff240ba_icgraph.svg" width="203" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3450e5518ea85cbfd471b4cc2963a71e" name="a3450e5518ea85cbfd471b4cc2963a71e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3450e5518ea85cbfd471b4cc2963a71e">&#9670;&#160;</a></span>cmd_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00091">91</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   92</span>{</div>
+<div class="line"><span class="lineno">   93</span>    <span class="keywordtype">int</span> r = <a class="code hl_function" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a>();</div>
+<div class="line"><span class="lineno">   94</span>    <span class="keywordflow">if</span> (r == 0) printf(<span class="stringliteral">&quot;  OK init_alloc() = 0\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">else</span>        printf(<span class="stringliteral">&quot;  KO init_alloc() = %d\n&quot;</span>, r);</div>
+<div class="line"><span class="lineno">   96</span>}</div>
+<div class="ttc" id="aalloc_8h_html_ab6d23546f9b1f06bc29e64eb84a38583"><div class="ttname"><a href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a></div><div class="ttdeci">int init_alloc(void)</div><div class="ttdoc">Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00087">alloc.c:87</a></div></div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="alloc_8c_source.html#l00087">init_alloc()</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe d'appel pour cette fonction :</div>
+<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-9-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a3450e5518ea85cbfd471b4cc2963a71e_cgraph.svg" width="334" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-10-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-10-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a3450e5518ea85cbfd471b4cc2963a71e_icgraph.svg" width="179" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4ad239b5e6dbe2fdbe70691d53b97143" name="a4ad239b5e6dbe2fdbe70691d53b97143"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ad239b5e6dbe2fdbe70691d53b97143">&#9670;&#160;</a></span>cmd_list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_list </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00160">160</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  161</span>{</div>
+<div class="line"><span class="lineno">  162</span>    printf(<span class="stringliteral">&quot;  Pointeurs actifs :\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  163</span>    <span class="keywordtype">int</span> actifs = 0;</div>
+<div class="line"><span class="lineno">  164</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a>; i++) {</div>
+<div class="line"><span class="lineno">  165</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[i] != NULL) {</div>
+<div class="line"><span class="lineno">  166</span>            printf(<span class="stringliteral">&quot;    [ID %d] %p  (%d octets)\n&quot;</span>,</div>
+<div class="line"><span class="lineno">  167</span>                   i, (<span class="keywordtype">void</span>*)<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[i], <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[i]);</div>
+<div class="line"><span class="lineno">  168</span>            actifs++;</div>
+<div class="line"><span class="lineno">  169</span>        }</div>
+<div class="line"><span class="lineno">  170</span>    }</div>
+<div class="line"><span class="lineno">  171</span>    <span class="keywordflow">if</span> (actifs == 0) printf(<span class="stringliteral">&quot;    (aucun)\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  172</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, <a class="el" href="demo_8c_source.html#l00044">slot_size</a>, et <a class="el" href="demo_8c_source.html#l00043">slots</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-11-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-11-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a4ad239b5e6dbe2fdbe70691d53b97143_icgraph.svg" width="179" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4746ba6bc23e12335203ce86eed7c6a5" name="a4746ba6bc23e12335203ce86eed7c6a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4746ba6bc23e12335203ce86eed7c6a5">&#9670;&#160;</a></span>cmd_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_read </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00148">148</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  149</span>{</div>
+<div class="line"><span class="lineno">  150</span>    <span class="keywordflow">if</span> (!arg) { printf(<span class="stringliteral">&quot;  usage: read &lt;id&gt;\n&quot;</span>); <span class="keywordflow">return</span>; }</div>
+<div class="line"><span class="lineno">  151</span>    <span class="keywordtype">int</span> <span class="keywordtype">id</span> = atoi(arg);</div>
+<div class="line"><span class="lineno">  152</span>    <span class="keywordflow">if</span> (id &lt; 0 || id &gt;= <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a> || <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>] == NULL) {</div>
+<div class="line"><span class="lineno">  153</span>        printf(<span class="stringliteral">&quot;  KO aucun bloc a l&#39;ID %d\n&quot;</span>, <span class="keywordtype">id</span>);</div>
+<div class="line"><span class="lineno">  154</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  155</span>    }</div>
+<div class="line"><span class="lineno">  156</span>    printf(<span class="stringliteral">&quot;  [ID %d, %d o @ %p] = \&quot;%s\&quot;\n&quot;</span>,</div>
+<div class="line"><span class="lineno">  157</span>           <span class="keywordtype">id</span>, <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[<span class="keywordtype">id</span>], (<span class="keywordtype">void</span>*)<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>], <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>]);</div>
+<div class="line"><span class="lineno">  158</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, <a class="el" href="demo_8c_source.html#l00044">slot_size</a>, et <a class="el" href="demo_8c_source.html#l00043">slots</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-12-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-12-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a4746ba6bc23e12335203ce86eed7c6a5_icgraph.svg" width="187" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9bda0e1506ac8c626502b42206f4f87c" name="a9bda0e1506ac8c626502b42206f4f87c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bda0e1506ac8c626502b42206f4f87c">&#9670;&#160;</a></span>cmd_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_write </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>texte</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00132">132</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  133</span>{</div>
+<div class="line"><span class="lineno">  134</span>    <span class="keywordflow">if</span> (id &lt; 0 || id &gt;= <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a> || <a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>] == NULL) {</div>
+<div class="line"><span class="lineno">  135</span>        printf(<span class="stringliteral">&quot;  KO aucun bloc a l&#39;ID %d\n&quot;</span>, <span class="keywordtype">id</span>);</div>
+<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  137</span>    }</div>
+<div class="line"><span class="lineno">  138</span>    <span class="keywordtype">size_t</span> len = strlen(texte);</div>
+<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">if</span> ((<span class="keywordtype">int</span>)len + 1 &gt; <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[<span class="keywordtype">id</span>]) {</div>
+<div class="line"><span class="lineno">  140</span>        printf(<span class="stringliteral">&quot;  KO texte trop long (%zu) pour bloc %d (%d o)\n&quot;</span>,</div>
+<div class="line"><span class="lineno">  141</span>               len + 1, <span class="keywordtype">id</span>, <a class="code hl_variable" href="#a90311097f289b31dbd041bd35d29a829">slot_size</a>[<span class="keywordtype">id</span>]);</div>
+<div class="line"><span class="lineno">  142</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  143</span>    }</div>
+<div class="line"><span class="lineno">  144</span>    strcpy(<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[<span class="keywordtype">id</span>], texte);</div>
+<div class="line"><span class="lineno">  145</span>    printf(<span class="stringliteral">&quot;  OK ecrit %zu octets dans le bloc %d\n&quot;</span>, len, <span class="keywordtype">id</span>);</div>
+<div class="line"><span class="lineno">  146</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, <a class="el" href="demo_8c_source.html#l00044">slot_size</a>, et <a class="el" href="demo_8c_source.html#l00043">slots</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-13" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-13-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-13-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a9bda0e1506ac8c626502b42206f4f87c_icgraph.svg" width="190" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00198">198</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  199</span>{</div>
+<div class="line"><span class="lineno">  200</span>    <span class="keywordtype">char</span> ligne[256];</div>
+<div class="line"><span class="lineno">  201</span> </div>
+<div class="line"><span class="lineno">  202</span>    <a class="code hl_function" href="#a066868681dc19537c9d48ed201beb919">afficher_banniere</a>();</div>
+<div class="line"><span class="lineno">  203</span>    <a class="code hl_function" href="#ad75b58b5d4b90e1d3d16a11459fa039e">afficher_aide</a>();</div>
+<div class="line"><span class="lineno">  204</span> </div>
+<div class="line"><span class="lineno">  205</span>    <span class="keywordflow">for</span> (;;) {</div>
+<div class="line"><span class="lineno">  206</span>        printf(<span class="stringliteral">&quot;libpsr-alloc &gt; &quot;</span>);</div>
+<div class="line"><span class="lineno">  207</span>        fflush(stdout);</div>
+<div class="line"><span class="lineno">  208</span> </div>
+<div class="line"><span class="lineno">  209</span>        <span class="keywordflow">if</span> (fgets(ligne, <span class="keyword">sizeof</span>(ligne), stdin) == NULL) {</div>
+<div class="line"><span class="lineno">  210</span>            printf(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  211</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  212</span>        }</div>
+<div class="line"><span class="lineno">  213</span> </div>
+<div class="line"><span class="lineno">  214</span>        <span class="keywordtype">char</span> *cmd = <a class="code hl_function" href="#a74e37bd194fa02b45c539205536ae538">strtrim</a>(ligne);</div>
+<div class="line"><span class="lineno">  215</span>        <span class="keywordflow">if</span> (*cmd == <span class="charliteral">&#39;\0&#39;</span>) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  216</span> </div>
+<div class="line"><span class="lineno">  217</span>        <span class="comment">/* Extraction du premier mot */</span></div>
+<div class="line"><span class="lineno">  218</span>        <span class="keywordtype">char</span> *mot = cmd;</div>
+<div class="line"><span class="lineno">  219</span>        <span class="keywordtype">char</span> *arg = strchr(cmd, <span class="charliteral">&#39; &#39;</span>);</div>
+<div class="line"><span class="lineno">  220</span>        <span class="keywordflow">if</span> (arg) { *arg = <span class="charliteral">&#39;\0&#39;</span>; arg++; <span class="keywordflow">while</span> (*arg == <span class="charliteral">&#39; &#39;</span>) arg++; }</div>
+<div class="line"><span class="lineno">  221</span> </div>
+<div class="line"><span class="lineno">  222</span>        <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;help&quot;</span>) == 0 || strcmp(mot, <span class="stringliteral">&quot;?&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  223</span>            <a class="code hl_function" href="#ad75b58b5d4b90e1d3d16a11459fa039e">afficher_aide</a>();</div>
+<div class="line"><span class="lineno">  224</span>        }</div>
+<div class="line"><span class="lineno">  225</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;init&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  226</span>            <a class="code hl_function" href="#a3450e5518ea85cbfd471b4cc2963a71e">cmd_init</a>();</div>
+<div class="line"><span class="lineno">  227</span>        }</div>
+<div class="line"><span class="lineno">  228</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;alloc&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  229</span>            <a class="code hl_function" href="#a912ee8f38ce28c140ee057bb6f1d4e28">cmd_alloc</a>(arg);</div>
+<div class="line"><span class="lineno">  230</span>        }</div>
+<div class="line"><span class="lineno">  231</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;dealloc&quot;</span>) == 0 || strcmp(mot, <span class="stringliteral">&quot;free&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  232</span>            <a class="code hl_function" href="#a22ae8902b1b5b56708ac475cfff240ba">cmd_dealloc</a>(arg);</div>
+<div class="line"><span class="lineno">  233</span>        }</div>
+<div class="line"><span class="lineno">  234</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;write&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  235</span>            <span class="keywordflow">if</span> (!arg) { printf(<span class="stringliteral">&quot;  usage: write &lt;id&gt; &lt;texte&gt;\n&quot;</span>); <span class="keywordflow">continue</span>; }</div>
+<div class="line"><span class="lineno">  236</span>            <span class="keywordtype">char</span> *sep = strchr(arg, <span class="charliteral">&#39; &#39;</span>);</div>
+<div class="line"><span class="lineno">  237</span>            <span class="keywordflow">if</span> (!sep) { printf(<span class="stringliteral">&quot;  usage: write &lt;id&gt; &lt;texte&gt;\n&quot;</span>); <span class="keywordflow">continue</span>; }</div>
+<div class="line"><span class="lineno">  238</span>            *sep = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">  239</span>            <span class="keywordtype">int</span> <span class="keywordtype">id</span> = atoi(arg);</div>
+<div class="line"><span class="lineno">  240</span>            <span class="keyword">const</span> <span class="keywordtype">char</span> *texte = sep + 1;</div>
+<div class="line"><span class="lineno">  241</span>            <span class="keywordflow">while</span> (*texte == <span class="charliteral">&#39; &#39;</span>) texte++;</div>
+<div class="line"><span class="lineno">  242</span>            <a class="code hl_function" href="#a9bda0e1506ac8c626502b42206f4f87c">cmd_write</a>(<span class="keywordtype">id</span>, texte);</div>
+<div class="line"><span class="lineno">  243</span>        }</div>
+<div class="line"><span class="lineno">  244</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;read&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  245</span>            <a class="code hl_function" href="#a4746ba6bc23e12335203ce86eed7c6a5">cmd_read</a>(arg);</div>
+<div class="line"><span class="lineno">  246</span>        }</div>
+<div class="line"><span class="lineno">  247</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;state&quot;</span>) == 0 || strcmp(mot, <span class="stringliteral">&quot;dump&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  248</span>            <a class="code hl_function" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4">print_alloc_state</a>();</div>
+<div class="line"><span class="lineno">  249</span>        }</div>
+<div class="line"><span class="lineno">  250</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;list&quot;</span>) == 0 || strcmp(mot, <span class="stringliteral">&quot;ls&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  251</span>            <a class="code hl_function" href="#a4ad239b5e6dbe2fdbe70691d53b97143">cmd_list</a>();</div>
+<div class="line"><span class="lineno">  252</span>        }</div>
+<div class="line"><span class="lineno">  253</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;cleanup&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  254</span>            <a class="code hl_function" href="#acc373e8383f8ec1ee4e760b3a58bae81">cmd_cleanup</a>();</div>
+<div class="line"><span class="lineno">  255</span>        }</div>
+<div class="line"><span class="lineno">  256</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(mot, <span class="stringliteral">&quot;quit&quot;</span>) == 0 || strcmp(mot, <span class="stringliteral">&quot;exit&quot;</span>) == 0</div>
+<div class="line"><span class="lineno">  257</span>              || strcmp(mot, <span class="stringliteral">&quot;q&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  258</span>            printf(<span class="stringliteral">&quot;  Appel de cleanup() avant de quitter...\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  259</span>            (void)<a class="code hl_function" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79">cleanup</a>();</div>
+<div class="line"><span class="lineno">  260</span>            printf(<span class="stringliteral">&quot;  Au revoir.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  261</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  262</span>        }</div>
+<div class="line"><span class="lineno">  263</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  264</span>            printf(<span class="stringliteral">&quot;  Commande inconnue : &#39;%s&#39; — tape &#39;help&#39; pour l&#39;aide\n&quot;</span>, mot);</div>
+<div class="line"><span class="lineno">  265</span>        }</div>
+<div class="line"><span class="lineno">  266</span>    }</div>
+<div class="line"><span class="lineno">  267</span> </div>
+<div class="line"><span class="lineno">  268</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  269</span>}</div>
+<div class="ttc" id="aalloc_8h_html_a6b0fc1d46ffc01bd8f260da1a99281e4"><div class="ttname"><a href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4">print_alloc_state</a></div><div class="ttdeci">void print_alloc_state(void)</div><div class="ttdoc">Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00233">alloc.c:233</a></div></div>
+<div class="ttc" id="ademo_8c_html_a066868681dc19537c9d48ed201beb919"><div class="ttname"><a href="#a066868681dc19537c9d48ed201beb919">afficher_banniere</a></div><div class="ttdeci">static void afficher_banniere(void)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00047">demo.c:47</a></div></div>
+<div class="ttc" id="ademo_8c_html_a22ae8902b1b5b56708ac475cfff240ba"><div class="ttname"><a href="#a22ae8902b1b5b56708ac475cfff240ba">cmd_dealloc</a></div><div class="ttdeci">static void cmd_dealloc(const char *arg)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00118">demo.c:118</a></div></div>
+<div class="ttc" id="ademo_8c_html_a3450e5518ea85cbfd471b4cc2963a71e"><div class="ttname"><a href="#a3450e5518ea85cbfd471b4cc2963a71e">cmd_init</a></div><div class="ttdeci">static void cmd_init(void)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00091">demo.c:91</a></div></div>
+<div class="ttc" id="ademo_8c_html_a4746ba6bc23e12335203ce86eed7c6a5"><div class="ttname"><a href="#a4746ba6bc23e12335203ce86eed7c6a5">cmd_read</a></div><div class="ttdeci">static void cmd_read(const char *arg)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00148">demo.c:148</a></div></div>
+<div class="ttc" id="ademo_8c_html_a4ad239b5e6dbe2fdbe70691d53b97143"><div class="ttname"><a href="#a4ad239b5e6dbe2fdbe70691d53b97143">cmd_list</a></div><div class="ttdeci">static void cmd_list(void)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00160">demo.c:160</a></div></div>
+<div class="ttc" id="ademo_8c_html_a74e37bd194fa02b45c539205536ae538"><div class="ttname"><a href="#a74e37bd194fa02b45c539205536ae538">strtrim</a></div><div class="ttdeci">static char * strtrim(char *s)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00188">demo.c:188</a></div></div>
+<div class="ttc" id="ademo_8c_html_a912ee8f38ce28c140ee057bb6f1d4e28"><div class="ttname"><a href="#a912ee8f38ce28c140ee057bb6f1d4e28">cmd_alloc</a></div><div class="ttdeci">static void cmd_alloc(const char *arg)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00098">demo.c:98</a></div></div>
+<div class="ttc" id="ademo_8c_html_a9bda0e1506ac8c626502b42206f4f87c"><div class="ttname"><a href="#a9bda0e1506ac8c626502b42206f4f87c">cmd_write</a></div><div class="ttdeci">static void cmd_write(int id, const char *texte)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00132">demo.c:132</a></div></div>
+<div class="ttc" id="ademo_8c_html_acc373e8383f8ec1ee4e760b3a58bae81"><div class="ttname"><a href="#acc373e8383f8ec1ee4e760b3a58bae81">cmd_cleanup</a></div><div class="ttdeci">static void cmd_cleanup(void)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00174">demo.c:174</a></div></div>
+<div class="ttc" id="ademo_8c_html_ad75b58b5d4b90e1d3d16a11459fa039e"><div class="ttname"><a href="#ad75b58b5d4b90e1d3d16a11459fa039e">afficher_aide</a></div><div class="ttdeci">static void afficher_aide(void)</div><div class="ttdef"><b>Definition</b> <a href="demo_8c_source.html#l00056">demo.c:56</a></div></div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="demo_8c_source.html#l00056">afficher_aide()</a>, <a class="el" href="demo_8c_source.html#l00047">afficher_banniere()</a>, <a class="el" href="alloc_8c_source.html#l00200">cleanup()</a>, <a class="el" href="demo_8c_source.html#l00098">cmd_alloc()</a>, <a class="el" href="demo_8c_source.html#l00174">cmd_cleanup()</a>, <a class="el" href="demo_8c_source.html#l00118">cmd_dealloc()</a>, <a class="el" href="demo_8c_source.html#l00091">cmd_init()</a>, <a class="el" href="demo_8c_source.html#l00160">cmd_list()</a>, <a class="el" href="demo_8c_source.html#l00148">cmd_read()</a>, <a class="el" href="demo_8c_source.html#l00132">cmd_write()</a>, <a class="el" href="alloc_8c_source.html#l00233">print_alloc_state()</a>, et <a class="el" href="demo_8c_source.html#l00188">strtrim()</a>.</p>
+<div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe d'appel pour cette fonction :</div>
+<div id="dynsection-14-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-14-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph.svg" width="528" height="582"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a74e37bd194fa02b45c539205536ae538" name="a74e37bd194fa02b45c539205536ae538"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74e37bd194fa02b45c539205536ae538">&#9670;&#160;</a></span>strtrim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char * strtrim </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00188">188</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  189</span>{</div>
+<div class="line"><span class="lineno">  190</span>    <span class="keywordflow">while</span> (*s &amp;&amp; isspace((<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>)*s)) s++;</div>
+<div class="line"><span class="lineno">  191</span>    <span class="keywordtype">char</span> *end = s + strlen(s);</div>
+<div class="line"><span class="lineno">  192</span>    <span class="keywordflow">while</span> (end &gt; s &amp;&amp; isspace((<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>)*(end - 1))) end--;</div>
+<div class="line"><span class="lineno">  193</span>    *end = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">  194</span>    <span class="keywordflow">return</span> s;</div>
+<div class="line"><span class="lineno">  195</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00198">main()</a>.</p>
+<div id="dynsection-15" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-15-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-15-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a74e37bd194fa02b45c539205536ae538_icgraph.svg" width="167" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a92c291f3bc32251ee155a64653971597" name="a92c291f3bc32251ee155a64653971597"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92c291f3bc32251ee155a64653971597">&#9670;&#160;</a></span>trouver_slot_libre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int trouver_slot_libre </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00083">83</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   84</span>{</div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code hl_define" href="#a487ed1795a5ca9744954435f788569e2">MAX_SLOTS</a>; i++) {</div>
+<div class="line"><span class="lineno">   86</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a25cbdd4e193d653d500744340696f1f4">slots</a>[i] == NULL) <span class="keywordflow">return</span> i;</div>
+<div class="line"><span class="lineno">   87</span>    }</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">   89</span>}</div>
+</div><!-- fragment -->
+<p class="reference">Références <a class="el" href="demo_8c_source.html#l00040">MAX_SLOTS</a>, et <a class="el" href="demo_8c_source.html#l00043">slots</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00098">cmd_alloc()</a>.</p>
+<div id="dynsection-16" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Voici le graphe des appelants de cette fonction :</div>
+<div id="dynsection-16-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-16-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="demo_8c_a92c291f3bc32251ee155a64653971597_icgraph.svg" width="358" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a90311097f289b31dbd041bd35d29a829" name="a90311097f289b31dbd041bd35d29a829"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90311097f289b31dbd041bd35d29a829">&#9670;&#160;</a></span>slot_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int slot_size[64]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00044">44</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00098">cmd_alloc()</a>, <a class="el" href="demo_8c_source.html#l00174">cmd_cleanup()</a>, <a class="el" href="demo_8c_source.html#l00118">cmd_dealloc()</a>, <a class="el" href="demo_8c_source.html#l00160">cmd_list()</a>, <a class="el" href="demo_8c_source.html#l00148">cmd_read()</a>, et <a class="el" href="demo_8c_source.html#l00132">cmd_write()</a>.</p>
+
+</div>
+</div>
+<a id="a25cbdd4e193d653d500744340696f1f4" name="a25cbdd4e193d653d500744340696f1f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25cbdd4e193d653d500744340696f1f4">&#9670;&#160;</a></span>slots</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* slots[64]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="demo_8c_source.html#l00043">43</a> du fichier <a class="el" href="demo_8c_source.html">demo.c</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="demo_8c_source.html#l00098">cmd_alloc()</a>, <a class="el" href="demo_8c_source.html#l00174">cmd_cleanup()</a>, <a class="el" href="demo_8c_source.html#l00118">cmd_dealloc()</a>, <a class="el" href="demo_8c_source.html#l00160">cmd_list()</a>, <a class="el" href="demo_8c_source.html#l00148">cmd_read()</a>, <a class="el" href="demo_8c_source.html#l00132">cmd_write()</a>, et <a class="el" href="demo_8c_source.html#l00083">trouver_slot_libre()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="demo_8c.html">demo.c</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

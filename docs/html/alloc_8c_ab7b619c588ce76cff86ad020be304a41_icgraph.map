@@ -1,19 +1,26 @@
 <map id="dealloc" name="dealloc">
-<area shape="rect" id="Node000001" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="291,104,353,130"/>
-<area shape="rect" id="Node000002" href="$test__alloc_8c.html#ad1f04f11cedc8c9a645b56c00bc8ca47" title=" " alt="" coords="127,5,219,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="298,92,273,68,242,44,220,34,219,28,244,40,276,64,303,92"/>
-<area shape="rect" id="Node000004" href="$test__alloc_8c.html#ac67dc61bee2991321724fbfbfdb2b46b" title=" " alt="" coords="119,55,227,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="273,102,214,84,214,78,279,101"/>
-<area shape="rect" id="Node000005" href="$test__alloc_8c.html#a923be2109bec698f971fdc2643750d33" title=" " alt="" coords="103,104,243,130"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="273,117,244,119,243,114,278,116"/>
-<area shape="rect" id="Node000006" href="$test__alloc_8c.html#a4ebb20765cf68538db60081e47a68d28" title=" " alt="" coords="138,153,208,179"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="274,133,209,157,208,152,279,131"/>
-<area shape="rect" id="Node000007" href="$test__alloc_8c.html#a2e7d7055e36608e5cb6600650ed0d4c4" title=" " alt="" coords="116,203,230,228"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="303,140,276,170,244,194,222,205,220,200,242,189,273,166,298,143"/>
-<area shape="rect" id="Node000003" href="$test__alloc_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,104,55,130"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="110,39,104,44,69,75,43,105,39,102,65,71,101,40,114,35"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="117,88,104,94,57,111,54,106,102,89,121,84"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="85,119,56,119,54,114,89,115"/>
-<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="120,150,102,145,55,128,55,123,104,140,125,148"/>
-<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="107,196,101,194,65,163,40,133,42,128,69,159,104,189,113,196"/>
+<area shape="rect" id="Node000001" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="291,153,353,179"/>
+<area shape="rect" id="Node000002" href="$demo_8c.html#a912ee8f38ce28c140ee057bb6f1d4e28" title=" " alt="" coords="133,5,213,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="307,138,282,91,263,66,241,44,214,30,213,24,245,40,267,62,286,88,313,139"/>
+<area shape="rect" id="Node000004" href="$demo_8c.html#a22ae8902b1b5b56708ac475cfff240ba" title=" " alt="" coords="126,55,220,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="298,141,273,117,242,94,221,83,220,78,244,89,276,113,303,141"/>
+<area shape="rect" id="Node000005" href="$test__alloc_8c.html#ad1f04f11cedc8c9a645b56c00bc8ca47" title=" " alt="" coords="127,104,219,130"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="274,152,214,133,214,128,279,150"/>
+<area shape="rect" id="Node000007" href="$test__alloc_8c.html#ac67dc61bee2991321724fbfbfdb2b46b" title=" " alt="" coords="119,153,227,179"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="273,167,228,169,227,164,278,165"/>
+<area shape="rect" id="Node000008" href="$test__alloc_8c.html#a923be2109bec698f971fdc2643750d33" title=" " alt="" coords="103,203,243,228"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="274,182,215,205,213,200,278,180"/>
+<area shape="rect" id="Node000009" href="$test__alloc_8c.html#a4ebb20765cf68538db60081e47a68d28" title=" " alt="" coords="138,252,208,278"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="302,189,276,219,244,243,209,259,207,254,242,239,273,215,298,192"/>
+<area shape="rect" id="Node000010" href="$test__alloc_8c.html#a2e7d7055e36608e5cb6600650ed0d4c4" title=" " alt="" coords="116,301,230,327"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="312,192,286,244,267,270,245,292,226,303,225,298,241,288,263,266,282,241,308,195"/>
+<area shape="rect" id="Node000003" href="$demo_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,55,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,30,57,41,54,37,119,26"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="109,59,56,50,54,45,113,55"/>
+<area shape="rect" id="Node000006" href="$test__alloc_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,203,55,228"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="110,137,104,143,69,173,43,203,39,201,65,170,101,139,114,133"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="117,186,104,193,57,209,54,205,102,188,121,183"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="85,217,56,218,54,213,89,214"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="120,249,102,243,55,227,55,221,104,238,125,247"/>
+<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="107,294,101,292,65,261,40,232,42,226,69,258,104,288,113,295"/>
 </map>

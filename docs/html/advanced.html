@@ -106,10 +106,10 @@ $(function() {
   <div class="headertitle"><div class="title">Conception avancée </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 1. Décisions de conception</h1>
 <p>Cette page documente les cinq décisions structurantes (DC-01..05) qui encadrent l'implémentation, ainsi que le raisonnement qui les a rendues préférables aux alternatives.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 1.1 DC-01 — Métadonnées hors-bande</h2>
 <p><b>Décision.</b> Les descripteurs <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> sont alloués sur le tas libc, hors de la page mmap gérée, et chaînés via une liste simplement chaînée dont la racine est <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>.</p>
 <p><b>Alternatives considérées</b></p>
@@ -126,7 +126,7 @@ $(function() {
 <td class="markdownTableBodyNone"><b>Liste chaînée externe</b>  </td><td class="markdownTableBodyNone"><b>0 o</b>  </td><td class="markdownTableBodyNone"><b>Faible</b>  </td><td class="markdownTableBodyNone"><b>Retenue — satisfait toutes les contraintes</b>  </td></tr>
 </table>
 <p><b>Conséquence.</b> 100 % des 4 Kio de la page est disponible pour l'utilisateur. La forensique mémoire sur la région utilisateur voit exactement les données que l'utilisateur y a écrites.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 1.2 DC-02 — Heuristique First-Fit</h2>
 <p><b>Décision.</b> Parcours linéaire de la liste de blocs, arrêt au premier bloc tel que <span class="tt">free == 1 &amp;&amp; size &gt;= requested</span>.</p>
 <p><b>Alternatives</b></p>
@@ -143,12 +143,12 @@ $(function() {
 <td class="markdownTableBodyNone"><b>First-fit</b>  </td><td class="markdownTableBodyNone"><b>O(n)</b>  </td><td class="markdownTableBodyNone"><b>Neutralisée par DC-04</b>  </td><td class="markdownTableBodyNone"><b>Retenue — baseline correcte la plus simple</b>  </td></tr>
 </table>
 <p><b>Conséquence.</b> Grâce au coalescing immédiat (DC-04), la fragmentation ne peut pas s'accumuler et l'avantage de best-fit en matière de fragmentation disparaît en pratique.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 1.3 DC-03 — Alignement 8 octets</h2>
 <p><b>Décision.</b> Toutes les allocations et tous les décalages internes sont des multiples de <span class="tt"><a class="el" href="alloc_8h.html#ae4ff5a07c6ff43ed11a3887ef7d524f2" title="Alignement minimal (en octets) et seuil de résidu pour le split.">ALIGN</a> = 8</span>. L'API rejette tout <span class="tt">size</span> non multiple de 8.</p>
 <p><b>Justification.</b> L'ABI System V x86-64 exige un alignement 8 octets pour les scalaires. Imposer la contrainte à la frontière de l'API prévient les accès non alignés dans le code utilisateur.</p>
 <p><b>Compromis.</b> Les appelants doivent arrondir leur taille de requête. Pour une demande de 3 octets, ils doivent appeler <span class="tt">alloc(8)</span>. Documenté dans <a class="el" href="mainpage_8md.html" title="mainpage.md">mainpage.md</a> §6.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 1.4 DC-04 — Coalescing immédiat</h2>
 <p><b>Décision.</b> <span class="tt"><a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc()</a></span> invoque <span class="tt"><a class="el" href="alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC-04).">coalesce()</a></span> de manière synchrone avant de retourner.</p>
 <p><b>Alternatives</b></p>
@@ -165,15 +165,15 @@ $(function() {
 <td class="markdownTableBodyNone"><b>Cascade immédiate</b>  </td><td class="markdownTableBodyNone"><b>O(n)</b>  </td><td class="markdownTableBodyNone"><b>Nulle stable</b>  </td><td class="markdownTableBodyNone"><b>Retenue — préserve INV-5 à chaque frontière</b>  </td></tr>
 </table>
 <p><b>Conséquence.</b> Entre toute paire d'appels de l'API publique, la page ne contient aucun couple de blocs libres adjacents. Ce qui fait d'INV-5 une post-condition vérifiable.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 1.5 DC-05 — Seuil de split = ALIGN</h2>
 <p><b>Décision.</b> <span class="tt"><a class="el" href="alloc_8h.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First-Fit.">alloc()</a></span> scinde un bloc libre dès que <span class="tt">résidu ≥ <a class="el" href="alloc_8h.html#ae4ff5a07c6ff43ed11a3887ef7d524f2" title="Alignement minimal (en octets) et seuil de résidu pour le split.">ALIGN</a></span>.</p>
 <p><b>Justification.</b> Un résidu de 1 à 7 octets ne peut pas être utilisé (non aligné, trop petit). Créer un descripteur pour ce résidu gaspillerait de la mémoire de métadonnées et violerait INV-2.</p>
 <p><b>Compromis.</b> Un résidu exactement égal à 8 octets déclenche tout de même un split, produisant un nœud <a class="el" href="alloc_8h.html#ad70a28d3f2930e90f116773f3908ec72">Block</a> rarement utilisé. C'est acceptable car le coalescing le réabsorbe immédiatement après la libération du voisin.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 2. Compromis (trade-offs)</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 2.1 Simplicité vs. performance</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -187,7 +187,7 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">API synchrone  </td><td class="markdownTableBodyNone">Coalescing asynchrone/batch  </td><td class="markdownTableBodyNone">Moins de modes d'échec, raisonnement simplifié  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 2.2 Correction vs. débit</h2>
 <p>L'allocateur privilégie la correction sur tous les axes :</p>
 <table class="markdownTable">
@@ -203,7 +203,7 @@ $(function() {
 <td class="markdownTableBodyNone">Ni bins ni tcache  </td><td class="markdownTableBodyNone">Parcours linéaire uniforme quelle que soit la taille  </td></tr>
 </table>
 <p>C'est un choix délibéré : <b>nous optimisons pour l'auditabilité, pas pour les gains en µs</b>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 2.3 Flexibilité vs. déterminisme</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -218,9 +218,9 @@ $(function() {
 <td class="markdownTableBodyNone">Mono-thread uniquement  </td><td class="markdownTableBodyNone">Pas de complexité lock-free, pas d'ABA  </td></tr>
 </table>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 3. Stratégie de scalabilité</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 3.1 Limites actuelles</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -236,7 +236,7 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Appelants concurrents  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">Aucune synchronisation  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 3.2 Chemins d'évolution</h2>
 <div class="fragment"><div class="line">flowchart LR</div>
 <div class="line">    V1[v1.0&lt;br/&gt;1 page · 1 thread] --&gt; V11[v1.1&lt;br/&gt;Multi-pages]</div>
@@ -244,23 +244,23 @@ $(function() {
 <div class="line">    V12 --&gt; V13[v1.3&lt;br/&gt;Flag best-fit]</div>
 <div class="line">    V13 --&gt; V14[v1.4&lt;br/&gt;Portage ARM64]</div>
 <div class="line">    V14 --&gt; V20[v2.0&lt;br/&gt;Export métriques]</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 3.2.1 Extension multi-pages (v1.1)</h3>
 <p>Remplacer <span class="tt"><a class="el" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1" title="Adresse de base de la page utilisateur gérée par mmap.">g_page</a></span> par <span class="tt">g_pages[]</span>, un tableau dynamique de pages mmap. Chaque page maintient sa propre liste de blocs. Une allocation supérieure à une page déclenche un mmap multi-pages. Impact sur les invariants : INV-3 devient per-page.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 3.2.2 Thread-safety (v1.2)</h3>
 <p>Ajouter un <span class="tt">pthread_mutex_t g_mutex</span> protégeant les mutations de <span class="tt"><a class="el" href="alloc_8c.html#a2137babb7c8d42696116b1663d6e442a" title="Tête de la liste externe des descripteurs Block.">g_head</a></span>. Utiliser <span class="tt">PTHREAD_MUTEX_NORMAL</span> pour minimiser la surcharge. Option pour des verrous par page afin de réduire la contention.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 3.2.3 Flag best-fit (v1.3)</h3>
 <p>Introduire un <span class="tt">-DUSE_BEST_FIT</span> à la compilation qui swap l'heuristique tout en préservant les invariants. Permet une comparaison empirique sur des charges à forte fragmentation.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 3.2.4 ARM64 (v1.4)</h3>
 <p>Le portage nécessite uniquement de revoir <span class="tt"><a class="el" href="alloc_8h.html#ae4ff5a07c6ff43ed11a3887ef7d524f2" title="Alignement minimal (en octets) et seuil de résidu pour le split.">ALIGN</a></span> (toujours 8 sur AArch64 LP64) et de tester la disponibilité de <span class="tt">MAP_ANONYMOUS</span>. Aucun changement architectural attendu.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 4. Gestion des échecs</h1>
 <p>Chaque chemin d'erreur est <b>énumérable</b>, <b>déterministe</b> et <b>testable</b>. La bibliothèque n'abort jamais, ne récursive jamais dans la gestion d'erreur et ne fuit jamais de ressources en cas d'échec.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 4.1 Taxonomie des échecs</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -288,7 +288,7 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">F-11  </td><td class="markdownTableBodyNone"><span class="tt">munmap</span> échoue dans <span class="tt"><a class="el" href="alloc_8h.html#ae98c88ab48ec77e3c31c1cf026bbab79" title="Libère toutes les métadonnées et restitue la page gérée au noyau.">cleanup</a></span>  </td><td class="markdownTableBodyNone">Test valeur de retour  </td><td class="markdownTableBodyNone">Retourne <span class="tt">-1</span> avec <span class="tt">errno</span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 4.2 Exemple de rollback — init_alloc</h2>
 <div class="fragment"><div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a>(<span class="keywordtype">void</span>) {</div>
 <div class="line">    <span class="keywordflow">if</span> (<a class="code hl_variable" href="alloc_8c.html#a817f080846ffb7934e7e17ad10637de1">g_page</a> != NULL) <span class="keywordflow">return</span> 0;                       <span class="comment">/* F-idempotent */</span></div>
@@ -311,7 +311,7 @@ $(function() {
 <div class="ttc" id="aalloc_8c_html_ab7d7ad7a4ecec6627c07b19b23da1794"><div class="ttname"><a href="alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794">new_block</a></div><div class="ttdeci">static Block * new_block(char *start, size_t size, int is_free)</div><div class="ttdoc">Alloue un descripteur Block sur le tas libc (DC-01).</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00311">alloc.c:311</a></div></div>
 <div class="ttc" id="aalloc_8h_html_a7d467c1d283fdfa1f2081ba1e0d01b6e"><div class="ttname"><a href="alloc_8h.html#a7d467c1d283fdfa1f2081ba1e0d01b6e">PAGE_SIZE</a></div><div class="ttdeci">#define PAGE_SIZE</div><div class="ttdoc">Taille en octets de la région mmap gérée.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8h_source.html#l00077">alloc.h:77</a></div></div>
 <div class="ttc" id="aalloc_8h_html_ab6d23546f9b1f06bc29e64eb84a38583"><div class="ttname"><a href="alloc_8h.html#ab6d23546f9b1f06bc29e64eb84a38583">init_alloc</a></div><div class="ttdeci">int init_alloc(void)</div><div class="ttdoc">Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau.</div><div class="ttdef"><b>Definition</b> <a href="alloc_8c_source.html#l00087">alloc.c:87</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 4.3 Diagramme de flux d'échec</h2>
 <div class="fragment"><div class="line">flowchart TD</div>
 <div class="line">    Start[init_alloc appelé] --&gt; Chk1{g_page NULL?}</div>
@@ -328,13 +328,13 @@ $(function() {
 <div class="line"> </div>
 <div class="line">    classDef err fill:#ffebee,stroke:#c62828;</div>
 <div class="line">    class RetErr1,RetErr2,Roll err;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 4.4 Surface de diagnostic</h2>
 <p>Tous les diagnostics d'exécution utilisent <span class="tt">stderr</span> et le préfixe <span class="tt">[<a class="el" href="alloc_8h.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement.">dealloc</a>]</span> pour faciliter le grep :</p>
 <div class="fragment"><div class="line">[dealloc] ERREUR : double-free détecté sur 0x7f3a2b1c0000</div>
 <div class="line">[dealloc] ERREUR : pointeur inconnu 0x7f3a2b1c0100</div>
 </div><!-- fragment --><p>Aucun canal de diagnostic n'est utilisé sur le chemin de succès. Aucun <span class="tt">printf</span> n'est appelé par les fonctions publiques autres que <span class="tt"><a class="el" href="alloc_8h.html#a6b0fc1d46ffc01bd8f260da1a99281e4" title="Affiche un instantané lisible de l&#39;état de l&#39;allocateur sur stdout.">print_alloc_state()</a></span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
 4.5 Invariants sous échec</h2>
 <p>Lorsqu'un échec survient, les garanties suivantes restent valides :</p>
 <table class="markdownTable">

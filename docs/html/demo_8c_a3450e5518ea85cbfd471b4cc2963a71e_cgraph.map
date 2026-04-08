@@ -1,0 +1,7 @@
+<map id="cmd_init" name="cmd_init">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,76,31"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#ab6d23546f9b1f06bc29e64eb84a38583" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio du noyau." alt="" coords="124,5,196,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,16,111,18,105,19,76,21"/>
+<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="244,5,327,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,16,231,18,226,18,196,21"/>
+</map>

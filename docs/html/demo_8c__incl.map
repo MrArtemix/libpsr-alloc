@@ -1,0 +1,15 @@
+<map id="demo.c" name="demo.c">
+<area shape="rect" id="Node000001" title="Console interactive REPL pour piloter libpsr&#45;alloc à la main." alt="" coords="177,5,241,31"/>
+<area shape="rect" id="Node000002" href="$alloc_8h.html" title="Interface publique de libpsr&#45;alloc — un allocateur mémoire personnalisé déterministe pour Linux x86&#45;6..." alt="" coords="10,79,69,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,34,84,75,81,70,181,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="93,79,154,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="196,30,151,71,148,67,192,33"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="177,79,240,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="210,29,211,64,206,62,207,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="265,79,329,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="224,29,273,69,268,69,223,34"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="353,79,417,105"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="239,29,344,72,338,74,238,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,153,74,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="41,103,42,137,37,136,38,107"/>
+</map>

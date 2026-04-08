@@ -3,10 +3,10 @@ var indexSectionsWithContent =
   0: "012345678abcdefghilmnoprstuvwy§àé—",
   1: "b",
   2: "admotv",
-  3: "acdimnpt",
+  3: "acdimnpst",
   4: "fgns",
   5: "b",
-  6: "afpt",
+  6: "afmpt",
   7: "012345678abcdefghilmnoprstuvwy§àé—"
 };
 

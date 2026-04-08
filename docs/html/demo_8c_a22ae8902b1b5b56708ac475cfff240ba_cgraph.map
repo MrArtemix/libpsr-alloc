@@ -1,0 +1,7 @@
+<map id="cmd_dealloc" name="cmd_dealloc">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,100,31"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="148,5,210,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,16,135,18,130,18,100,21"/>
+<area shape="rect" id="Node000003" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="258,5,331,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="210,16,245,18,240,18,211,21"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="cmd_alloc" name="cmd_alloc">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,86,80"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#a13951e1eb0b9d7c3088e129270a6fe6a" title="Alloue size octets dans la page gérée selon First&#45;Fit." alt="" coords="170,5,218,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,52,157,29,153,33,87,57"/>
+<area shape="rect" id="Node000004" href="$alloc_8c.html#ab7b619c588ce76cff86ad020be304a41" title="Libère un bloc précédemment alloué et coalesce immédiatement." alt="" coords="163,55,225,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="86,65,150,66,145,69,87,70"/>
+<area shape="rect" id="Node000006" href="$demo_8c.html#a92c291f3bc32251ee155a64653971597" title=" " alt="" coords="134,104,254,130"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="87,78,141,98,136,100,86,83"/>
+<area shape="rect" id="Node000003" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc (DC&#45;01)." alt="" coords="302,5,385,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="218,16,289,17,284,19,219,21"/>
+<area shape="rect" id="Node000005" href="$alloc_8c.html#a89b42ce77c0e8b0fe353bc8bb2c50c9b" title="Fusionne tous les blocs libres adjacents en cascade (DC&#45;04)." alt="" coords="307,55,380,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="225,65,294,67,289,68,226,70"/>
+</map>

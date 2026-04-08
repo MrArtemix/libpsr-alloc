@@ -55,6 +55,7 @@ GENERATE_BUGLIST       = YES
 INPUT                  = ../alloc.h \
                          ../alloc.c \
                          ../test_alloc.c \
+                         ../demo.c \
                          mainpage.md \
                          architecture.md \
                          diagrams.md \
