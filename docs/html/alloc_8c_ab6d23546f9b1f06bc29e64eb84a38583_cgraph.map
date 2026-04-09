@@ -1,5 +1,0 @@
-<map id="init_alloc" name="init_alloc">
-<area shape="rect" id="Node000001" title="Initialise l&#39;allocateur en acquérant une page de 4 Kio via mmap()." alt="" coords="5,5,78,31"/>
-<area shape="rect" id="Node000002" href="$alloc_8c.html#ab7d7ad7a4ecec6627c07b19b23da1794" title="Alloue un descripteur Block sur le tas libc." alt="" coords="126,5,209,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,16,113,18,107,19,78,21"/>
-</map>

@@ -1,34 +1,13 @@
-/**
- * @file demo.c
- * @brief Console interactive REPL pour piloter libpsr-alloc à la main.
+/*
+ * demo.c - Petite console interactive pour jouer avec l'allocateur
  *
- * @details
- * Ce programme fournit une interface en ligne de commande pour tester et
- * prendre en main le gestionnaire de mémoire sans avoir à écrire le moindre
- * code C. Il maintient une table locale de pointeurs indexés par ID pour
- * permettre à l'utilisateur de référencer facilement les blocs alloués.
+ * Permet de piloter le gestionnaire de memoire a la main en tapant des
+ * commandes (init, alloc, dealloc, write, read, state, list, cleanup).
+ * On maintient une table de pointeurs indexes par un petit entier ID
+ * pour que l'utilisateur puisse facilement designer les blocs alloues.
  *
- * ### Commandes disponibles
- * - `init` - appelle `init_alloc()`
- * - `alloc <taille>` - appelle `alloc(taille)` et affecte un ID
- * - `dealloc <id>` - libère le bloc correspondant à l'ID
- * - `write <id> <texte>` - écrit une chaîne dans le bloc d'ID donné
- * - `read <id>` - lit et affiche le contenu du bloc d'ID donné
- * - `state` - appelle `print_alloc_state()`
- * - `list` - liste les pointeurs actifs (ID -> pointeur)
- * - `cleanup` - appelle `cleanup()`
- * - `help` - affiche l'aide
- * - `quit` / `exit` - quitte le programme (appelle `cleanup` avant)
- *
- * ### Compilation et exécution
- * @code{.sh}
- * make demo
- * # ou manuellement :
- * gcc -Wall -Wextra -std=c99 -o demo alloc.c demo.c
- * ./demo
- * @endcode
- *
- * @see alloc.h
+ * Compilation : make demo
+ *            ou gcc -Wall -Wextra -std=c99 -o demo_cli alloc.c demo.c
  */
 
 #include "alloc.h"

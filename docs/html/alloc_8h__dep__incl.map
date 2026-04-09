@@ -1,9 +1,0 @@
-<map id="alloc.h" name="alloc.h">
-<area shape="rect" id="Node000001" title="Interface publique de libpsr&#45;alloc — un allocateur mémoire personnalisé déterministe pour Linux x86&#45;6..." alt="" coords="91,5,150,31"/>
-<area shape="rect" id="Node000002" href="$alloc_8c.html" title="Implémentation centrale de libpsr&#45;alloc." alt="" coords="5,79,65,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,42,51,81,48,77,92,40"/>
-<area shape="rect" id="Node000003" href="$demo_8c.html" title="Console interactive REPL pour piloter libpsr&#45;alloc à la main." alt="" coords="88,79,152,105"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="122,45,123,80,118,77,118,48"/>
-<area shape="rect" id="Node000004" href="$test__alloc_8c.html" title=" " alt="" coords="176,79,264,105"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="151,38,206,78,201,79,149,43"/>
-</map>

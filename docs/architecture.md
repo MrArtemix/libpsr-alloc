@@ -4,14 +4,13 @@
 
 # 1. Architecture du système
 
-`libpsr-alloc` est une **bibliothèque monolithique en unité de traduction
-unique** exposant une API C de 5 fonctions au-dessus de deux auxiliaires
-internes. **La minimisation de la surface** - un en-tête, un fichier d'implémentation,
- deux variables globales.
-2. **La séparation des métadonnées et des données utilisateur** - descripteurs
- sur le tas libc, octets utilisateur dans une région mmap dédiée.
-3. **La préservation des invariants ** - chaque chemin de
- mutation rétablit INV-1..6 avant de redonner la main à l'appelant.
+`libpsr-alloc` est une bibliothèque monolithique en unité de traduction
+unique, qui expose une API C de 5 fonctions au-dessus de deux auxiliaires
+internes. Trois principes guident l'implémentation :
+
+1. minimiser la surface (un en-tête, un fichier d'implémentation, deux variables globales) ;
+2. séparer les métadonnées et les données utilisateur (descripteurs sur le tas libc, octets utilisateur dans une région mmap dédiée) ;
+3. rétablir les invariants INV-1..6 sur chaque chemin de mutation avant de redonner la main à l'appelant.
 
 ## 1.1 Schéma bloc de haut niveau
 

@@ -1197,6 +1197,5 @@ THE SOFTWARE.
 
 **Maintenu par l'équipe projet PSR2102 · Université Virtuelle de Côte d'Ivoire**
 
-Contact : `amanvon.atta@uvci.edu.ci` · Référence : `UVCI/PSR2102/CDC-EX1/2026-001`
 
 </div>
